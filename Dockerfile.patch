@@ -1,0 +1,10 @@
+# syntax=docker/dockerfile:1.7
+ARG API_IMAGE
+ARG WEB_IMAGE
+FROM ${API_IMAGE} AS api
+FROM ${WEB_IMAGE} AS web
+
+FROM busybox:1.36
+COPY --from=api /app/apps/api/dist /payload/api-dist
+COPY --from=web /usr/share/nginx/html /payload/web-root
+CMD ["sh", "-c", "cp -a /payload/. /work/"]

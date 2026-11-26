@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Token Platform — API 参考手册</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --nav-bg:#0f1117;
+  --nav-border:rgba(255,255,255,.07);
+  --nav-text:#8b95a5;
+  --nav-active-bg:rgba(99,102,241,.12);
+  --nav-active-text:#c7d2fe;
+  --nav-active-border:#6366f1;
+  --nav-hover-bg:rgba(255,255,255,.04);
+  --content-bg:#ffffff;
+  --content-text:#111827;
+  --border:#e5e7eb;
+  --code-panel-bg:#0d0d0f;
+  --code-section-bg:#111113;
+  --code-header-bg:#18181b;
+  --nav-width:240px;
+  --right-width:36%;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+}
+html,body{height:100%;overflow:hidden}
+body{display:flex;font-size:14px;line-height:1.6;color:var(--content-text);background:#fff}
+
+/* ── Left Nav ── */
+.nav{
+  width:var(--nav-width);min-width:var(--nav-width);
+  background:var(--nav-bg);
+  border-right:1px solid var(--nav-border);
+  overflow-y:auto;flex-shrink:0;
+  display:flex;flex-direction:column;
+}
+.nav-logo{
+  padding:18px 16px 14px;
+  border-bottom:1px solid var(--nav-border);
+  display:flex;align-items:center;gap:10px;flex-shrink:0;
+}
+.nav-logo-icon{
+  width:28px;height:28px;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  border-radius:7px;display:flex;align-items:center;
+  justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0;
+}
+.nav-logo-text{color:#f1f5f9;font-weight:700;font-size:13.5px}
+.nav-logo-sub{color:rgba(255,255,255,.3);font-size:11px;margin-top:1px}
+.nav-scroll{flex:1;overflow-y:auto;padding:8px 0 32px}
+.nav-group{padding:16px 0 4px}
+.nav-group-label{
+  padding:0 14px 5px;
+  font-size:10.5px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:rgba(255,255,255,.25);
+}
+.nav-item{
+  display:flex;align-items:center;gap:7px;
+  padding:5px 14px;cursor:pointer;
+  color:var(--nav-text);font-size:13px;
+  text-decoration:none;
+  border-left:2px solid transparent;
+  transition:all .12s;
+}
+.nav-item:hover{background:var(--nav-hover-bg);color:#d1d5db}
+.nav-item.active{
+  background:var(--nav-active-bg);
+  color:var(--nav-active-text);
+  border-left-color:var(--nav-active-border);
+}
+.nav-sub .nav-item{
+  padding:4px 14px 4px 28px;
+  font-size:12.5px;color:rgba(139,149,165,.8);
+}
+.nav-sub .nav-item:hover,.nav-sub .nav-item.active{color:var(--nav-active-text)}
+.nav-method{
+  font-size:9.5px;font-weight:700;padding:1px 5px;
+  border-radius:3px;letter-spacing:.04em;flex-shrink:0;
+}
+.nm-get{background:rgba(16,185,129,.15);color:#34d399}
+.nm-post{background:rgba(99,102,241,.2);color:#a5b4fc}
+.nm-del{background:rgba(239,68,68,.15);color:#f87171}
+
+/* ── Middle Content ── */
+.content{
+  flex:1;overflow-y:auto;
+  background:#fff;min-width:0;
+}
+.section{
+  display:none;
+  padding:40px 44px 56px;
+}
+.section.active{display:block}
+
+/* Bottom prev/next navigation */
+.section-footer{
+  display:none;
+  justify-content:space-between;align-items:center;
+  padding:24px 44px 40px;
+  border-top:1px solid var(--border);
+}
+.section-footer.visible{display:flex}
+.sec-nav-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 18px;border-radius:8px;
+  font-size:13px;font-weight:500;color:#6366f1;
+  border:1px solid #e5e7eb;background:#fff;
+  cursor:pointer;text-decoration:none;
+  transition:all .12s;
+}
+.sec-nav-btn:hover{background:#f5f3ff;border-color:#c4b5fd}
+.sec-nav-btn.hidden{visibility:hidden;pointer-events:none}
+
+/* Breadcrumb */
+.breadcrumb{
+  font-size:12px;color:#9ca3af;font-weight:500;
+  letter-spacing:.03em;margin-bottom:10px;
+}
+
+/* Title */
+.endpoint-title{
+  font-size:28px;font-weight:700;color:#0f172a;
+  margin-bottom:6px;letter-spacing:-.3px;
+}
+.endpoint-subtitle{
+  font-size:14px;color:#6b7280;margin-bottom:20px;line-height:1.7;
+}
+
+/* Section overview block (after method-path) */
+.section-overview{margin:24px 0 28px;padding:20px 24px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px}
+.section-overview p{font-size:13.5px;color:#374151;line-height:1.85;margin:0 0 12px}
+.section-overview p:last-of-type{margin-bottom:0}
+.section-overview .ov-note{font-size:13px;color:#64748b;margin-top:12px;padding:10px 14px;background:#fff;border-left:3px solid #6366f1;border-radius:0 6px 6px 0}
+.feature-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.feature-tag{font-size:12px;font-weight:500;padding:3px 11px;border-radius:20px;line-height:1.6;white-space:nowrap;letter-spacing:.01em}
+.ft-compat{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.ft-stream{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.ft-tools{background:#fdf4ff;color:#7e22ce;border:1px solid #e9d5ff}
+.ft-vision{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+.ft-reason{background:#fefce8;color:#a16207;border:1px solid #fef08a}
+.ft-struct{background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4}
+.ft-embed{background:#f5f3ff;color:#5b21b6;border:1px solid #ddd6fe}
+.ft-state{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+
+/* Method + path row */
+.method-path{
+  display:inline-flex;align-items:center;gap:0;
+  border:1px solid #e5e7eb;border-radius:7px;
+  overflow:hidden;margin-bottom:28px;
+}
+.method-badge{
+  font-size:11px;font-weight:700;
+  padding:5px 10px;letter-spacing:.06em;font-family:monospace;
+}
+.mb-get{background:#ecfdf5;color:#059669}
+.mb-post{background:#eef2ff;color:#4f46e5}
+.mb-delete{background:#fef2f2;color:#dc2626}
+.endpoint-url{
+  font-family:'SFMono-Regular',Consolas,monospace;
+  font-size:13px;color:#374151;
+  padding:5px 14px;background:#f9fafb;
+}
+
+/* Info boxes */
+.info-box{
+  background:#eff6ff;border:1px solid #bfdbfe;
+  border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:13px;color:#1e40af;line-height:1.65;
+}
+.info-box.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+
+/* Section divider with label */
+.body-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0 10px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin:24px 0 0;
+}
+.body-label{font-size:14px;font-weight:600;color:#111827}
+.body-type{font-size:12px;color:#9ca3af;font-family:monospace}
+
+/* Sub-tabs (LLM | VLM style) */
+.param-tabs{
+  display:flex;gap:0;border-bottom:1px solid var(--border);
+  margin-bottom:0;
+}
+.param-tab{
+  padding:10px 16px;font-size:13px;font-weight:500;
+  color:#6b7280;cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:all .12s;background:none;border-top:none;border-left:none;border-right:none;
+}
+.param-tab:hover{color:#374151}
+.param-tab.active{color:#4f46e5;border-bottom-color:#4f46e5}
+
+/* Parameter list */
+.param-list{border-bottom:1px solid var(--border)}
+.param-item{
+  padding:16px 0;
+  border-top:1px solid #f3f4f6;
+}
+.param-item:first-child{border-top:none}
+.param-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.param-name{
+  font-family:'SFMono-Regular',Consolas,monospace;
+  font-size:13px;font-weight:500;color:#e5484d;
+}
+.param-type{
+  font-family:'SFMono-Regular',Consolas,monospace;
+  font-size:12px;color:#6b7280;
+}
+.badge-required{
+  font-size:10.5px;font-weight:600;
+  padding:1px 7px;border-radius:4px;
+  background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;
+}
+.badge-optional{
+  font-size:10.5px;font-weight:500;
+  padding:1px 7px;border-radius:4px;
+  background:#f9fafb;color:#9ca3af;border:1px solid #e5e7eb;
+}
+.badge-default{
+  font-size:10.5px;font-weight:500;
+  padding:1px 7px;border-radius:4px;
+  background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;
+}
+.param-desc{font-size:13px;color:#4b5563;line-height:1.7}
+.param-desc a{color:#6366f1;text-decoration:none}
+.param-desc a:hover{text-decoration:underline}
+.param-example{
+  margin-top:6px;font-size:12px;color:#9ca3af;
+}
+.param-example code{
+  font-family:monospace;background:#f3f4f6;
+  padding:1px 6px;border-radius:3px;color:#374151;font-size:12px;
+}
+.param-note{
+  margin-top:5px;font-size:12px;color:#9ca3af;font-style:italic;
+}
+.child-toggle{
+  display:inline-flex;align-items:center;gap:4px;
+  margin-top:8px;font-size:12px;color:#6366f1;
+  cursor:pointer;background:none;border:none;padding:0;font-family:inherit;
+}
+.child-toggle:hover{text-decoration:underline}
+.child-toggle svg{transition:transform .15s}
+.child-toggle.open svg{transform:rotate(180deg)}
+.child-params{
+  margin-top:10px;padding-left:16px;
+  border-left:2px solid #e5e7eb;display:none;
+}
+.child-params.open{display:block}
+.child-params .param-item{padding:10px 0}
+
+/* Response section */
+.response-section-title{
+  font-size:13px;font-weight:600;color:#374151;
+  margin:32px 0 12px;
+}
+.response-fields .param-item{padding:10px 0}
+
+/* Error table */
+.error-table{width:100%;border-collapse:collapse;font-size:13px}
+.error-table th{
+  background:#f9fafb;padding:9px 12px;
+  text-align:left;font-weight:600;color:#374151;
+  border-bottom:2px solid var(--border);font-size:12px;
+}
+.error-table td{
+  padding:9px 12px;border-bottom:1px solid #f3f4f6;
+  vertical-align:top;
+}
+.error-table tr:hover td{background:#fafafa}
+.error-table code{
+  font-family:monospace;font-size:12px;
+  background:#f3f4f6;padding:1px 5px;border-radius:3px;color:#e5484d;
+}
+.http-badge{
+  display:inline-block;font-size:11px;font-weight:700;
+  padding:2px 7px;border-radius:4px;font-family:monospace;
+}
+.http-2xx{background:#ecfdf5;color:#059669}
+.http-4xx{background:#fffbeb;color:#d97706}
+.http-5xx{background:#fef2f2;color:#dc2626}
+
+/* Hero / intro */
+.hero-title{
+  font-size:30px;font-weight:800;color:#0f172a;
+  margin-bottom:10px;letter-spacing:-.4px;
+}
+.hero-desc{font-size:15px;color:#6b7280;line-height:1.8;margin-bottom:24px}
+.base-url{
+  display:inline-flex;align-items:center;gap:10px;
+  background:#0f172a;color:#67e8f9;
+  padding:10px 18px;border-radius:8px;
+  font-family:monospace;font-size:13.5px;margin:8px 0 24px;
+}
+.protocol-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px}
+.protocol-table th{
+  background:#f8fafc;padding:9px 12px;
+  text-align:left;font-size:12px;font-weight:600;
+  color:#64748b;border-bottom:1px solid var(--border);
+}
+.protocol-table td{padding:9px 12px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+.protocol-table code{
+  font-family:monospace;font-size:12px;
+  background:#f1f5f9;padding:1px 6px;border-radius:3px;color:#475569;
+}
+
+/* ── Right Code Panel ── */
+.code-panel{
+  width:var(--right-width);min-width:var(--right-width);
+  background:var(--code-panel-bg);
+  border-left:1px solid rgba(255,255,255,.06);
+  display:flex;flex-direction:column;
+  flex-shrink:0;overflow:hidden;
+}
+
+/* Request block */
+.cp-request{
+  flex:0 0 auto;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  display:flex;flex-direction:column;
+  min-height:0;
+}
+.cp-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px 0;flex-shrink:0;background:var(--code-header-bg);
+}
+.cp-lang-tabs{display:flex;gap:2px}
+.cp-lang-btn{
+  display:flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:6px 6px 0 0;
+  font-size:12px;font-weight:500;color:rgba(255,255,255,.4);
+  background:transparent;border:none;cursor:pointer;font-family:inherit;
+  transition:all .12s;border-bottom:2px solid transparent;
+}
+.cp-lang-btn:hover{color:rgba(255,255,255,.75)}
+.cp-lang-btn.active{color:#fff;background:rgba(255,255,255,.07);border-bottom-color:#6366f1}
+.cp-mode-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 14px;flex-shrink:0;
+  background:var(--code-header-bg);
+  border-top:1px solid rgba(255,255,255,.05);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.cp-mode-bar.hidden{display:none}
+.cp-mode-label{font-size:11px;color:rgba(255,255,255,.35);font-weight:500;letter-spacing:.3px}
+.cp-mode-tabs{display:flex;background:rgba(255,255,255,.06);border-radius:6px;padding:2px;gap:1px}
+.cp-mode-btn{
+  display:flex;align-items:center;gap:4px;
+  padding:3px 11px;border-radius:4px;
+  font-size:11px;font-weight:500;color:rgba(255,255,255,.4);
+  background:transparent;border:none;cursor:pointer;font-family:inherit;transition:all .15s;
+}
+.cp-mode-btn:hover{color:rgba(255,255,255,.8)}
+.cp-mode-btn.active{color:#e2e8f0;background:rgba(255,255,255,.1)}
+.cp-mode-btn.stream-btn.active{color:#38bdf8;background:rgba(56,189,248,.12)}
+.cp-actions{display:flex;align-items:center;gap:6px}
+.cp-copy{
+  display:flex;align-items:center;gap:4px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.55);padding:3px 9px;border-radius:5px;
+  font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s;
+}
+.cp-copy:hover{background:rgba(255,255,255,.12);color:#fff}
+.cp-code-body{flex:1;overflow-y:auto;background:var(--code-section-bg)}
+.cp-code-block{display:none;padding:0}
+.cp-code-block.active{display:block}
+.cp-code-block pre{margin:0}
+.cp-code-block code{
+  font-size:12px!important;line-height:1.6!important;
+  padding:16px!important;border-radius:0!important;
+  background:transparent!important;
+}
+
+/* Response block */
+.cp-response{
+  flex:1;display:flex;flex-direction:column;min-height:0;
+  overflow:hidden;
+}
+.cp-res-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px 0;flex-shrink:0;background:var(--code-header-bg);
+}
+.cp-status-select{
+  appearance:none;-webkit-appearance:none;
+  background:rgba(255,255,255,.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(255,255,255,.35)'/%3E%3C/svg%3E") no-repeat right 8px center;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:6px;
+  color:#4ade80;
+  font-family:'SFMono-Regular',Consolas,monospace;
+  font-size:12px;font-weight:600;
+  padding:4px 26px 4px 10px;
+  cursor:pointer;outline:none;
+  transition:border-color .12s,background .12s;
+  min-width:120px;
+}
+.cp-status-select:hover{border-color:rgba(255,255,255,.25);background-color:rgba(255,255,255,.1)}
+.cp-status-select:focus{border-color:rgba(99,102,241,.6);box-shadow:0 0 0 2px rgba(99,102,241,.15)}
+.cp-status-select option{background:#1e1e24;color:#e2e8f0;font-weight:500}
+.cp-status-select.c2xx{color:#4ade80}
+.cp-status-select.c4xx{color:#fbbf24}
+.cp-status-select.c5xx{color:#f87171}
+.cp-res-body{flex:1;overflow-y:auto;background:var(--code-section-bg)}
+.cp-res-block{display:none;padding:0}
+.cp-res-block.active{display:block}
+.cp-res-block pre{margin:0}
+.cp-res-block code{
+  font-size:12px!important;line-height:1.6!important;
+  padding:16px!important;border-radius:0!important;
+  background:transparent!important;
+}
+.cp-divider{
+  height:1px;background:rgba(255,255,255,.06);flex-shrink:0;
+}
+
+/* Provider tags */
+.provider-tag{
+  display:inline-block;font-size:11px;padding:2px 7px;
+  border-radius:4px;background:#f0fdf4;color:#166534;
+  border:1px solid #bbf7d0;margin:2px 2px 2px 0;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(0,0,0,.12);border-radius:3px}
+.nav::-webkit-scrollbar-thumb,.code-panel::-webkit-scrollbar-thumb,
+.cp-code-body::-webkit-scrollbar-thumb,.cp-res-body::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,.1)
+}
+
+/* Responsive */
+@media(max-width:1100px){:root{--right-width:34%}}
+@media(max-width:900px){
+  .code-panel{display:none}
+  :root{--right-width:0}
+}
+@media(max-width:680px){.nav{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ═══ Left Nav ═══ -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">T</div>
+    <div>
+      <div class="nav-logo-text">Token Platform</div>
+      <div class="nav-logo-sub">API 参考手册 v1</div>
+    </div>
+  </div>
+  <div class="nav-scroll">
+    <div class="nav-group">
+      <div class="nav-group-label">概览</div>
+      <a class="nav-item active" href="#intro" onclick="navTo(this,'intro')">简介</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">文本系列</div>
+      <a class="nav-item" href="#models" onclick="navTo(this,'models')"><span class="nav-method nm-get">GET</span>获取模型列表</a>
+      <a class="nav-item" href="#chat-completions" onclick="navTo(this,'chat-completions')"><span class="nav-method nm-post">POST</span>创建对话请求（OpenAI）</a>
+      <a class="nav-item" href="#messages" onclick="navTo(this,'messages')"><span class="nav-method nm-post">POST</span>创建对话请求（Anthropic）</a>
+      <a class="nav-item" href="#responses" onclick="navTo(this,'responses')"><span class="nav-method nm-post">POST</span>Responses API</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">参考</div>
+      <a class="nav-item" href="#errors" onclick="navTo(this,'errors')">错误码参考</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ Middle Content ═══ -->
+<main class="content" id="mainContent">
+
+<!-- 简介 -->
+<section class="section" id="intro" data-section="intro">
+  <div class="breadcrumb">Token Platform</div>
+  <h1 class="hero-title">raytone.ai API</h1>
+  <p class="hero-desc">
+
+    完全兼容 OpenAI / Anthropic / Gemini API 格式。只需切换 Base URL 即可接入，无需修改现有代码。推荐使用 OpenAI Chat Completions。
+  </p>
+  <div class="base-url">Base URL: https://api.raytone.ai/v1</div>
+  <p style="font-size:13px;font-weight:600;color:#374151;margin:20px 0 10px">支持的接入协议</p>
+  <table class="protocol-table">
+    <tr><th>协议</th><th>入口路径</th><th>兼容场景</th></tr>
+    <tr><td>OpenAI Chat Completions</td><td><code>POST /v1/chat/completions</code></td><td>OpenAI SDK、LangChain、绝大多数 AI 框架</td></tr>
+    <tr><td>OpenAI Responses API</td><td><code>POST /v1/responses</code></td><td>OpenAI 新版有状态 API</td></tr>
+    <tr><td>Anthropic Messages</td><td><code>POST /v1/messages</code></td><td>Anthropic SDK、Claude 原生调用</td></tr>
+
+  </table>
+</section>
+
+<!-- 认证 -->
+<!-- Chat Completions -->
+<section class="section" id="chat-completions" data-section="chat-completions">
+  <div class="breadcrumb">文本系列</div>
+  <h1 class="endpoint-title">创建对话请求（OpenAI）</h1>
+  <p class="endpoint-subtitle">OpenAI Chat Completions 兼容端点，接收消息数组并返回模型生成的回复，支持流式与非流式两种交付模式。</p>
+  <div class="method-path">
+    <span class="method-badge mb-post">POST</span>
+    <span class="endpoint-url">/chat/completions</span>
+  </div>
+
+  
+
+  <div class="body-header">
+    <span class="body-label">Body</span>
+    <span class="body-type">application/json</span>
+  </div>
+
+  <div class="param-list">
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">model</span>
+        <span class="param-type">string</span>
+        <span class="badge-required">required</span>
+      </div>
+      <div class="param-desc">模型 ID，使用裸模型名格式，如 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">claude-sonnet-4-6</code>。也兼容 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">provider/model-name</code> 格式，两种格式均可识别。我们会持续更新可用模型以提升服务质量，变更（上下线或能力调整）将通过公告通知。<strong>完整模型列表请查看 <a href="#models">模型列表</a>。</strong></div>
+      <div class="param-example">示例：<code>"claude-sonnet-4-6"</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">messages</span>
+        <span class="param-type">object[]</span>
+        <span class="badge-required">required</span>
+      </div>
+      <div class="param-desc">组成当前对话的消息列表。</div>
+      <div class="param-note">数组长度：1 - 10 条</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        展开子字段
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">role</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+          <div class="param-desc">消息角色：<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">system</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">user</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">assistant</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool</code></div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">content</span><span class="param-type">string / array</span><span class="badge-required">required</span></div>
+          <div class="param-desc">消息内容。纯文本时传字符串；多模态（含图片）时传内容块数组，每个元素为 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{type, text}</code> 或 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{type, image_url}</code>。</div>
+          <button class="child-toggle" onclick="toggleChild(this)" style="margin-top:8px">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            展开 Vision / 多模态内容块说明
+          </button>
+          <div class="child-params">
+
+            <!-- text block -->
+            <div class="param-item">
+              <div class="param-row">
+                <span class="param-name">type = "text"</span>
+                <span class="param-type">object</span>
+              </div>
+              <div class="param-desc">纯文本内容块。</div>
+              <div class="param-example">示例：<code>{"type": "text", "text": "这张图里有什么？"}</code></div>
+              <div class="child-params open" style="margin-top:8px">
+                <div class="param-item">
+                  <div class="param-row"><span class="param-name">type</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+                  <div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"text"</code>。</div>
+                </div>
+                <div class="param-item">
+                  <div class="param-row"><span class="param-name">text</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+                  <div class="param-desc">文本内容字符串。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- image_url block -->
+            <div class="param-item">
+              <div class="param-row">
+                <span class="param-name">type = "image_url"</span>
+                <span class="param-type">object</span>
+              </div>
+              <div class="param-desc">图片内容块，用于向模型传入图像。图片来源支持 HTTP(S) URL 和 Base64 Data URI 两种格式；网关自动完成 OpenAI / Anthropic / Gemini 三种协议之间的格式转换，客户端统一使用此格式即可。</div>
+              <div class="param-example">示例（URL）：<code>{"type": "image_url", "image_url": {"url": "https://example.com/cat.jpg", "detail": "auto"}}</code></div>
+              <div class="param-example" style="margin-top:4px">示例（Base64）：<code>{"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,/9j/4AAQ...", "detail": "low"}}</code></div>
+              <div class="child-params open" style="margin-top:8px">
+                <div class="param-item">
+                  <div class="param-row"><span class="param-name">type</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+                  <div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"image_url"</code>。</div>
+                </div>
+                <div class="param-item">
+                  <div class="param-row"><span class="param-name">image_url</span><span class="param-type">object</span><span class="badge-required">required</span></div>
+                  <div class="param-desc">图片描述对象，包含以下子字段：</div>
+                  <div class="child-params open" style="margin-top:8px">
+                    <div class="param-item">
+                      <div class="param-row"><span class="param-name">url</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+                      <div class="param-desc">图片来源，支持两种格式：
+                        <ul style="margin:6px 0 0 16px;font-size:12px;color:#4b5563;line-height:1.8">
+                          <li><strong>HTTP(S) URL</strong>：公网可访问的图片链接，如 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">https://example.com/image.png</code>。网关将 URL 直接透传给上游，由上游模型自行拉取。</li>
+                          <li><strong>Base64 Data URI</strong>：格式为 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">data:&lt;媒体类型&gt;;base64,&lt;Base64编码数据&gt;</code>，适用于私有图片或无公网 URL 的场景。支持的媒体类型：<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/jpeg</code>、<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/png</code>、<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/gif</code>、<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/webp</code>。</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="param-item">
+                      <div class="param-row"><span class="param-name">detail</span><span class="param-type">string</span><span class="badge-optional">optional</span><span class="badge-default">default: "auto"</span></div>
+                      <div class="param-desc">图片精度级别，控制模型处理图像时的分辨率与 Token 消耗：
+                        <ul style="margin:6px 0 0 16px;font-size:12px;color:#4b5563;line-height:1.8">
+                          <li><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">auto</code>（默认）：由模型根据图片尺寸自动选择精度，兼顾效果与成本。</li>
+                          <li><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">low</code>：低精度模式，固定用 512×512 缩略图处理，Token 消耗少，适合不需要细节的场景（如整体分类）。</li>
+                          <li><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">high</code>：高精度模式，对大图进行分块高清处理，Token 消耗多，适合需要识别细节文字或精密图表的场景。</li>
+                        </ul>
+                      </div>
+                      <div class="param-note">注：<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">detail</code> 由网关透传至上游，实际效果取决于所路由的 Provider 是否支持此参数；不支持时上游会忽略该字段。</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- routing note -->
+            <div class="info-box" style="margin-top:12px;font-size:12px">
+              <strong>路由说明：</strong>网关在解码阶段自动检测消息中是否含有图片块，并将 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">HasVision = true</code> 写入路由上下文。调度器仅将含图片的请求分发给声明了 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">vision</code> 能力的 Provider，不具备视觉能力的 Provider 会被自动过滤，无需客户端手动指定。
+            </div>
+
+            <!-- multimodal request example -->
+            <div style="margin-top:12px">
+              <div style="font-size:12px;font-weight:600;color:#374151;margin-bottom:6px">多模态请求示例</div>
+              <pre style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:12px;font-size:12px;line-height:1.6;overflow-x:auto;color:#374151"><code>{
+  "model": "gpt-5.5",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "请描述这张图片的内容"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "https://example.com/photo.jpg",
+            "detail": "auto"
+          }
+        }
+      ]
+    }
+  ]
+}</code></pre>
+            </div>
+
+          </div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">reasoning_content</span><span class="param-type">string</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">推理过程内容（思维链），多轮对话时回传以保持上下文连续性。</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">tool_calls</span><span class="param-type">array</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">assistant 消息中模型发起的工具调用列表。</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">tool_call_id</span><span class="param-type">string</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">tool 角色消息中，对应工具调用的 ID。</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">name</span><span class="param-type">string</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">消息发送者的名称，用于区分同角色的多个参与者（如多 Agent 场景）。</div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">stream</span>
+        <span class="param-type">boolean</span>
+        <span class="badge-optional">optional</span>
+        <span class="badge-default">default: false</span>
+      </div>
+      <div class="param-desc">开启后以 Server-Sent Events（SSE）格式逐 Token 返回，每条事件格式为 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">data: {chunk JSON}</code>，流结束时发送 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">data: [DONE]</code>。每个 chunk 结构为 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">choices[].delta.content</code>（增量文本）；推理模型另含 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">delta.reasoning_content</code>（思维链增量）。</div>
+      <div class="param-example">示例：<code>false</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">stream_options</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">流式附加选项，仅在 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">stream: true</code> 时生效。</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">include_usage</span><span class="param-type">boolean</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">为 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">true</code> 时，在 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">[DONE]</code> 前额外发送一个含完整 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">usage</code> 字段的空 chunk，用于精确 Token 计量。强烈建议生产环境开启。</div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">max_tokens</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">生成的最大 Token 数。请确保输入 Token 数 + max_tokens 不超过模型上下文窗口上限，建议预留约 10k Token 作为缓冲。</div>
+      <div class="param-example">示例：<code>4096</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">max_completion_tokens</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">输出 Token 上限的新版字段名（与 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">max_tokens</code> 等价，网关自动归一化）。OpenAI o1/o3 系列必须使用此字段，普通模型两者均可。</div>
+      <div class="param-example">示例：<code>4096</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">enable_thinking</span>
+        <span class="param-type">boolean</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">切换思维模式开关，启用后模型输出推理过程（思维链）。支持 GLM-4.7、GLM-5、DeepSeek-V3.2、Qwen3 系列等。</div>
+      <div class="param-example">示例：<code>false</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">thinking_budget</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">思维链输出的最大 Token 预算，适用于大多数推理模型。</div>
+      <div class="param-note">范围：128 ≤ x ≤ 32768</div>
+      <div class="param-example">示例：<code>4096</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">reasoning_effort</span>
+        <span class="param-type">enum&lt;string&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">推理强度控制，适用于支持可变推理深度的模型。网关将其映射为对应上游的 Budget Token 参数：<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">low</code> = 4096 tokens、<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">medium</code> = 8192 tokens、<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">high</code> = 16384 tokens。</div>
+      <div class="param-example">示例：<code>"medium"</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">temperature</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">控制生成输出的随机程度。范围 [0, 2]，值越大输出越随机，0 为确定性输出。</div>
+      <div class="param-example">示例：<code>0.7</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">top_p</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+        <span class="badge-default">default: 0.7</span>
+      </div>
+      <div class="param-desc">核采样参数，基于累计概率动态调整每个预测位置的候选词集合，与 temperature 二选一调整即可。</div>
+      <div class="param-example">示例：<code>0.7</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">top_k</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Top-K 采样，从概率最高的 K 个 Token 中采样。Anthropic / Gemini 上游支持；路由到 OpenAI 时自动忽略。</div>
+      <div class="param-example">示例：<code>50</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">min_p</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">动态过滤阈值，基于 Token 概率自适应调整候选集，当前仅 Qwen3 系列支持。</div>
+      <div class="param-note">范围：0 ≤ x ≤ 1</div>
+      <div class="param-example">示例：<code>0.05</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">frequency_penalty</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">降低重复 Token 的采样概率，正值减少重复词汇。范围 [-2, 2]。</div>
+      <div class="param-example">示例：<code>0.5</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">presence_penalty</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">减少模型重复已出现过的话题，鼓励引入新内容。范围 [-2, 2]。</div>
+      <div class="param-example">示例：<code>0.0</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">stop</span>
+        <span class="param-type">string / string[]</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">最多指定 4 个停止序列，遇到任意一个序列时模型停止生成。返回文本不含停止序列本身。</div>
+      <div class="param-example">示例：<code>null</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">n</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">返回的候选回复数量，生成多个候选时 Token 费用等比增加。</div>
+      <div class="param-example">示例：<code>1</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">seed</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">随机种子，用于确定性生成。设置相同 seed 可在温度相同时复现输出（尽力保证，非严格保证）。</div>
+      <div class="param-example">示例：<code>42</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">logprobs</span>
+        <span class="param-type">boolean</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">是否返回每个输出 Token 的对数概率。为 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">true</code> 时，响应 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">choices[].logprobs</code> 中包含详细概率信息。</div>
+      <div class="param-example">示例：<code>false</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">top_logprobs</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">每个位置返回概率最高的 Token 数量（0–20），需同时设置 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">logprobs: true</code>。</div>
+      <div class="param-example">示例：<code>5</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">logit_bias</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">调整特定 Token 的采样概率。格式为 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"token_id": bias}</code>，bias 范围 [-100, 100]。仅 OpenAI 系列上游支持。</div>
+      <div class="param-example">示例：<code>{"50256": -100}</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">response_format</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">指定模型必须输出的格式。<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"json_object"}</code> 开启 JSON 模式，确保输出为合法 JSON。</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">type</span><span class="param-type">enum&lt;string&gt;</span><span class="badge-required">required</span></div>
+          <div class="param-desc">可选值：<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">text</code>（默认）、<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">json_object</code>（JSON 模式）、<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">json_schema</code>（结构化输出）</div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tools</span>
+        <span class="param-type">object[]</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">模型可调用的工具列表。当前仅支持函数类型（function），最多 128 个。</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">type</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+          <div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"function"</code></div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">function.name</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+          <div class="param-desc">函数名，仅含字母、数字、下划线，最长 64 字符。</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">function.description</span><span class="param-type">string</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">函数用途描述，帮助模型决策何时调用。</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">function.parameters</span><span class="param-type">object</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">JSON Schema 格式的参数定义。</div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tool_choice</span>
+        <span class="param-type">string / object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">控制模型是否调用工具。<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"auto"</code>（默认）模型自行决定；<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"required"</code> 强制调用某个工具；<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"none"</code> 禁止调用；对象格式 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"function","function":{"name":"fn"}}</code> 指定调用具体函数。</div>
+      <div class="param-example">示例：<code>"auto"</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">metadata</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">用户自定义键值对，透传到观测事件，用于成本中心、业务维度分析。</div>
+      <div class="param-example">示例：<code>{"env":"prod","feature":"chat"}</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tags</span>
+        <span class="param-type">string[]</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">用户自定义标签列表，透传到观测事件，与 metadata 互补，用于按维度聚合分析调用成本。</div>
+      <div class="param-example">示例：<code>["prod","rag","v2"]</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">user</span>
+        <span class="param-type">string</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">终端用户唯一标识，用于滥用检测与用量溯源。</div>
+    </div>
+
+  <!-- Response fields -->
+  <p class="response-section-title">Response</p>
+  <div class="body-header"><span class="body-label">200</span><span class="body-type">application/json</span></div>
+  <div class="param-list response-fields">
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">id</span><span class="param-type">string</span></div>
+      <div class="param-desc">请求唯一 ID。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">object</span><span class="param-type">enum&lt;string&gt;</span></div>
+      <div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">chat.completion</code>。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">created</span><span class="param-type">integer</span></div>
+      <div class="param-desc">Unix 时间戳（秒）。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">model</span><span class="param-type">string</span></div>
+      <div class="param-desc">实际路由到的模型 ID，以裸模型名格式返回（如 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">claude-sonnet-4-6</code>），不含 provider 前缀。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">choices</span><span class="param-type">object[]</span></div>
+      <div class="param-desc">生成结果列表（数量等于 n 参数）。</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item"><div class="param-row"><span class="param-name">index</span><span class="param-type">integer</span></div><div class="param-desc">候选项序号，从 0 开始。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">message.role</span><span class="param-type">string</span></div><div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">assistant</code>。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">message.content</span><span class="param-type">string | null</span></div><div class="param-desc">模型生成的文本内容。大多数模型在调用工具时返回 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">null</code>，部分模型（如 DeepSeek）会在工具调用的同时返回辅助文本。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">message.reasoning_content</span><span class="param-type">string</span></div><div class="param-desc">推理模型的思考过程（开启 enable_thinking / reasoning 时返回）。</div></div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">message.tool_calls</span><span class="param-type">object[]</span></div>
+          <div class="param-desc">模型请求调用的工具列表，finish_reason 为 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool_calls</code> 时出现。将此数组原样放入下一轮 assistant 消息，并附带每个工具调用的 tool 消息（role=tool）。</div>
+          <button class="child-toggle" onclick="toggleChild(this)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 展开子字段</button>
+          <div class="child-params">
+            <div class="param-item"><div class="param-row"><span class="param-name">index</span><span class="param-type">integer</span></div><div class="param-desc">工具调用在列表中的位置序号，从 0 开始。</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">id</span><span class="param-type">string</span></div><div class="param-desc">工具调用唯一 ID，格式 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">call_xxx</code>，需在 tool 消息的 tool_call_id 中回传。</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">type</span><span class="param-type">string</span></div><div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">function</code>。</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">function.name</span><span class="param-type">string</span></div><div class="param-desc">被调用的函数名称。</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">function.arguments</span><span class="param-type">string</span></div><div class="param-desc">函数入参的 JSON 字符串（注意是字符串，需反序列化后使用）。</div></div>
+          </div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">logprobs</span><span class="param-type">object | null</span></div>
+          <div class="param-desc">对数概率信息，仅在请求参数 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">logprobs: true</code> 时返回。</div>
+          <button class="child-toggle" onclick="toggleChild(this)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Show child attributes</button>
+          <div class="child-params">
+            <div class="param-item"><div class="param-row"><span class="param-name">content[].token</span><span class="param-type">string</span></div><div class="param-desc">该位置的 Token 字符串。</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">content[].logprob</span><span class="param-type">number</span></div><div class="param-desc">该 Token 的对数概率。</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">content[].top_logprobs</span><span class="param-type">array</span></div><div class="param-desc">该位置概率最高的前 N 个候选 Token 及其 logprob（数量由请求参数 top_logprobs 控制）。</div></div>
+          </div>
+        </div>
+        <div class="param-item"><div class="param-row"><span class="param-name">finish_reason</span><span class="param-type">string</span></div><div class="param-desc"><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">stop</code>（正常结束）/ <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">length</code>（达到 max_tokens）/ <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool_calls</code>（模型请求调用工具）/ <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">content_filter</code>（内容被安全策略过滤）。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">native_finish_reason</span><span class="param-type">string</span></div><div class="param-desc">上游模型原始返回的停止原因，未经标准化处理，用于调试和审计。</div></div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">usage</span><span class="param-type">object</span></div>
+      <div class="param-desc">Token 用量统计。</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item"><div class="param-row"><span class="param-name">prompt_tokens</span><span class="param-type">integer</span></div><div class="param-desc">输入 Token 数。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">completion_tokens</span><span class="param-type">integer</span></div><div class="param-desc">输出 Token 数（含推理 Token）。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">total_tokens</span><span class="param-type">integer</span></div><div class="param-desc">总 Token 数。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">completion_tokens_details.reasoning_tokens</span><span class="param-type">integer</span></div><div class="param-desc">输出中思考链占用的 Token 数（推理模型）。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">prompt_tokens_details.cached_tokens</span><span class="param-type">integer</span></div><div class="param-desc">命中缓存的输入 Token 数。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">prompt_cache_hit_tokens</span><span class="param-type">integer</span></div><div class="param-desc">命中缓存 Token 数，仅 DeepSeek 系列模型返回此字段，其他模型不返回。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">prompt_cache_miss_tokens</span><span class="param-type">integer</span></div><div class="param-desc">未命中缓存 Token 数，仅 DeepSeek 系列模型返回此字段，其他模型不返回。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Anthropic Messages -->
+<section class="section" id="messages" data-section="messages">
+  <div class="breadcrumb">文本系列</div>
+  <h1 class="endpoint-title">创建对话请求（Anthropic）</h1>
+  <p class="endpoint-subtitle">Anthropic Messages API 兼容端点，支持通过原生 Anthropic SDK 接入平台，无需格式适配。</p>
+  <div class="method-path">
+    <span class="method-badge mb-post">POST</span>
+    <span class="endpoint-url">/messages</span>
+  </div>
+
+  
+
+  <div class="body-header">
+    <span class="body-label">Body</span>
+    <span class="body-type">application/json</span>
+  </div>
+
+  <div class="param-list">
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">model</span>
+        <span class="param-type">string</span>
+        <span class="badge-required">required</span>
+      </div>
+      <div class="param-desc">模型 ID，使用裸模型名格式，如 <code style="font-family:monospace;background:#dbeafe;padding:1px 5px;border-radius:3px;font-size:12px">claude-sonnet-4-6</code>。也兼容 <code style="font-family:monospace;background:#dbeafe;padding:1px 5px;border-radius:3px;font-size:12px">provider/model-name</code> 格式，两种格式均可识别。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">messages</span>
+        <span class="param-type">object[]</span>
+        <span class="badge-required">required</span>
+      </div>
+      <div class="param-desc">对话历史，至少一条消息，首条必须为 user 角色。</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">role</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+          <div class="param-desc"><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">user</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">assistant</code>，user / assistant 必须交替出现。</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">content</span><span class="param-type">string / object[]</span><span class="badge-required">required</span></div>
+          <div class="param-desc">消息内容，可为纯文本字符串或内容块数组。内容块支持以下类型：</div>
+          <button class="child-toggle" onclick="toggleChild(this)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Show content block types</button>
+          <div class="child-params">
+            <div class="param-item"><div class="param-row"><span class="param-name" style="color:#7c3aed">text block</span><span class="param-type">object</span></div><div class="param-desc"><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"text","text":"..."}</code> — 普通文本块。</div></div>
+            <!-- image block (Vision) -->
+            <div class="param-item">
+              <div class="param-row">
+                <span class="param-name" style="color:#7c3aed">image block</span>
+                <span class="param-type">object</span>
+              </div>
+              <div class="param-desc">图片内容块（Vision / 多模态）。Anthropic 协议使用 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">source</code> 嵌套对象描述图片来源，与 OpenAI 协议的 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image_url</code> 格式不同。网关解码后统一转换为内部标准格式，再按目标 Provider 协议重新序列化。</div>
+              <div class="param-example">示例（Base64）：<code>{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":"/9j/4AAQ..."}}</code></div>
+              <button class="child-toggle" onclick="toggleChild(this)" style="margin-top:8px">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                展开 Vision / 多模态字段说明
+              </button>
+              <div class="child-params">
+                <div class="param-item">
+                  <div class="param-row"><span class="param-name">type</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+                  <div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"image"</code>。</div>
+                </div>
+                <div class="param-item">
+                  <div class="param-row"><span class="param-name">source</span><span class="param-type">object</span><span class="badge-required">required</span></div>
+                  <div class="param-desc">图片来源描述，包含以下子字段：</div>
+                  <div class="child-params open" style="margin-top:8px">
+                    <div class="param-item">
+                      <div class="param-row"><span class="param-name">type</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+                      <div class="param-desc">来源类型：
+                        <ul style="margin:6px 0 0 16px;font-size:12px;color:#4b5563;line-height:1.8">
+                          <li><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"base64"</code>（当前支持）：Base64 内联图片，需同时提供 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">media_type</code> 和 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">data</code> 字段。网关将其转换为内部 Data URI 格式路由。</li>
+                          <li><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"url"</code>（暂不支持入站）：公网 URL 形式（官方 Anthropic API 支持，网关入站解码暂未实现；如需传入图片 URL，请改用 OpenAI 协议 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">POST /v1/chat/completions</code> 的 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image_url.url</code> 格式）。</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="param-item">
+                      <div class="param-row"><span class="param-name">media_type</span><span class="param-type">string</span><span class="badge-required">base64 时必填</span></div>
+                      <div class="param-desc">图片 MIME 类型，支持 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/jpeg</code>、<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/png</code>、<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/gif</code>、<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/webp</code>。</div>
+                    </div>
+                    <div class="param-item">
+                      <div class="param-row"><span class="param-name">data</span><span class="param-type">string</span><span class="badge-required">base64 时必填</span></div>
+                      <div class="param-desc">图片的 Base64 编码字符串（不含 Data URI 前缀）。</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- routing note -->
+                <div class="info-box" style="margin-top:12px;font-size:12px">
+                  <strong>路由说明：</strong>网关解码阶段自动检测消息中是否含有图片块（检测 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"image"</code> 类型块），并将 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">HasVision = true</code> 写入路由上下文，调度器仅将含图片的请求分发给声明了 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">vision</code> 能力的 Provider，无需客户端手动指定。
+                </div>
+
+                <!-- multimodal request example -->
+                <div style="margin-top:12px">
+                  <div style="font-size:12px;font-weight:600;color:#374151;margin-bottom:6px">多模态请求示例（Anthropic 协议）</div>
+                  <pre style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:12px;font-size:12px;line-height:1.6;overflow-x:auto;color:#374151"><code>{
+  "model": "claude-sonnet-4-6",
+  "max_tokens": 1024,
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "请描述这张图片的内容"
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "/9j/4AAQSkZJRgABAQEA..."
+          }
+        }
+      ]
+    }
+  ]
+}</code></pre>
+                </div>
+
+              </div>
+            </div>
+            <div class="param-item">
+              <div class="param-row"><span class="param-name" style="color:#7c3aed">tool_use block</span><span class="param-type">object</span></div>
+              <div class="param-desc">工具调用块，放在 assistant 消息 content 中，对应模型请求调用工具的返回。</div>
+              <button class="child-toggle" onclick="toggleChild(this)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Show child attributes</button>
+              <div class="child-params">
+                <div class="param-item"><div class="param-row"><span class="param-name">type</span><span class="param-type">string</span></div><div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool_use</code>。</div></div>
+                <div class="param-item"><div class="param-row"><span class="param-name">id</span><span class="param-type">string</span></div><div class="param-desc">工具调用唯一 ID，格式 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">toolu_xxx</code>，需在 tool_result block 的 tool_use_id 中回传。</div></div>
+                <div class="param-item"><div class="param-row"><span class="param-name">name</span><span class="param-type">string</span></div><div class="param-desc">被调用的函数名称。</div></div>
+                <div class="param-item"><div class="param-row"><span class="param-name">input</span><span class="param-type">object</span></div><div class="param-desc">工具调用入参对象（已解析的 JSON 对象，区别于 OpenAI 的 JSON 字符串）。</div></div>
+              </div>
+            </div>
+            <div class="param-item">
+              <div class="param-row"><span class="param-name" style="color:#7c3aed">tool_result block</span><span class="param-type">object</span></div>
+              <div class="param-desc">工具执行结果块，放在 user 消息 content 中，紧接在包含 tool_use 块的 assistant 消息之后。</div>
+              <button class="child-toggle" onclick="toggleChild(this)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Show child attributes</button>
+              <div class="child-params">
+                <div class="param-item"><div class="param-row"><span class="param-name">type</span><span class="param-type">string</span></div><div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool_result</code>。</div></div>
+                <div class="param-item"><div class="param-row"><span class="param-name">tool_use_id</span><span class="param-type">string</span></div><div class="param-desc">对应 tool_use block 的 id。</div></div>
+                <div class="param-item"><div class="param-row"><span class="param-name">content</span><span class="param-type">string / object[]</span></div><div class="param-desc">工具执行结果，字符串或包含 text/image 块的数组。</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">max_tokens</span>
+        <span class="param-type">integer</span>
+        <span class="badge-required">required</span>
+      </div>
+      <div class="param-desc">最大输出 Token 数。<strong>必填字段</strong>，与 Anthropic 原生 API 保持一致；缺少时网关返回 400 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">missing_param</code>。建议生产环境根据实际需求显式指定，避免模型输出过长造成计费超预期。</div>
+      <div class="param-example">Example: <code>1024</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">system</span>
+        <span class="param-type">string / array</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">系统提示词。字符串或 content block 数组（支持 cache_control 分块缓存）。</div>
+      <div class="param-example">Example: <code>"你是一个有用的助手"</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">stream</span>
+        <span class="param-type">boolean</span>
+        <span class="badge-optional">optional</span>
+        <span class="badge-default">default: false</span>
+      </div>
+      <div class="param-desc">开启 SSE 流式输出，以 Anthropic SSE event 格式返回。</div>
+      <div class="param-example">Example: <code>false</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">temperature</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">随机性控制，Range [0, 1]（Anthropic 范围，与 OpenAI 的 [0,2] 不同）。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">top_p</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">核采样参数。temperature 与 top_p 建议只设置其一。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">top_k</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Top-K 采样，每步仅从概率最高的 K 个 Token 中采样。Anthropic 原生支持。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">stop_sequences</span>
+        <span class="param-type">string[]</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">停止序列列表，模型在生成到任意序列时停止，返回内容不含该序列。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tools</span>
+        <span class="param-type">object[]</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">工具列表，支持 Anthropic 原生格式（<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">name + description + input_schema</code>）或 OpenAI 函数格式（<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">type + function</code>），网关自动归一化。</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">name</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+          <div class="param-desc">工具名称。</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">description</span><span class="param-type">string</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">工具用途描述。</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">input_schema</span><span class="param-type">object</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">JSON Schema 格式的输入参数定义（Anthropic 原生格式）。</div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tool_choice</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">工具调用控制。Anthropic 格式：<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"auto"}</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"any"}</code>（必须调用某工具）/ <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"tool","name":"fn"}</code>（指定函数）。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">thinking</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Extended Thinking 配置，仅适用于实时目录中明确标注兼容推理能力的模型。</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">type</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+          <div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"enabled"</code>。</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">budget_tokens</span><span class="param-type">integer</span><span class="badge-required">required</span></div>
+          <div class="param-desc">推理 Token 上限，Range 1024 ≤ x ≤ 100000（且小于 max_tokens）。</div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">output_config</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">结构化输出控制，要求模型严格按照指定 JSON Schema 返回。网关同时接受 Anthropic 原生格式和 OpenAI <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">response_format</code> 格式，自动转换后发给上游。</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name" style="color:#7c3aed">Anthropic 原生格式</span><span class="param-type">object</span></div>
+          <div class="param-desc">直接使用 Anthropic 的 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">output_config</code> 格式，原样透传：</div>
+          <div class="param-example">Example: <code>{"format": {"type": "json_schema", "schema": {"type": "object", "properties": {"name": {"type": "string"}}}}}</code></div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name" style="color:#7c3aed">OpenAI json_schema 格式</span><span class="param-type">object</span></div>
+          <div class="param-desc">兼容 OpenAI <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">response_format</code> 写法，网关自动转换为 Anthropic 格式：</div>
+          <div class="param-example">Example: <code>{"type": "json_schema", "json_schema": {"name": "result", "schema": {"type": "object", "properties": {"answer": {"type": "string"}}}}}</code></div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name" style="color:#7c3aed">OpenAI json_object 格式</span><span class="param-type">object</span></div>
+          <div class="param-desc">宽松 JSON 模式，不约束具体字段，网关自动转为允许任意属性的 json_schema：</div>
+          <div class="param-example">Example: <code>{"type": "json_object"}</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Response fields -->
+  <p class="response-section-title">Response</p>
+  <div class="body-header"><span class="body-label">200</span><span class="body-type">application/json</span></div>
+  <div class="param-list response-fields">
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">id</span><span class="param-type">string</span></div>
+      <div class="param-desc">消息唯一 ID，格式 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">msg_xxx</code>。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">type</span><span class="param-type">string</span></div>
+      <div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">message</code>。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">role</span><span class="param-type">string</span></div>
+      <div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">assistant</code>。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">model</span><span class="param-type">string</span></div>
+      <div class="param-desc">实际路由到的模型 ID，以裸模型名格式返回（如 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">claude-sonnet-4-6</code>），不含 provider 前缀。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">content</span><span class="param-type">object[]</span></div>
+      <div class="param-desc">响应内容块列表，包含 text、tool_use（工具调用）、thinking（扩展思考）三种块类型。</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item"><div class="param-row"><span class="param-name" style="color:#7c3aed">text block</span></div><div class="param-desc"><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"text","text":"..."}</code> — 模型生成的文本内容，普通对话时固定返回。</div></div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name" style="color:#7c3aed">tool_use block</span></div>
+          <div class="param-desc">工具调用块，stop_reason 为 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool_use</code> 时出现。</div>
+          <button class="child-toggle" onclick="toggleChild(this)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Show child attributes</button>
+          <div class="child-params">
+            <div class="param-item"><div class="param-row"><span class="param-name">type</span><span class="param-type">string</span></div><div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool_use</code>。</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">id</span><span class="param-type">string</span></div><div class="param-desc">工具调用唯一 ID，格式 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">toolu_xxx</code>，需在下一轮请求 tool_result block 的 tool_use_id 中回传。</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">name</span><span class="param-type">string</span></div><div class="param-desc">被调用的函数名称。</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">input</span><span class="param-type">object</span></div><div class="param-desc">工具调用入参对象（已解析的 JSON 对象）。</div></div>
+          </div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name" style="color:#7c3aed">thinking block</span></div>
+          <div class="param-desc">扩展思考块，仅在请求设置 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">thinking.type: "enabled"</code> 时返回。</div>
+          <button class="child-toggle" onclick="toggleChild(this)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Show child attributes</button>
+          <div class="child-params">
+            <div class="param-item"><div class="param-row"><span class="param-name">type</span><span class="param-type">string</span></div><div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">thinking</code>。</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">thinking</span><span class="param-type">string</span></div><div class="param-desc">模型的思考过程文本（chain-of-thought）。</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">stop_reason</span><span class="param-type">enum&lt;string&gt;</span></div>
+      <div class="param-desc">停止原因：<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">end_turn</code>（正常结束）/ <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">max_tokens</code>（达到 max_tokens）/ <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool_use</code>（模型请求调用工具）/ <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">stop_sequence</code>（命中停止序列）。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">stop_sequence</span><span class="param-type">string</span><span class="badge-optional">条件返回</span></div>
+      <div class="param-desc">触发停止的序列字符串，仅当 stop_reason 为 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">stop_sequence</code> 时有值，其他情况下返回 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">null</code>。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">usage</span><span class="param-type">object</span></div>
+      <div class="param-desc">Token 用量统计。</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item"><div class="param-row"><span class="param-name">input_tokens</span><span class="param-type">integer</span></div><div class="param-desc">输入 Token 数。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">output_tokens</span><span class="param-type">integer</span></div><div class="param-desc">输出 Token 数（含思考 Token）。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">cache_creation_input_tokens</span><span class="param-type">integer</span></div><div class="param-desc">写入提示缓存消耗的 Token 数（缓存写入有额外费率）。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">cache_read_input_tokens</span><span class="param-type">integer</span></div><div class="param-desc">命中提示缓存节省的 Token 数，对账用。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Responses API -->
+<section class="section" id="responses" data-section="responses">
+  <div class="breadcrumb">文本系列</div>
+  <h1 class="endpoint-title">Responses API</h1>
+  <p class="endpoint-subtitle">OpenAI Responses API 兼容端点，支持有状态多轮会话和内置工具，是 Chat Completions 的演进形态。</p>
+  <div class="method-path">
+    <span class="method-badge mb-post">POST</span>
+    <span class="endpoint-url">/responses</span>
+  </div>
+
+  
+
+  <div class="body-header">
+    <span class="body-label">Body</span>
+    <span class="body-type">application/json</span>
+  </div>
+
+  <div class="param-list">
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">model</span>
+        <span class="param-type">string</span>
+        <span class="badge-required">required</span>
+      </div>
+      <div class="param-desc">模型 ID，使用裸模型名格式，如 <code style="font-family:monospace;background:#dbeafe;padding:1px 5px;border-radius:3px;font-size:12px">gpt-5.5</code>。也兼容 <code style="font-family:monospace;background:#dbeafe;padding:1px 5px;border-radius:3px;font-size:12px">provider/model-name</code> 格式，两种格式均可识别。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">input</span>
+        <span class="param-type">string / array</span>
+        <span class="badge-required">required</span>
+      </div>
+      <div class="param-desc">对话输入，可为字符串（单轮）或消息数组（多轮）。消息数组格式与 Chat Completions 的 messages 一致。</div>
+      <div class="param-example">Example: <code>"解释量子纠缠"</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">max_output_tokens</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">最大输出 Token 数，对应 Chat Completions 的 max_tokens。</div>
+      <div class="param-example">Example: <code>2048</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">reasoning</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">推理控制，适用于 o1/o3 等推理模型。</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">effort</span><span class="param-type">enum&lt;string&gt;</span><span class="badge-required">required</span></div>
+          <div class="param-desc">推理强度：<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">low</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">medium</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">high</code>，值越高推理质量越好但延迟更长。</div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">stream</span>
+        <span class="param-type">boolean</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">开启 SSE 流式输出，以 Responses API SSE event 格式逐步返回。</div>
+      <div class="param-example">Example: <code>false</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">previous_response_id</span>
+        <span class="param-type">string</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">上一轮响应的 ID，用于有状态多轮会话追踪。网关 Compatible 模式下透传此字段，由上游模型维护状态。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">temperature</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">随机性控制，Range [0, 2]。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">top_p</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">核采样参数，与 temperature 建议只设置其一。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tools</span>
+        <span class="param-type">object[]</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">工具列表，格式与 Chat Completions tools 一致（function + parameters）。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tool_choice</span>
+        <span class="param-type">string / object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">工具调用控制：<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"auto"</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"required"</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"function","name":"fn"}</code>。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">metadata</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">用户自定义键值对，透传到观测事件，用于成本中心、业务维度分析。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tags</span>
+        <span class="param-type">string[]</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">用户自定义标签列表，透传到观测事件，与 metadata 互补用于聚合分析。</div>
+    </div>
+  </div>
+
+  <!-- Response fields -->
+  <p class="response-section-title">Response</p>
+  <div class="body-header"><span class="body-label">200</span><span class="body-type">application/json</span></div>
+  <div class="param-list response-fields">
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">id</span><span class="param-type">string</span></div>
+      <div class="param-desc">响应唯一 ID，格式 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">resp_xxx</code>。可作为下一轮请求的 previous_response_id。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">object</span><span class="param-type">string</span></div>
+      <div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">response</code>。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">created_at</span><span class="param-type">integer</span></div>
+      <div class="param-desc">响应创建时间，Unix 时间戳（秒）。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">status</span><span class="param-type">enum&lt;string&gt;</span></div>
+      <div class="param-desc">响应状态：<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">completed</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">failed</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">cancelled</code>。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">model</span><span class="param-type">string</span></div>
+      <div class="param-desc">实际路由到的模型 ID。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">output</span><span class="param-type">object[]</span></div>
+      <div class="param-desc">输出项列表。每个 message 类型的输出项包含 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">content</code> 数组，其中 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">output_text</code> 类型块携带生成文本。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">output_text</span><span class="param-type">string</span></div>
+      <div class="param-desc">纯文本输出的快捷访问器，等同于 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">output[0].content[0].text</code>。</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">usage</span><span class="param-type">object</span></div>
+      <div class="param-desc">Token 用量统计。</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item"><div class="param-row"><span class="param-name">input_tokens</span><span class="param-type">integer</span></div><div class="param-desc">输入 Token 数。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">output_tokens</span><span class="param-type">integer</span></div><div class="param-desc">输出 Token 数。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">total_tokens</span><span class="param-type">integer</span></div><div class="param-desc">总 Token 数（input + output）。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">input_tokens_details.cached_tokens</span><span class="param-type">integer</span></div><div class="param-desc">命中提示缓存的 Token 数，用于缓存节省对账。</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">output_tokens_details.reasoning_tokens</span><span class="param-type">integer</span></div><div class="param-desc">输出中思考链占用的 Token 数（推理模型专有，非推理模型为 0）。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Models -->
+<section class="section" id="models" data-section="models">
+  <div class="breadcrumb">文本系列</div>
+  <h1 class="endpoint-title">获取模型列表</h1>
+  <p class="endpoint-subtitle">获取平台当前可用的所有模型，包含路由元数据和能力标签。</p>
+  <div class="method-path">
+    <span class="method-badge mb-get">GET</span>
+    <span class="endpoint-url">/models</span>
+  </div>
+  <p class="response-section-title">Response</p>
+  <div class="body-header"><span class="body-label">200</span><span class="body-type">application/json</span></div>
+  <div class="param-list response-fields">
+    <div class="param-item"><div class="param-row"><span class="param-name">object</span><span class="param-type">string</span></div><div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"list"</code>。</div></div>
+    <div class="param-item"><div class="param-row"><span class="param-name">data[].id</span><span class="param-type">string</span></div><div class="param-desc">模型 ID，裸模型名格式（如 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">gpt-5.5</code>、<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">claude-sonnet-4-6</code>），不含 provider 前缀。</div></div>
+    <div class="param-item"><div class="param-row"><span class="param-name">data[].object</span><span class="param-type">string</span></div><div class="param-desc">固定值 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"model"</code>。</div></div>
+    <div class="param-item"><div class="param-row"><span class="param-name">data[].created</span><span class="param-type">integer</span></div><div class="param-desc">创建时间戳，当前固定返回 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">0</code>。</div></div>
+    <div class="param-item"><div class="param-row"><span class="param-name">data[].owned_by</span><span class="param-type">string</span></div><div class="param-desc">归属提供商 ID。</div></div>
+    <div class="param-item"><div class="param-row"><span class="param-name">data[].capabilities</span><span class="param-type">string[]</span></div><div class="param-desc">能力标签，如 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">["chat","tools","reasoning","caching","vision"]</code>。</div></div>
+    <div class="param-item"><div class="param-row"><span class="param-name">data[].context_window</span><span class="param-type">integer</span><span class="badge-optional">optional</span></div><div class="param-desc">模型上下文窗口大小（Token 数），部分模型不返回此字段。</div></div>
+    <div class="param-item"><div class="param-row"><span class="param-name">data[].max_output_tokens</span><span class="param-type">integer</span><span class="badge-optional">optional</span></div><div class="param-desc">单次最大输出 Token 数，部分模型不返回此字段。</div></div>
+  </div>
+</section>
+
+<!-- Errors -->
+<section class="section" id="errors" data-section="errors">
+  <div class="breadcrumb">参考</div>
+  <h1 class="endpoint-title">错误码参考</h1>
+  <p class="endpoint-subtitle">所有错误响应使用统一 JSON 格式：<code style="font-family:monospace;background:#f3f4f6;padding:2px 6px;border-radius:3px;font-size:12px">{"error":{"message":"...","type":"...","code":"...","request_id":"..."}}</code>。部分 4xx/5xx 错误（如上游超时、能力不支持）会额外附带 <code style="font-family:monospace;background:#f3f4f6;padding:2px 6px;border-radius:3px;font-size:12px">metadata</code> 对象，其中包含 <code style="font-family:monospace;background:#f3f4f6;padding:2px 6px;border-radius:3px;font-size:12px">request_id</code> 等诊断信息。<code style="font-family:monospace;background:#f3f4f6;padding:2px 6px;border-radius:3px;font-size:12px">missing_param</code> 和 <code style="font-family:monospace;background:#f3f4f6;padding:2px 6px;border-radius:3px;font-size:12px">model_not_found</code> 错误还会包含 <code style="font-family:monospace;background:#f3f4f6;padding:2px 6px;border-radius:3px;font-size:12px">param</code> 字段指明具体字段名。</p>
+  <table class="error-table">
+    <tr><th>HTTP</th><th>code</th><th>type</th><th>含义与解决方法</th></tr>
+    <tr><td><span class="http-badge http-4xx">400</span></td><td><code>invalid_request</code></td><td>invalid_request_error</td><td>请求体 JSON 格式无效，检查 Content-Type 和 JSON 语法</td></tr>
+    <tr><td><span class="http-badge http-4xx">400</span></td><td><code>missing_param</code></td><td>invalid_request_error</td><td>缺少必填字段（model / messages / max_tokens / input），<code>param</code> 字段指明具体缺失项</td></tr>
+    <tr><td><span class="http-badge http-4xx">400</span></td><td><code>invalid_param</code></td><td>invalid_request_error</td><td>参数值不合法，例如 messages 为空数组、input 类型错误</td></tr>
+    <tr><td><span class="http-badge http-4xx">400</span></td><td><code>model_not_found</code></td><td>invalid_request_error</td><td>模型 ID 不存在，调用 GET /models 确认可用模型；响应中附带 <code>param: "model"</code></td></tr>
+    <tr><td><span class="http-badge http-4xx">400</span></td><td><code>upstream_client_error</code></td><td>upstream_error</td><td>网关向上游转发的请求被上游以 4xx 拒绝（如参数格式问题），可检查请求参数后重试；响应中附带 <code>metadata</code> 对象</td></tr>
+    <tr><td><span class="http-badge http-4xx">401</span></td><td><code>missing_api_key</code></td><td>authentication_error</td><td>未提供 Authorization Header，格式：<code>Bearer tk-xxx</code></td></tr>
+    <tr><td><span class="http-badge http-4xx">401</span></td><td><code>invalid_api_key</code></td><td>authentication_error</td><td>API Key 无效或不存在，检查 tk- 前缀和控制台 Key 状态</td></tr>
+    <tr><td><span class="http-badge http-4xx">401</span></td><td><code>api_key_expired</code></td><td>authentication_error</td><td>Key 已过期，在控制台延长有效期或创建新 Key</td></tr>
+    <tr><td><span class="http-badge http-4xx">401</span></td><td><code>api_key_revoked</code></td><td>authentication_error</td><td>Key 已被吊销，请在控制台创建新 Key</td></tr>
+    <tr><td><span class="http-badge http-4xx">402</span></td><td><code>insufficient_balance</code></td><td>billing_error</td><td>账户余额已耗尽，请在控制台充值后继续使用</td></tr>
+    <tr><td><span class="http-badge http-4xx">403</span></td><td><code>key_suspended</code></td><td>permission_denied</td><td>API Key 已被暂停，联系管理员或检查控制台 Key 状态</td></tr>
+    <tr><td><span class="http-badge http-4xx">403</span></td><td><code>model_not_allowed</code></td><td>permission_denied</td><td>该 Key 无权访问指定模型，调整 allowed_models 配置</td></tr>
+    <tr><td><span class="http-badge http-4xx">403</span></td><td><code>ip_blocked</code></td><td>permission_denied</td><td>请求 IP 在封禁名单或不在白名单，检查 Key 的 IP 配置</td></tr>
+    <tr><td><span class="http-badge http-4xx">404</span></td><td><code>not_found</code></td><td>invalid_request_error</td><td>请求路径不存在，检查 URL 是否正确，参考左侧支持的端点列表</td></tr>
+    <tr><td><span class="http-badge http-4xx">405</span></td><td><code>method_not_allowed</code></td><td>invalid_request_error</td><td>HTTP 方法不正确（如用 GET 调用 POST 接口），检查请求方法</td></tr>
+    <tr><td><span class="http-badge http-4xx">409</span></td><td><code>idempotency_conflict</code></td><td>conflict_error</td><td>相同 Idempotency-Key 对应不同请求体，更换幂等键重试</td></tr>
+    <tr><td><span class="http-badge http-4xx">413</span></td><td><code>payload_too_large</code></td><td>invalid_request_error</td><td>请求体超过最大尺寸限制，缩减消息内容或图片大小</td></tr>
+    <tr><td><span class="http-badge http-4xx">422</span></td><td><code>context_length_exceeded</code></td><td>invalid_request_error</td><td>输入 + 输出超过模型上下文窗口，缩减消息历史</td></tr>
+    <tr><td><span class="http-badge http-4xx">422</span></td><td><code>unsupported_param</code></td><td>invalid_request_error</td><td>参数不被目标 Provider 支持，移除该字段或换用兼容模型</td></tr>
+    <tr><td><span class="http-badge http-4xx">422</span></td><td><code>capability_not_supported</code></td><td>invalid_request_error</td><td>请求的能力（如视觉、工具调用）目标模型不支持，请换用声明了对应能力的模型；响应中附带 <code>metadata</code> 对象</td></tr>
+    <tr><td><span class="http-badge http-4xx">429</span></td><td><code>rpm_exceeded</code></td><td>rate_limit_error</td><td>超出每分钟请求数，查看 Retry-After Header 指数退避重试</td></tr>
+    <tr><td><span class="http-badge http-4xx">429</span></td><td><code>tpm_exceeded</code></td><td>rate_limit_error</td><td>超出每分钟 Token 数，降低请求频率或减少单次 Token 用量</td></tr>
+    <tr><td><span class="http-badge http-4xx">429</span></td><td><code>concurrency_exceeded</code></td><td>rate_limit_error</td><td>超出并发连接数限制，减少同时发起的请求数</td></tr>
+    <tr><td><span class="http-badge http-4xx">429</span></td><td><code>quota_exceeded</code></td><td>rate_limit_error</td><td>Token 用量配额已用完，在控制台充值或等待配额重置</td></tr>
+    <tr><td><span class="http-badge http-4xx">429</span></td><td><code>tenant_rate_limit_exceeded</code></td><td>rate_limit_error</td><td>租户整体请求速率超限，降低调用频率</td></tr>
+    <tr><td><span class="http-badge http-5xx">500</span></td><td><code>internal_error</code></td><td>gateway_error</td><td>网关内部错误，重试并提供 request_id 联系技术支持</td></tr>
+    <tr><td><span class="http-badge http-5xx">502</span></td><td><code>upstream_unavailable</code></td><td>server_error</td><td>上游提供商不可用，网关已自动 Fallback，仍失败时稍后重试；响应中附带 <code>metadata</code> 对象</td></tr>
+    <tr><td><span class="http-badge http-5xx">502</span></td><td><code>response_transform_failed</code></td><td>server_error</td><td>上游响应格式异常，无法解析，稍后重试或联系支持</td></tr>
+    <tr><td><span class="http-badge http-5xx">503</span></td><td><code>overloaded</code></td><td>gateway_error</td><td>网关服务过载，按指数退避策略稍后重试</td></tr>
+    <tr><td><span class="http-badge http-5xx">503</span></td><td><code>upstream_error</code></td><td>upstream_error</td><td>上游返回通用错误，网关无法归类为更具体错误码，稍后重试；响应中附带 <code>metadata</code> 对象</td></tr>
+    <tr><td><span class="http-badge http-5xx">503</span></td><td><code>provider_circuit_open</code></td><td>upstream_error</td><td>提供商熔断器已开启（近期持续失败），当前请求被快速拒绝，稍后重试或切换其他模型</td></tr>
+    <tr><td><span class="http-badge http-5xx">504</span></td><td><code>upstream_timeout</code></td><td>upstream_error</td><td>上游请求超时，重试或调低 max_tokens 缩短生成长度</td></tr>
+    <tr><td><span class="http-badge http-5xx">504</span></td><td><code>upstream_ttfb_timeout</code></td><td>upstream_error</td><td>流式首 Token 超时，重试或切换响应更快的提供商</td></tr>
+    <tr><td><span class="http-badge http-5xx">504</span></td><td><code>upstream_stream_timeout</code></td><td>upstream_error</td><td>流式传输中途超时，重试或适当减少输出长度</td></tr>
+  </table>
+</section>
+
+<!-- Bottom prev/next navigation -->
+<div class="section-footer" id="sectionFooter">
+  <button class="sec-nav-btn hidden" id="secNavPrev"></button>
+  <button class="sec-nav-btn hidden" id="secNavNext"></button>
+</div>
+
+</main>
+
+<!-- ═══ Right Code Panel ═══ -->
+<aside class="code-panel" id="codePanel">
+
+  <!-- Request block -->
+  <div class="cp-request" id="cpRequest">
+    <div class="cp-header">
+      <div class="cp-lang-tabs" id="langTabs">
+        <button class="cp-lang-btn active" onclick="switchLang('curl',this)">cURL</button>
+        <button class="cp-lang-btn" onclick="switchLang('js',this)">JavaScript</button>
+        <button class="cp-lang-btn" onclick="switchLang('python',this)">Python</button>
+      </div>
+      <div class="cp-actions">
+        <button class="cp-copy" onclick="copyRequest()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          复制
+        </button>
+      </div>
+    </div>
+    <!-- Stream mode toggle bar (shown only for sections that support streaming) -->
+    <div class="cp-mode-bar hidden" id="cpModeBar">
+      <span class="cp-mode-label">输出模式</span>
+      <div class="cp-mode-tabs">
+        <button class="cp-mode-btn active" id="modeDefault" onclick="switchStreamMode('default',this)">默认输出</button>
+        <button class="cp-mode-btn stream-btn" id="modeStream" onclick="switchStreamMode('stream',this)">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          流式输出
+        </button>
+      </div>
+    </div>
+    <div class="cp-code-body" id="cpCodeBody">
+      <!-- injected by JS -->
+    </div>
+  </div>
+
+  <div class="cp-divider"></div>
+
+  <!-- Response block -->
+  <div class="cp-response" id="cpResponse">
+    <div class="cp-res-header">
+      <select id="statusSelect" class="cp-status-select c2xx" onchange="switchStatus(this.value)">
+        <option value="200">● 200</option>
+        <option value="400">● 400</option>
+        <option value="401">● 401</option>
+        <option value="402">● 402</option>
+        <option value="403">● 403</option>
+        <option value="404">● 404</option>
+        <option value="405">● 405</option>
+        <option value="409">● 409</option>
+        <option value="413">● 413</option>
+        <option value="422">● 422</option>
+        <option value="429">● 429</option>
+        <option value="500">● 500</option>
+        <option value="502">● 502</option>
+        <option value="503">● 503</option>
+        <option value="504">● 504</option>
+      </select>
+      <div class="cp-actions">
+        <button class="cp-copy" onclick="copyResponse()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          复制
+        </button>
+      </div>
+    </div>
+    <div class="cp-res-body" id="cpResBody">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</aside>
+
+<script>
+// ─── Standard error responses shared across all sections ─────────────────────
+const STD = {
+  r400: `{
+  "error": {
+    "message": "model is required",
+    "type": "invalid_request_error",
+    "code": "missing_param",
+    "param": "model",
+    "request_id": "req-abc123"
+  }
+}`,
+  r401: `{
+  "error": {
+    "message": "invalid api key",
+    "type": "authentication_error",
+    "code": "invalid_api_key",
+    "request_id": "req-abc123"
+  }
+}`,
+  r402: `{
+  "error": {
+    "message": "Insufficient balance — please top up to continue",
+    "type": "billing_error",
+    "code": "insufficient_balance",
+    "request_id": "req-abc123"
+  }
+}`,
+  r403: `{
+  "error": {
+    "message": "API key is suspended",
+    "type": "permission_denied",
+    "code": "key_suspended",
+    "request_id": "req-abc123"
+  }
+}`,
+  r404: `{
+  "error": {
+    "message": "Endpoint not found",
+    "type": "invalid_request_error",
+    "code": "not_found",
+    "request_id": "req-abc123"
+  }
+}`,
+  r405: `{
+  "error": {
+    "message": "Method not allowed",
+    "type": "invalid_request_error",
+    "code": "method_not_allowed",
+    "request_id": "req-abc123"
+  }
+}`,
+  r409: `{
+  "error": {
+    "message": "Idempotency key reused with different request body",
+    "type": "conflict_error",
+    "code": "idempotency_conflict",
+    "request_id": "req-abc123"
+  }
+}`,
+  r413: `{
+  "error": {
+    "message": "Request body exceeds maximum allowed size",
+    "type": "invalid_request_error",
+    "code": "payload_too_large",
+    "request_id": "req-abc123"
+  }
+}`,
+  r422: `{
+  "error": {
+    "message": "this model's maximum context length is 128000 tokens. your request uses 130000 tokens",
+    "type": "invalid_request_error",
+    "code": "context_length_exceeded",
+    "request_id": "req-abc123"
+  }
+}`,
+  r429: `{
+  "error": {
+    "message": "rate limit exceeded: 60 RPM. retry after 1s",
+    "type": "rate_limit_error",
+    "code": "rpm_exceeded",
+    "retry_after": 1,
+    "request_id": "req-abc123"
+  }
+}`,
+  r500: `{
+  "error": {
+    "message": "An internal error occurred",
+    "type": "gateway_error",
+    "code": "internal_error",
+    "request_id": "req-xyz789"
+  }
+}`,
+  r502: `{
+  "error": {
+    "message": "Upstream provider is unavailable",
+    "type": "server_error",
+    "code": "upstream_unavailable",
+    "request_id": "req-xyz789",
+    "metadata": {
+      "request_id": "req-xyz789"
+    }
+  }
+}`,
+  r503: `{
+  "error": {
+    "message": "Server is overloaded, please retry later",
+    "type": "gateway_error",
+    "code": "overloaded",
+    "request_id": "req-xyz789"
+  }
+}`,
+  r504: `{
+  "error": {
+    "message": "Request to upstream timed out",
+    "type": "upstream_error",
+    "code": "upstream_timeout",
+    "request_id": "req-xyz789"
+  }
+}`
+};
+
+// ─── Data ───────────────────────────────────────────────────────────────────
+const DATA = {
+  intro: {
+    curl: `curl https://api.raytone.ai/v1/models \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY"`,
+    js: `import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: 'tk-YOUR_API_KEY',
+  baseURL: 'https://api.raytone.ai/v1',
+});
+
+const models = await client.models.list();
+console.log(models.data);`,
+    python: `import openai
+
+client = openai.OpenAI(
+    api_key="tk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai/v1"
+)
+models = client.models.list()
+for m in models.data:
+    print(m.id)`,
+    r200: `{
+  "object": "list",
+  "data": [
+    {
+      "id": "deepseek-v4-pro",
+      "object": "model",
+      "owned_by": "deepseek",
+      "capabilities": ["streaming", "function_calling"],
+      "context_window": 65536,
+      "max_output_tokens": 8192
+    }
+  ]
+}`,
+    ...STD
+  },
+  'chat-completions': {
+    curl: `curl --request POST \\
+  --url https://api.raytone.ai/v1/chat/completions \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY" \\
+  -d '{
+    "model": "glm-5",
+    "messages": [
+      {"role": "system", "content": "你是一个有用的助手"},
+      {"role": "user", "content": "你好，请介绍一下你自己"}
+    ]
+  }'`,
+    stream_curl: `curl --request POST \\
+  --url https://api.raytone.ai/v1/chat/completions \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY" \\
+  -d '{
+    "model": "glm-5",
+    "messages": [
+      {"role": "system", "content": "你是一个有用的助手"},
+      {"role": "user", "content": "写一首关于秋天的诗"}
+    ],
+    "stream": true,
+    "stream_options": {"include_usage": true}
+  }'`,
+    js: `import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: 'tk-YOUR_API_KEY',
+  baseURL: 'https://api.raytone.ai/v1',
+});
+
+const response = await client.chat.completions.create({
+  model: 'glm-5',
+  messages: [
+    { role: 'system', content: '你是一个有用的助手' },
+    { role: 'user', content: '你好，请介绍一下你自己' },
+  ],
+});
+console.log(response.choices[0].message.content);`,
+    stream_js: `import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: 'tk-YOUR_API_KEY',
+  baseURL: 'https://api.raytone.ai/v1',
+});
+
+const stream = await client.chat.completions.create({
+  model: 'glm-5',
+  messages: [
+    { role: 'system', content: '你是一个有用的助手' },
+    { role: 'user', content: '写一首关于秋天的诗' },
+  ],
+  stream: true,
+  stream_options: { include_usage: true },
+});
+
+for await (const chunk of stream) {
+  const delta = chunk.choices[0]?.delta?.content;
+  if (delta) process.stdout.write(delta);
+  // 最后一个含 usage 的 chunk
+  if (chunk.usage) console.log('\\n用量:', chunk.usage);
+}`,
+    python: `import openai
+
+client = openai.OpenAI(
+    api_key="tk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai/v1"
+)
+
+response = client.chat.completions.create(
+    model="glm-5",
+    messages=[
+        {"role": "system", "content": "你是一个有用的助手"},
+        {"role": "user", "content": "你好，请介绍一下你自己"},
+    ]
+)
+print(response.choices[0].message.content)`,
+    stream_python: `import openai
+
+client = openai.OpenAI(
+    api_key="tk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai/v1"
+)
+
+with client.chat.completions.create(
+    model="glm-5",
+    messages=[
+        {"role": "system", "content": "你是一个有用的助手"},
+        {"role": "user", "content": "写一首关于秋天的诗"},
+    ],
+    stream=True,
+    stream_options={"include_usage": True}
+) as stream:
+    for chunk in stream:
+        delta = chunk.choices[0].delta.content or ""
+        print(delta, end="", flush=True)
+        if chunk.usage:
+            print(f"\\n用量: {chunk.usage}")`,
+    r200: `{
+  "id": "019bdaa55225ef854b320e9b838f77ce",
+  "object": "chat.completion",
+  "created": 1768899826,
+  "model": "glm-5",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "你好！我是 GLM-4.7，一个由智谱 AI 开发的大语言模型...",
+        "reasoning_content": "..."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15,
+    "completion_tokens": 1540,
+    "total_tokens": 1555,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1190
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}`,
+    stream_r200: `data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","model":"glm-5","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","model":"glm-5","choices":[{"index":0,"delta":{"content":"秋"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","model":"glm-5","choices":[{"index":0,"delta":{"content":"风"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","model":"glm-5","choices":[{"index":0,"delta":{"content":"送爽叶飘金..."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","model":"glm-5","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":20,"completion_tokens":48,"total_tokens":68,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: [DONE]`,
+    ...STD
+  },
+  responses: {
+    curl: `curl --request POST \\
+  --url https://api.raytone.ai/v1/responses \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY" \\
+  -d '{
+    "model": "gpt-5.5",
+    "input": "解释量子纠缠",
+    "reasoning": {"effort": "high"},
+    "max_output_tokens": 2048
+  }'`,
+    stream_curl: `curl --request POST \\
+  --url https://api.raytone.ai/v1/responses \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY" \\
+  -d '{
+    "model": "gpt-5.5",
+    "input": "解释量子纠缠",
+    "stream": true,
+    "max_output_tokens": 2048
+  }'`,
+    js: `const response = await client.responses.create({
+  model: 'gpt-5.5',
+  input: '解释量子纠缠',
+  max_output_tokens: 2048,
+});
+console.log(response.output_text);`,
+    stream_js: `const stream = await client.responses.create({
+  model: 'gpt-5.5',
+  input: '解释量子纠缠',
+  stream: true,
+  max_output_tokens: 2048,
+});
+for await (const event of stream) {
+  if (event.type === 'response.output_text.delta') {
+    process.stdout.write(event.delta);
+  }
+}`,
+    python: `from openai import OpenAI
+
+client = OpenAI(
+    api_key="tk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai/v1"
+)
+
+response = client.responses.create(
+    model="gpt-5.5",
+    input="解释量子纠缠",
+    max_output_tokens=2048
+)
+print(response.output_text)`,
+    stream_python: `from openai import OpenAI
+
+client = OpenAI(
+    api_key="tk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai/v1"
+)
+
+with client.responses.create(
+    model="gpt-5.5",
+    input="解释量子纠缠",
+    stream=True,
+    max_output_tokens=2048
+) as stream:
+    for event in stream:
+        if event.type == "response.output_text.delta":
+            print(event.delta, end="", flush=True)`,
+    r200: `{
+  "id": "resp_abc123",
+  "object": "response",
+  "created_at": 1699000000,
+  "status": "completed",
+  "model": "gpt-5.5",
+  "output": [{
+    "type": "message",
+    "id": "msg_001",
+    "status": "completed",
+    "role": "assistant",
+    "content": [{
+      "type": "output_text",
+      "text": "量子纠缠是量子力学中的一种现象..."
+    }]
+  }],
+  "output_text": "量子纠缠是量子力学中的一种现象...",
+  "usage": {
+    "input_tokens": 10,
+    "output_tokens": 256,
+    "total_tokens": 266,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens_details": {
+      "reasoning_tokens": 83
+    }
+  }
+}`,
+    stream_r200: `event: response.created
+data: {"type":"response.created","response":{"id":"resp_abc123","object":"response","status":"in_progress"}}
+
+event: response.output_item.added
+data: {"type":"response.output_item.added","item":{"type":"message","id":"msg_001","status":"in_progress","role":"assistant","content":[]}}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"output_index":0,"item_id":"msg_001","delta":"量子纠缠","logprobs":[],"sequence_number":4}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"output_index":0,"item_id":"msg_001","delta":"是量子力学中的一种现象...","logprobs":[],"sequence_number":5}
+
+event: response.output_text.done
+data: {"type":"response.output_text.done","content_index":0,"output_index":0,"item_id":"msg_001","text":"量子纠缠是量子力学中的一种现象...","logprobs":[],"sequence_number":6}
+
+event: response.completed
+data: {"type":"response.completed","response":{"id":"resp_abc123","object":"response","created_at":1699000000,"status":"completed","model":"gpt-5.5","output":[{"id":"msg_001","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"量子纠缠是量子力学中的一种现象...","annotations":[]}]}],"usage":{"input_tokens":10,"output_tokens":256,"total_tokens":266,"input_tokens_details":{"cached_tokens":0},"output_tokens_details":{"reasoning_tokens":83}}}}
+
+data: [DONE]`,
+    ...STD
+  },
+  messages: {
+    curl: `curl --request POST \\
+  --url https://api.raytone.ai/v1/messages \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY" \\
+  -H "anthropic-version: 2023-06-01" \\
+  -d '{
+    "model": "claude-sonnet-4-6",
+    "max_tokens": 1024,
+    "system": "你是一个有用的助手",
+    "messages": [
+      {"role": "user", "content": "你好"}
+    ]
+  }'`,
+    stream_curl: `curl --request POST \\
+  --url https://api.raytone.ai/v1/messages \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY" \\
+  -H "anthropic-version: 2023-06-01" \\
+  -d '{
+    "model": "claude-sonnet-4-6",
+    "max_tokens": 1024,
+    "stream": true,
+    "system": "你是一个有用的助手",
+    "messages": [
+      {"role": "user", "content": "你好"}
+    ]
+  }'`,
+    js: `import Anthropic from '@anthropic-ai/sdk';
+
+const client = new Anthropic({
+  apiKey: 'tk-YOUR_API_KEY',
+  baseURL: 'https://api.raytone.ai',
+});
+
+const msg = await client.messages.create({
+  model: 'claude-sonnet-4-6',
+  max_tokens: 1024,
+  messages: [{ role: 'user', content: '你好' }],
+});
+console.log(msg.content[0].text);`,
+    stream_js: `import Anthropic from '@anthropic-ai/sdk';
+
+const client = new Anthropic({
+  apiKey: 'tk-YOUR_API_KEY',
+  baseURL: 'https://api.raytone.ai',
+});
+
+const stream = await client.messages.stream({
+  model: 'claude-sonnet-4-6',
+  max_tokens: 1024,
+  messages: [{ role: 'user', content: '你好' }],
+});
+
+for await (const event of stream) {
+  if (event.type === 'content_block_delta') {
+    process.stdout.write(event.delta.text || '');
+  }
+}
+const msg = await stream.finalMessage();
+console.log('\\n用量:', msg.usage);`,
+    python: `import anthropic
+
+client = anthropic.Anthropic(
+    api_key="tk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai"
+)
+
+message = client.messages.create(
+    model="claude-sonnet-4-6",
+    max_tokens=1024,
+    system="你是一个有用的助手",
+    messages=[{"role": "user", "content": "你好"}]
+)
+print(message.content[0].text)`,
+    stream_python: `import anthropic
+
+client = anthropic.Anthropic(
+    api_key="tk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai"
+)
+
+with client.messages.stream(
+    model="claude-sonnet-4-6",
+    max_tokens=1024,
+    system="你是一个有用的助手",
+    messages=[{"role": "user", "content": "你好"}]
+) as stream:
+    for text in stream.text_stream:
+        print(text, end="", flush=True)
+    msg = stream.get_final_message()
+    print(f"\\n用量: {msg.usage}")`,
+    r200: `{
+  "id": "msg_01XFDUDYJgAACzvnptvVoYEL",
+  "type": "message",
+  "role": "assistant",
+  "content": [{
+    "type": "text",
+    "text": "你好！很高兴见到你。有什么我可以帮助你的吗？"
+  }],
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 12,
+    "output_tokens": 24,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  }
+}`,
+    stream_r200: `event: message_start
+data: {"type":"message_start","message":{"id":"msg_01XFDUDY","type":"message","role":"assistant","content":[],"model":"claude-sonnet-4-6","stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":0,"output_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0}}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"你好！"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"很高兴见到你。有什么我可以帮助你的吗？"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"end_turn"},"usage":{"input_tokens":12,"output_tokens":24,"cache_creation_input_tokens":0,"cache_read_input_tokens":0}}
+
+event: message_stop
+data: {"type":"message_stop"}`,
+    ...STD
+  },
+  models: {
+    curl: `curl https://api.raytone.ai/v1/models \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY"`,
+    js: `const models = await client.models.list();
+models.data.forEach(m => {
+  console.log(\`\${m.id} [\${m.owned_by}]\`);
+});`,
+    python: `models = client.models.list()
+for m in models.data:
+    print(f"{m.id} [{m.owned_by}]")`,
+    r200: `{
+  "object": "list",
+  "data": [
+    {
+      "id": "deepseek-v4-pro",
+      "object": "model",
+      "owned_by": "deepseek",
+      "capabilities": ["streaming", "function_calling"],
+      "context_window": 65536,
+      "max_output_tokens": 8192
+    },
+    {
+      "id": "gpt-5.5",
+      "object": "model",
+      "owned_by": "openai",
+      "capabilities": ["streaming", "function_calling", "vision"],
+      "context_window": 128000,
+      "max_output_tokens": 16384
+    }
+  ]
+}`,
+    ...STD
+  },
+  errors: {
+    curl: `# 查看完整错误响应
+curl -i https://api.raytone.ai/v1/chat/completions \\
+  -H "Authorization: Bearer tk-INVALID" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "model": "deepseek-v4-pro",
+    "messages": [{"role": "user", "content": "Hello"}]
+  }'
+
+# 检查 Retry-After 头（429 时）
+# HTTP/1.1 429 Too Many Requests
+# Retry-After: 30`,
+    js: `try {
+  const response = await client.chat.completions.create({
+    model: 'deepseek-v4-pro',
+    messages: [{ role: 'user', content: 'Hello' }],
+  });
+} catch (err) {
+  if (err.status === 429) {
+    const retryAfter = err.headers?.['retry-after'];
+    console.log(\`Rate limited, retry after \${retryAfter}s\`);
+  }
+  console.log('Error code:', err.error?.code);
+  console.log('Request ID:', err.error?.request_id);
+}`,
+    python: `from openai import APIStatusError
+
+try:
+    response = client.chat.completions.create(
+        model="deepseek-v4-pro",
+        messages=[{"role":"user","content":"Hello"}]
+    )
+except APIStatusError as e:
+    print(f"HTTP {e.status_code}")
+    print(f"Code: {e.body['error']['code']}")
+    print(f"Request ID: {e.body['error']['request_id']}")`,
+    r200: `// 错误格式（所有 4xx/5xx 通用）
+{
+  "error": {
+    "message": "human-readable error description",
+    "type": "error_type",
+    "code": "error_code",
+    "param": "field_name_if_applicable",
+    "request_id": "req-abc123"
+  }
+}`,
+    ...STD
+  }
+};
+
+// ─── Section order (matches nav top-to-bottom) ───────────────────────────────
+const SECTION_ORDER = ['intro','models','chat-completions','messages','responses','errors'];
+
+// ─── State ───────────────────────────────────────────────────────────────────
+let currentSection = 'intro';
+let currentLang = 'curl';
+let currentStatus = '200';
+let currentStreamMode = 'default';
+
+// Sections where the stream toggle is shown
+const STREAM_SECTIONS = new Set(['chat-completions','responses','messages']);
+
+// ─── Render ──────────────────────────────────────────────────────────────────
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function getLang(sec){ return currentLang === 'js' ? 'javascript' : currentLang; }
+
+function renderPanel(sec){
+  const d = DATA[sec] || DATA['intro'];
+  const isStream = currentStreamMode === 'stream' && STREAM_SECTIONS.has(sec);
+
+  // Request — use stream_ variant when available
+  const reqBody = document.getElementById('cpCodeBody');
+  reqBody.innerHTML = ['curl','js','python'].map(lang => {
+    const key = isStream ? ('stream_'+lang) : lang;
+    const code = d[key] || d[lang] || '';
+    const hlLang = lang === 'js' ? 'javascript' : lang === 'curl' ? 'bash' : 'python';
+    return `<div class="cp-code-block${lang===currentLang?' active':''}" id="req-${lang}">
+      <pre><code class="language-${hlLang}">${esc(code)}</code></pre>
+    </div>`;
+  }).join('');
+
+  // Response — for stream mode show SSE format (plain text, not json)
+  const resBody = document.getElementById('cpResBody');
+  const STATUS_KEYS = ['200','400','401','402','403','404','405','409','413','422','429','500','502','503','504'];
+  resBody.innerHTML = STATUS_KEYS.map(st => {
+    let code, hlLang;
+    if (st === '200' && isStream) {
+      code = d['stream_r200'] || d['r200'] || '';
+      hlLang = 'plaintext';
+    } else {
+      code = d['r'+st] || STD['r'+st] || '';
+      hlLang = 'json';
+    }
+    const active = st === currentStatus;
+    return `<div class="cp-res-block${active?' active':''}" id="res-${st}">
+      <pre><code class="language-${hlLang}">${esc(code)}</code></pre>
+    </div>`;
+  }).join('');
+
+  // Highlight
+  reqBody.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el));
+  resBody.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el));
+}
+
+// ─── Nav ─────────────────────────────────────────────────────────────────────
+function navTo(el, id){
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  setSection(id);
+}
+
+function setSection(id){
+  // Show only the target section
+  const target = document.getElementById(id);
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  if(target){
+    target.classList.add('active');
+    document.getElementById('mainContent').scrollTop = 0;
+    updateSectionFooter(id);
+  }
+  currentSection = id;
+
+  // Show / hide stream mode toggle
+  const modeBar = document.getElementById('cpModeBar');
+  if(STREAM_SECTIONS.has(id)){
+    modeBar.classList.remove('hidden');
+  } else {
+    modeBar.classList.add('hidden');
+    // Reset to default when leaving a stream section
+    if(currentStreamMode === 'stream'){
+      currentStreamMode = 'default';
+      document.getElementById('modeDefault').classList.add('active');
+      document.getElementById('modeStream').classList.remove('active');
+    }
+  }
+
+  renderPanel(id);
+}
+
+// ─── Bottom prev / next ──────────────────────────────────────────────────────
+function navLabelFor(id){
+  const item = document.querySelector(`.nav-item[href="#${id}"]`);
+  if(!item) return id;
+  const clone = item.cloneNode(true);
+  const badge = clone.querySelector('.nav-method');
+  if(badge) badge.remove();
+  return clone.textContent.trim();
+}
+
+function updateSectionFooter(id){
+  // Only consider sections that have actual HTML elements
+  const existing = SECTION_ORDER.filter(s => document.getElementById(s));
+  const idx = existing.indexOf(id);
+
+  const footer = document.getElementById('sectionFooter');
+  const prevBtn = document.getElementById('secNavPrev');
+  const nextBtn = document.getElementById('secNavNext');
+
+  if(idx < 0){ footer.classList.remove('visible'); return; }
+  footer.classList.add('visible');
+
+  const prevId = idx > 0 ? existing[idx-1] : null;
+  const nextId = idx < existing.length-1 ? existing[idx+1] : null;
+
+  if(prevId){
+    prevBtn.textContent = '← ' + navLabelFor(prevId);
+    prevBtn.onclick = () => navToId(prevId);
+    prevBtn.classList.remove('hidden');
+  } else {
+    prevBtn.classList.add('hidden');
+  }
+
+  if(nextId){
+    nextBtn.textContent = navLabelFor(nextId) + ' →';
+    nextBtn.onclick = () => navToId(nextId);
+    nextBtn.classList.remove('hidden');
+  } else {
+    nextBtn.classList.add('hidden');
+  }
+}
+
+function navToId(id){
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  const navItem = document.querySelector(`.nav-item[href="#${id}"]`);
+  if(navItem) navItem.classList.add('active');
+  setSection(id);
+}
+
+// ─── Stream mode switch ──────────────────────────────────────────────────────
+function switchStreamMode(mode, btn){
+  currentStreamMode = mode;
+  document.querySelectorAll('.cp-mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPanel(currentSection);
+}
+
+// ─── Language switch ─────────────────────────────────────────────────────────
+function switchLang(lang, btn){
+  currentLang = lang;
+  document.querySelectorAll('.cp-lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.cp-code-block').forEach(b => b.classList.remove('active'));
+  const block = document.getElementById('req-' + lang);
+  if(block) block.classList.add('active');
+}
+
+// ─── Status switch ───────────────────────────────────────────────────────────
+function switchStatus(st){
+  currentStatus = st;
+  document.querySelectorAll('.cp-res-block').forEach(b => b.classList.remove('active'));
+  const block = document.getElementById('res-' + st);
+  if(block) block.classList.add('active');
+  const sel = document.getElementById('statusSelect');
+  if(sel){
+    sel.value = st;
+    sel.className = 'cp-status-select ' + (st.startsWith('2') ? 'c2xx' : st.startsWith('5') ? 'c5xx' : 'c4xx');
+  }
+}
+
+// ─── Copy ────────────────────────────────────────────────────────────────────
+function copyRequest(){
+  const block = document.querySelector('.cp-code-block.active code');
+  if(!block) return;
+  navigator.clipboard.writeText(block.innerText).then(()=>flash('.cp-request .cp-copy'));
+}
+function copyResponse(){
+  const block = document.querySelector('.cp-res-block.active code');
+  if(!block) return;
+  navigator.clipboard.writeText(block.innerText).then(()=>flash('.cp-response .cp-copy'));
+}
+function flash(sel){
+  const btn = document.querySelector(sel);
+  if(!btn) return;
+  const prev = btn.innerHTML;
+  btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 已复制`;
+  setTimeout(()=>{ btn.innerHTML = prev; }, 1500);
+}
+
+// ─── Collapsible child attrs ─────────────────────────────────────────────────
+function toggleChild(btn){
+  btn.classList.toggle('open');
+  const panel = btn.nextElementSibling;
+  if(panel) panel.classList.toggle('open');
+  const svg = btn.querySelector('svg');
+  if(svg) svg.style.transform = btn.classList.contains('open') ? 'rotate(180deg)' : '';
+  btn.childNodes[1].textContent = btn.classList.contains('open') ? ' Hide child attributes' : ' Show child attributes';
+}
+
+// ─── Param sub-tabs ──────────────────────────────────────────────────────────
+function switchParamTab(btn, id){
+  const tabs = btn.closest('.param-tabs').querySelectorAll('.param-tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  // hide all sibling param lists that share prefix
+  const prefix = id.replace(/-llm$|-vlm$/,'');
+  document.querySelectorAll(`[id^="${prefix}-"]`).forEach(el => el.style.display='none');
+  const target = document.getElementById(id);
+  if(target) target.style.display='block';
+}
+
+// ─── Init ────────────────────────────────────────────────────────────────────
+setSection('intro');
+</script>
+</body>
+</html>

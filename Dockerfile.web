@@ -1,0 +1,29 @@
+FROM node:22-alpine AS build
+ARG VITE_BASE=/
+# 生产身份源和 OAuth 公开参数只从同源 /auth/config 获取，镜像不再烘焙环境身份。
+# 国内/海外因此使用完全相同的静态产物；VITE_AUTH* 仅保留给本地 Vite 开发。
+ARG VITE_PLATFORM_CURRENCY
+ARG VITE_BILLING_CURRENCY
+ARG VITE_API_BASE_URL
+ARG VITE_GTM_ID
+# 阿里云验证码 2.0 SceneId/prefix 为公开客户端标识，已写死在组件常量中，无需构建期注入。
+RUN corepack enable && corepack prepare pnpm@10 --activate
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY packages/shared/package.json packages/shared/
+COPY apps/web/package.json apps/web/
+RUN pnpm install --frozen-lockfile --prod=false
+COPY packages/shared packages/shared
+COPY apps/web apps/web
+RUN pnpm --filter @ruidong/shared build
+RUN cd apps/web && \
+    if [ -n "$VITE_PLATFORM_CURRENCY" ]; then export VITE_PLATFORM_CURRENCY; fi; \
+    if [ -n "$VITE_BILLING_CURRENCY" ]; then export VITE_BILLING_CURRENCY; fi; \
+    if [ -n "$VITE_API_BASE_URL" ]; then export VITE_API_BASE_URL; fi; \
+    if [ -n "$VITE_GTM_ID" ]; then export VITE_GTM_ID; fi; \
+    pnpm exec tsc -b && pnpm exec vite build --base=${VITE_BASE}
+
+FROM nginx:1.27-alpine
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/apps/web/dist /usr/share/nginx/html
+EXPOSE 80

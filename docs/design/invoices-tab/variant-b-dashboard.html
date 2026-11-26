@@ -1,0 +1,369 @@
+<!doctype html>
+<!--
+  Variant B · "Dashboard 双栏"
+  设计意图：左侧紧凑列表 + 右侧固定 detail panel。点击列表 row 在右侧切换 invoice 的 PDF 缩略图、
+  行项目、税额、付款方式和导出操作。信息密度中，操作效率最高，适合财务/会计角色批量处理。
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Invoices and Documents · Variant B</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: "#0E2A47",
+              gold: "#E8B464",
+              beige: "#E7E1D7",
+              "info-bg": "#EFF7FF",
+              "info-border": "#8FC7FF",
+              "info-icon": "#1E7BFF",
+              secondary: "#6B7280",
+              "th-text": "#8B94A3",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: #FAF8F4;
+      }
+      .row-selected {
+        background: rgba(231, 225, 215, 0.55);
+        box-shadow: inset 3px 0 0 0 #0E2A47;
+      }
+    </style>
+  </head>
+  <body class="text-sm text-navy">
+    <div class="flex min-h-screen">
+      <!-- console sidebar (mock) -->
+      <aside class="w-60 shrink-0 border-r border-beige bg-white px-3 py-5">
+        <div class="mb-6 flex items-center gap-2 px-2">
+          <div class="h-7 w-7 rounded-md bg-navy text-white grid place-items-center text-xs font-semibold">R</div>
+          <span class="font-semibold tracking-tight">Raytone Console</span>
+        </div>
+        <nav class="space-y-5">
+          <div>
+            <div class="px-2 mb-1 text-[11px] uppercase tracking-wider text-th-text">Workspace</div>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Overview</a>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Projects</a>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Members</a>
+          </div>
+          <div>
+            <div class="px-2 mb-1 text-[11px] uppercase tracking-wider text-th-text">API</div>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Usage</a>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">API Keys</a>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Credits</a>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Credits detail</a>
+            <a class="block px-2 py-1.5 rounded-md bg-beige/70 font-semibold">Billing</a>
+          </div>
+          <div>
+            <div class="px-2 mb-1 text-[11px] uppercase tracking-wider text-th-text">Account</div>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Profile</a>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Settings</a>
+          </div>
+        </nav>
+      </aside>
+
+      <main class="flex-1 min-w-0 flex flex-col">
+        <!-- ConsolePage header -->
+        <div class="border-b border-beige bg-white px-8 py-6">
+          <h1 class="text-2xl font-semibold tracking-tight">Billing</h1>
+          <p class="mt-1 text-secondary">View daily usage, request-level logs, and download invoices.</p>
+        </div>
+
+        <div class="px-8 py-6 flex-1 min-h-0">
+          <div class="rounded-lg border border-beige bg-white shadow-[0_1px_2px_rgba(14,42,71,0.04)] flex flex-col h-[calc(100vh-160px)]">
+            <!-- Tabs -->
+            <div class="border-b border-beige px-5 pt-5">
+              <div class="flex flex-wrap items-center gap-6">
+                <button class="relative pb-3 text-sm font-semibold text-secondary hover:text-navy">Daily summary</button>
+                <button class="relative pb-3 text-sm font-semibold text-secondary hover:text-navy">Request logs</button>
+                <button class="relative pb-3 text-sm font-semibold text-navy">
+                  Invoices and Documents
+                  <span class="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-gold"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Two columns: list + detail -->
+            <div class="flex-1 min-h-0 grid grid-cols-[1fr_440px]">
+              <!-- LEFT: list -->
+              <section class="border-r border-beige flex flex-col min-h-0">
+                <!-- Billing entity strip (compact) -->
+                <div class="border-b border-beige px-5 py-3 flex items-center gap-4 text-sm">
+                  <div class="flex items-center gap-2">
+                    <div class="h-6 w-6 rounded bg-navy text-white grid place-items-center text-[10px] font-semibold">A</div>
+                    <div>
+                      <span class="font-semibold">Acme Inc.</span>
+                      <span class="ml-2 font-mono text-secondary">VAT GB123456789</span>
+                    </div>
+                  </div>
+                  <button class="ml-auto inline-flex items-center gap-1.5 text-secondary hover:text-navy">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    Edit billing details
+                  </button>
+                </div>
+
+                <!-- Filter chips + bulk actions -->
+                <div class="border-b border-beige px-5 py-3 flex flex-wrap items-center gap-2">
+                  <div class="relative">
+                    <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input placeholder="Search…" class="w-56 rounded-md border border-beige bg-white pl-8 pr-3 py-1.5 text-sm" />
+                  </div>
+                  <button class="inline-flex items-center gap-1 rounded-full border border-beige bg-white px-2.5 py-1 text-xs font-medium">All statuses <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                  <button class="inline-flex items-center gap-1 rounded-full border border-beige bg-white px-2.5 py-1 text-xs font-medium">Last 12 months <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                  <button class="inline-flex items-center gap-1 rounded-full border border-beige bg-white px-2.5 py-1 text-xs font-medium">Any amount <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                  <div class="ml-auto flex items-center gap-2">
+                    <button class="rounded-md border border-beige bg-white px-2.5 py-1.5 text-xs font-medium hover:border-gold">Export CSV</button>
+                    <button class="rounded-md bg-navy px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-navy/90">Download selected (3) PDFs</button>
+                  </div>
+                </div>
+
+                <!-- Table -->
+                <div class="flex-1 min-h-0 overflow-y-auto">
+                  <table class="w-full text-sm">
+                    <thead class="sticky top-0 z-10 bg-white border-b border-beige text-th-text">
+                      <tr class="text-left">
+                        <th class="w-10 px-3 py-2.5"><input type="checkbox" class="rounded border-beige" /></th>
+                        <th class="px-3 py-2.5 font-medium">Invoice</th>
+                        <th class="px-3 py-2.5 font-medium">Issued</th>
+                        <th class="px-3 py-2.5 font-medium text-right">Amount</th>
+                        <th class="px-3 py-2.5 font-medium">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-beige">
+                      <tr class="hover:bg-beige/20 cursor-pointer">
+                        <td class="px-3 py-2.5"><input type="checkbox" class="rounded border-beige" /></td>
+                        <td class="px-3 py-2.5 font-mono">INV-2026-000089</td>
+                        <td class="px-3 py-2.5">Jun 15, 2026</td>
+                        <td class="px-3 py-2.5 text-right font-semibold">$245.00</td>
+                        <td class="px-3 py-2.5">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-info-bg px-2 py-0.5 text-xs font-medium text-info-icon"><span class="h-1.5 w-1.5 rounded-full bg-info-icon"></span>Open</span>
+                        </td>
+                      </tr>
+                      <!-- SELECTED -->
+                      <tr class="row-selected cursor-pointer">
+                        <td class="px-3 py-2.5"><input type="checkbox" checked class="rounded border-beige" /></td>
+                        <td class="px-3 py-2.5 font-mono font-semibold">INV-2026-000088</td>
+                        <td class="px-3 py-2.5">Jun 1, 2026</td>
+                        <td class="px-3 py-2.5 text-right font-semibold">$1,240.00</td>
+                        <td class="px-3 py-2.5">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Paid</span>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-beige/20 cursor-pointer">
+                        <td class="px-3 py-2.5"><input type="checkbox" checked class="rounded border-beige" /></td>
+                        <td class="px-3 py-2.5 font-mono">INV-2026-000087</td>
+                        <td class="px-3 py-2.5">May 1, 2026</td>
+                        <td class="px-3 py-2.5 text-right font-semibold">$980.50</td>
+                        <td class="px-3 py-2.5">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Paid</span>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-beige/20 cursor-pointer">
+                        <td class="px-3 py-2.5"><input type="checkbox" checked class="rounded border-beige" /></td>
+                        <td class="px-3 py-2.5 font-mono">INV-2026-000086</td>
+                        <td class="px-3 py-2.5">Apr 1, 2026</td>
+                        <td class="px-3 py-2.5 text-right font-semibold">$1,532.75</td>
+                        <td class="px-3 py-2.5">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Paid</span>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-beige/20 cursor-pointer">
+                        <td class="px-3 py-2.5"><input type="checkbox" class="rounded border-beige" /></td>
+                        <td class="px-3 py-2.5 font-mono">INV-2026-000085</td>
+                        <td class="px-3 py-2.5">Mar 1, 2026</td>
+                        <td class="px-3 py-2.5 text-right font-semibold">$890.00</td>
+                        <td class="px-3 py-2.5">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Paid</span>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-beige/20 cursor-pointer">
+                        <td class="px-3 py-2.5"><input type="checkbox" class="rounded border-beige" /></td>
+                        <td class="px-3 py-2.5 font-mono">INV-2026-000084</td>
+                        <td class="px-3 py-2.5">Feb 1, 2026</td>
+                        <td class="px-3 py-2.5 text-right font-semibold">$1,105.20</td>
+                        <td class="px-3 py-2.5">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Paid</span>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-beige/20 cursor-pointer">
+                        <td class="px-3 py-2.5"><input type="checkbox" class="rounded border-beige" /></td>
+                        <td class="px-3 py-2.5 font-mono">INV-2026-000083</td>
+                        <td class="px-3 py-2.5">Jan 1, 2026</td>
+                        <td class="px-3 py-2.5 text-right font-semibold">$720.00</td>
+                        <td class="px-3 py-2.5">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Paid</span>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-beige/20 cursor-pointer bg-rose-50/30">
+                        <td class="px-3 py-2.5"><input type="checkbox" class="rounded border-beige" /></td>
+                        <td class="px-3 py-2.5 font-mono">INV-2025-000082</td>
+                        <td class="px-3 py-2.5">Dec 1, 2025</td>
+                        <td class="px-3 py-2.5 text-right font-semibold">$1,820.00</td>
+                        <td class="px-3 py-2.5">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-700"><span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>Past due · 14d</span>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-beige/20 cursor-pointer">
+                        <td class="px-3 py-2.5"><input type="checkbox" class="rounded border-beige" /></td>
+                        <td class="px-3 py-2.5 font-mono">INV-2025-000081</td>
+                        <td class="px-3 py-2.5">Nov 1, 2025</td>
+                        <td class="px-3 py-2.5 text-right font-semibold text-secondary line-through">$940.00</td>
+                        <td class="px-3 py-2.5">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-beige/60 px-2 py-0.5 text-xs font-medium text-secondary"><span class="h-1.5 w-1.5 rounded-full bg-secondary"></span>Void</span>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-beige/20 cursor-pointer">
+                        <td class="px-3 py-2.5"><input type="checkbox" class="rounded border-beige" /></td>
+                        <td class="px-3 py-2.5 font-mono">INV-2025-000080</td>
+                        <td class="px-3 py-2.5">Oct 1, 2025</td>
+                        <td class="px-3 py-2.5 text-right font-semibold">$1,200.00</td>
+                        <td class="px-3 py-2.5">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Paid</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="border-t border-beige px-5 py-3 flex items-center justify-between text-xs text-secondary">
+                  <span>24 invoices · 3 selected</span>
+                  <div class="flex items-center gap-1">
+                    <button class="rounded-md border border-beige px-2 py-1 disabled:opacity-50" disabled>‹</button>
+                    <span>Page 1 / 3</span>
+                    <button class="rounded-md border border-beige px-2 py-1">›</button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- RIGHT: detail panel -->
+              <aside class="overflow-y-auto bg-[#FBF9F4]">
+                <div class="p-5 space-y-5">
+                  <!-- Header -->
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="text-[11px] uppercase tracking-wider text-th-text">Invoice</div>
+                      <div class="text-lg font-mono font-semibold">INV-2026-000088</div>
+                      <div class="mt-1 flex items-center gap-2">
+                        <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Paid</span>
+                        <span class="text-xs text-secondary">on Jun 2, 2026</span>
+                      </div>
+                    </div>
+                    <button class="rounded-md p-1 text-secondary hover:bg-beige/50" title="Open in full view">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                    </button>
+                  </div>
+
+                  <!-- PDF preview -->
+                  <div class="rounded-lg border border-beige bg-white p-3">
+                    <div class="aspect-[3/4] w-full rounded-md border border-beige bg-white relative overflow-hidden">
+                      <!-- mock PDF page -->
+                      <div class="absolute inset-x-4 top-4 flex items-start justify-between">
+                        <div class="space-y-1">
+                          <div class="h-2 w-16 rounded-sm bg-navy/80"></div>
+                          <div class="h-1.5 w-10 rounded-sm bg-secondary/50"></div>
+                        </div>
+                        <div class="space-y-1 text-right">
+                          <div class="h-2 w-12 rounded-sm bg-secondary/40 ml-auto"></div>
+                          <div class="h-1.5 w-8 rounded-sm bg-secondary/30 ml-auto"></div>
+                        </div>
+                      </div>
+                      <div class="absolute inset-x-4 top-20 space-y-1">
+                        <div class="h-1.5 w-32 rounded-sm bg-secondary/40"></div>
+                        <div class="h-1.5 w-24 rounded-sm bg-secondary/30"></div>
+                        <div class="h-1.5 w-28 rounded-sm bg-secondary/30"></div>
+                      </div>
+                      <div class="absolute inset-x-4 top-36 space-y-1.5">
+                        <div class="grid grid-cols-[1fr_auto_auto] gap-2"><div class="h-1.5 rounded-sm bg-secondary/30"></div><div class="h-1.5 w-6 rounded-sm bg-secondary/30"></div><div class="h-1.5 w-10 rounded-sm bg-secondary/30"></div></div>
+                        <div class="grid grid-cols-[1fr_auto_auto] gap-2"><div class="h-1.5 rounded-sm bg-secondary/30"></div><div class="h-1.5 w-6 rounded-sm bg-secondary/30"></div><div class="h-1.5 w-10 rounded-sm bg-secondary/30"></div></div>
+                        <div class="grid grid-cols-[1fr_auto_auto] gap-2"><div class="h-1.5 rounded-sm bg-secondary/30"></div><div class="h-1.5 w-6 rounded-sm bg-secondary/30"></div><div class="h-1.5 w-10 rounded-sm bg-secondary/30"></div></div>
+                      </div>
+                      <div class="absolute inset-x-4 bottom-6">
+                        <div class="border-t border-beige pt-2 flex items-center justify-between">
+                          <div class="h-2 w-10 rounded-sm bg-secondary/40"></div>
+                          <div class="h-2.5 w-16 rounded-sm bg-navy"></div>
+                        </div>
+                      </div>
+                      <div class="absolute top-2 right-2 rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700">PAID</div>
+                    </div>
+                    <div class="mt-3 flex items-center gap-2">
+                      <button class="flex-1 rounded-md bg-navy py-1.5 text-xs font-semibold text-white hover:bg-navy/90 flex items-center justify-center gap-1.5">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                        Download PDF
+                      </button>
+                      <button class="rounded-md border border-beige bg-white px-3 py-1.5 text-xs font-medium hover:border-gold">Email</button>
+                    </div>
+                  </div>
+
+                  <!-- Summary -->
+                  <div class="rounded-lg border border-beige bg-white p-4">
+                    <div class="text-[11px] uppercase tracking-wider text-th-text mb-2">Summary</div>
+                    <div class="space-y-1.5 text-sm">
+                      <div class="flex justify-between"><span class="text-secondary">Subtotal</span><span>$1,150.00</span></div>
+                      <div class="flex justify-between"><span class="text-secondary">VAT (20%)</span><span>$230.00</span></div>
+                      <div class="flex justify-between"><span class="text-secondary">Credits applied</span><span class="text-emerald-700">−$140.00</span></div>
+                      <div class="border-t border-beige my-2"></div>
+                      <div class="flex justify-between font-semibold"><span>Total</span><span>$1,240.00 USD</span></div>
+                    </div>
+                  </div>
+
+                  <!-- Line items -->
+                  <div class="rounded-lg border border-beige bg-white overflow-hidden">
+                    <div class="px-4 py-3 border-b border-beige flex items-center justify-between">
+                      <div class="text-[11px] uppercase tracking-wider text-th-text">Line items</div>
+                      <span class="text-xs text-secondary">3 items</span>
+                    </div>
+                    <table class="w-full text-xs">
+                      <tbody class="divide-y divide-beige">
+                        <tr>
+                          <td class="px-4 py-2">
+                            <div class="font-medium">Claude Opus 4.7 — tokens</div>
+                            <div class="text-secondary">2.4M input · 410K output</div>
+                          </td>
+                          <td class="px-4 py-2 text-right whitespace-nowrap font-semibold">$760.00</td>
+                        </tr>
+                        <tr>
+                          <td class="px-4 py-2">
+                            <div class="font-medium">Claude Sonnet 4.6 — tokens</div>
+                            <div class="text-secondary">5.8M input · 920K output</div>
+                          </td>
+                          <td class="px-4 py-2 text-right whitespace-nowrap font-semibold">$340.00</td>
+                        </tr>
+                        <tr>
+                          <td class="px-4 py-2">
+                            <div class="font-medium">Workspace seats</div>
+                            <div class="text-secondary">5 seats × $10</div>
+                          </td>
+                          <td class="px-4 py-2 text-right whitespace-nowrap font-semibold">$50.00</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- Payment -->
+                  <div class="rounded-lg border border-beige bg-white p-4">
+                    <div class="text-[11px] uppercase tracking-wider text-th-text mb-2">Payment method</div>
+                    <div class="flex items-center gap-3">
+                      <div class="h-8 w-12 rounded bg-navy text-white grid place-items-center text-[10px] font-bold tracking-wider">VISA</div>
+                      <div>
+                        <div class="font-medium">Visa •••• 4242</div>
+                        <div class="text-xs text-secondary">Charged Jun 2, 2026 · auth_chg_8h2nq</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

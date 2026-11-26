@@ -1,0 +1,32 @@
+{
+  "_comment": "取强表锁的 DDL 却没有 lock_timeout 的历史 migration。已应用的 migration 不可改(Prisma 校验 checksum),故在此豁免。本清单只允许变小 —— 新增 migration 必须自带 lock_timeout。",
+  "exempt": [
+    "20260518093000_init_console_db",
+    "20260519000100_order_recharge_bonus",
+    "20260524000100_tenant_product_subscription_unique",
+    "20260526000300_balance_grants",
+    "20260608000000_add_user_verification",
+    "20260608010000_add_system_config",
+    "20260609000300_tenant_invite_display_name",
+    "20260610000100_coding_plan_entitlement_instances",
+    "20260610000200_api_key_provisioning_outbox",
+    "20260610000200_token_plan_account_scope",
+    "20260610000300_prune_user_domain_legacy_tables",
+    "20260610065651_drop_authing_verify_id",
+    "20260611000100_api_key_provisioning_sequence",
+    "20260611000200_realname_and_runtime_config",
+    "20260615000100_add_user_agreement_consent",
+    "20260615000100_onboarding_provisioning_outbox",
+    "20260616000100_api_key_encrypted_plaintext",
+    "20260703000100_outbox_exhaustion_and_retry_window",
+    "20260703000200_enterprise_account_foundation",
+    "20260703000200_user_mirror_outbox",
+    "20260705000100_workspace_mirror_outbox",
+    "20260706000100_enterprise_manual_review",
+    "20260707000100_enterprise_tenant_switch_ack",
+    "20260710000100_unify_deployment_config",
+    "20260807000100_tenant_invite_phone",
+    "20260818071058_add_user_preferred_language",
+    "20260827000100_enterprise_void_exec_lease"
+  ]
+}

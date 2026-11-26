@@ -1,0 +1,787 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String    @id @default(uuid())
+  email             String?   @unique
+  phone             String?   @unique
+  // Keyed, non-reversible index of the canonical phone. Kept nullable during
+  // rolling deploys because legacy pods only know how to write `phone`.
+  phoneLookupKey    String?   @unique @map("phone_lookup_key")
+  password          String
+  nickname          String    @default("")
+  avatar            String?
+  preferredLanguage String?   @map("preferred_language")
+  role              UserRole  @default(USER)
+  isActive          Boolean   @default(true) @map("is_active")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+  deletedAt         DateTime? @map("deleted_at")
+  externalId        String?   @map("external_id")
+  lastLoginAt       DateTime? @map("last_login_at")
+  currentTenantId   String?   @map("current_tenant_id")
+
+  apiKeys             ApiKey[]
+  identities          UserIdentity[]
+  verifications       UserVerification[]
+  identityState       UserIdentityState?
+  agreementConsents   UserAgreementConsent[]
+  ownedMembers        TeamMember[]           @relation("TeamOwner")
+  teamMemberships     TeamMember[]           @relation("TeamMember")
+  ownedTenants        Tenant[]               @relation("TenantOwner")
+  currentTenant       Tenant?                @relation("CurrentTenant", fields: [currentTenantId], references: [id], onDelete: SetNull)
+  tenantMembershipsV2 TenantMember[]         @relation("TenantMembershipUser")
+  tenantInvitesSent   TenantInvite[]         @relation("TenantInviteInviter")
+  tickets             Ticket[]
+  enterpriseAdminCreations EnterpriseAdminCreationRequest[]
+  enterpriseSubjectClaims EnterpriseSubjectClaim[]
+  announcementReads   PortalAnnouncementRead[]
+  announcementDeliveries PortalAnnouncementDelivery[]
+  announcementOpens PortalAnnouncementOpen[]
+
+  @@index([currentTenantId])
+  @@map("users")
+}
+
+model UserIdentity {
+  id            String   @id @default(uuid())
+  userId        String   @map("user_id")
+  provider      String
+  subject       String
+  email         String?
+  emailVerified Boolean  @default(false) @map("email_verified")
+  raw           String   @default("{}")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, subject])
+  @@index([userId])
+  @@map("user_identities")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+// 实名认证（个人 / 企业），真实核验走阿里云二要素（见 verification/）。
+// 合规要求：身份证号、姓名等明文不落本地库，仅存脱敏值与状态。
+model UserVerification {
+  id                String             @id @default(uuid())
+  userId            String             @map("user_id")
+  type              VerificationType
+  status            VerificationStatus @default(PENDING)
+  realNameMasked    String?            @map("real_name_masked")
+  idCardMasked      String?            @map("id_card_masked")
+  enterpriseName    String?            @map("enterprise_name")
+  uscc              String? // 统一社会信用代码（企业）
+  verifiedAt        DateTime?          @map("verified_at")
+  // 营业执照凭证（企业实名，additive）：文件本体落对象存储，本表仅存引用/审计元数据。
+  licenseFileId     String?   @map("license_file_id")    // 关联 EnterpriseVerificationFile.id
+  licenseObjectKey  String?   @map("license_object_key") // 对象存储 key（内部使用，不出网、不进日志）
+  licenseFileHash   String?   @map("license_file_hash")  // sha256，去重/审计
+  licenseUploadedAt DateTime? @map("license_uploaded_at")
+  // 软释放（企业管理员转让让位）。
+  //
+  // 原先让位靠**删掉**这一行，而审核单/文件/管理视图/开通流程都还在引用它 ——
+  // 于是衍生出审计视图残缺、执照看不了、审核动作误报、已删行被复活等一串问题。
+  // 改为不删只标记：releasedAt 非空即已释放（只可读，不可再流转）。
+  //
+  // releaseSlot 是让唯一键腾位的手段：活行恒为 'live'，已释放行置为自身 id。
+  // 这样 (user_id, type, release_slot) 仍是真实唯一约束，且 Prisma 原生可表达（零 drift）。
+  releasedAt     DateTime?          @map("released_at")
+  releaseReason  String?            @map("release_reason")
+  releaseSlot    String             @default("live") @map("release_slot")
+
+  enterpriseAdminCreation EnterpriseAdminCreationRequest?
+  enterpriseSubjectClaims EnterpriseSubjectClaim[]
+
+  createdAt      DateTime           @default(now()) @map("created_at")
+  updatedAt      DateTime           @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, type, releaseSlot])
+  @@index([userId])
+  @@map("user_verifications")
+}
+
+enum VerificationType {
+  PERSONAL
+  ENTERPRISE
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+// 用户已开通的最高认证主体（NONE/PERSONAL/ENTERPRISE），不代表当前操作主体。
+// 当前操作主体由 User.currentTenantId / X-Tenant-Id 决定；个人账号与企业账号并存并显式切换。
+// 购买/权益/发票的账号维度必须结合当前 tenant，不能仅靠“是否存在 ENTERPRISE VERIFIED”。
+model UserIdentityState {
+  userId                String              @id @map("user_id")
+  currentType           IdentitySubjectType @default(NONE) @map("current_type")
+  currentVerificationId String?             @map("current_verification_id")
+  changedAt             DateTime?           @map("changed_at")
+  createdAt             DateTime            @default(now()) @map("created_at")
+  updatedAt             DateTime            @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_identity_states")
+}
+
+enum IdentitySubjectType {
+  NONE
+  PERSONAL
+  ENTERPRISE
+}
+
+// 企业账户开通业务展示状态（异步执行态复用 OnboardingProvisioningOutbox，二者分层）。
+// status 固定 6 态（无 VERIFIED，见 M0 §10.1.4）：PENDING/VERIFYING/PROVISIONING/ACTIVE/FAILED_RETRYABLE/FAILED_FINAL。
+model EnterpriseAccountProvisioning {
+  id               String    @id @default(uuid())
+  userId           String    @map("user_id")
+  verificationId   String    @unique @map("verification_id")
+  tenantId         String?   @map("tenant_id")
+  billingAccountId String?   @map("billing_account_id")
+  status           String    @default("PENDING")
+  /// 议题二批一：「继续作废」的执行权租约。服务端每次抢占生成新的 exec UUID
+  /// （**不是** X-Request-Id —— 那是调用方可控、可重复的值，重复值会让已过期的旧 owner
+  /// 错误通过终态 CAS）。owner 与 at 必须成对写入/清空。
+  voidExecOwner    String?   @map("void_exec_owner")
+  voidExecAt       DateTime? @map("void_exec_at")
+  lastError        String?   @map("last_error")
+  attempts         Int       @default(0)
+  nextRetryAt      DateTime? @map("next_retry_at")
+  // 旧流程的一次性工作区切换回执字段。当前个人/企业主体并存，不再驱动强制切换。
+  tenantSwitchedAt DateTime? @map("tenant_switched_at")
+  completionVerifiedAt DateTime? @map("completion_verified_at")
+  completionProof Json? @map("completion_proof")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  @@index([userId, status])
+  @@index([tenantId])
+  @@index([billingAccountId])
+  @@map("enterprise_account_provisionings")
+}
+
+// 实名历史/审计事件。UserVerification 受 @@unique([userId, type, releaseSlot]) 只存「每类型最新的活行」+ 全部已释放历史行，
+// 多次提交/失败/重试/变更历史落此表。detail 仅允许脱敏键（见 M0 §10.1.6）。
+model UserVerificationEvent {
+  id           String           @id @default(uuid())
+  userId       String           @map("user_id")
+  type         VerificationType
+  action       String // SUBMIT / VERIFY_PASS / VERIFY_REJECT / PROVISION_START / PROVISION_ACTIVE / PROVISION_FAIL / RETRY / REVOKE
+  fromStatus   String?          @map("from_status")
+  toStatus     String?          @map("to_status")
+  bizCode      String?          @map("biz_code") // 阿里云 Result.BizCode 1/2/3
+  operatorType String           @default("SYSTEM") @map("operator_type") // SYSTEM / USER / ADMIN
+  operatorId   String?          @map("operator_id") // ADMIN 补救时=管理员id；USER=userId；SYSTEM=null
+  detail       Json? // 仅脱敏键：merchantBizId/errorCode/providerLatencyMs/licenseFileId
+  createdAt    DateTime         @default(now()) @map("created_at")
+
+  @@index([userId, type])
+  @@index([userId, createdAt])
+  @@map("user_verification_events")
+}
+
+// 营业执照文件记录（文件本体落对象存储；两阶段 objectKey，见 M0 §10.1.7）。
+model EnterpriseVerificationFile {
+  id               String   @id @default(uuid())
+  userId           String   @map("user_id")
+  verificationId   String?  @map("verification_id")
+  // 文件用途（additive，默认 license 兼容存量）：license=营业执照 / payment_proof=公对公转账截图。
+  kind             String   @default("license")
+  objectKey        String   @map("object_key")
+  sha256           String
+  contentType      String   @map("content_type")
+  size             Int
+  originalFilename String   @map("original_filename")
+  status           String   @default("active") // active / superseded / deleted
+  uploadedAt       DateTime @default(now()) @map("uploaded_at")
+
+  @@index([userId])
+  @@index([verificationId])
+  @@index([userId, kind, status])
+  @@map("enterprise_verification_files")
+}
+
+// 企业认证人工审核单（additive，一期人工审核；见方案 §4.1）。
+// 以 verificationId 为唯一键承载「企业资料提交 → 待付款 → 待审核 → 通过/驳回」审核轴全生命周期与审计。
+// 与 EnterpriseAccountProvisioning（开通轴）正交：审核只管运营是否放行，开通只管 provisioning 是否落地。
+model EnterpriseOnboardingApplication {
+  id                 String    @id @default(uuid())
+  // 稳定申请编号 EVR-YYYYMMDD-xxxxxx：用户转账备注、邮件主题、财务线下对账辅助键、admin 检索。
+  applicationNo      String    @unique @map("application_no")
+  userId             String    @map("user_id")
+  verificationId     String    @unique @map("verification_id")
+  // AWAITING_PAYMENT / PENDING_REVIEW / APPROVED / REJECTED（见方案 §3.1）。
+  reviewStatus       String    @default("AWAITING_PAYMENT") @map("review_status")
+  verifyOutcome      String?   @map("verify_outcome") // 企业资料核验结论摘要（consistent/bypassed/fake）
+  verifiedAt         DateTime? @map("verified_at")
+  paymentProofFileId String?   @map("payment_proof_file_id") // 复用 EnterpriseVerificationFile(kind=payment_proof)
+  paymentReference   String?   @map("payment_reference") // 用户填写转账流水号/备注（辅助，非对账主键）
+  paymentAmount      Decimal?  @map("payment_amount") // 用户填写金额（仅记录，系统不校验）
+  paymentSubmittedAt DateTime? @map("payment_submitted_at")
+  reviewedBy         String?   @map("reviewed_by") // 运营 operator id
+  reviewedAt         DateTime? @map("reviewed_at")
+  // payment_proof / enterprise_info / provision_conflict（G1 作废退回）
+  rejectCategory     String?   @map("reject_category")
+  rejectReason       String?   @map("reject_reason")
+  reviewNote         String?   @map("review_note")
+  // null 表示历史来源未知；新自助/后台 writer 显式写各自来源及付款方式。
+  creationSource     String?   @map("creation_source")
+  paymentMode        String?   @map("payment_mode")
+
+  enterpriseAdminCreation EnterpriseAdminCreationRequest?
+
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  @@index([reviewStatus, updatedAt])
+  @@index([userId, reviewStatus])
+  @@unique([id, verificationId])
+  @@map("enterprise_onboarding_applications")
+}
+
+// 后台代办受理快照。开通状态以 EnterpriseAccountProvisioning 为权威，不重复存状态机。
+model EnterpriseAdminCreationRequest {
+  id                  String   @id @default(uuid())
+  createdByAdminId    String   @map("created_by_admin_id")
+  idempotencyKey      String   @map("idempotency_key")
+  fingerprintVersion  Int      @default(1) @map("fingerprint_version")
+  fingerprint         String   @db.VarChar(64)
+  source              String   @default("ADMIN_ASSISTED")
+  verificationMethod  String   @default("ADMIN_OFFLINE") @map("verification_method")
+  paymentMode         String   @default("ADMIN_WAIVED") @map("payment_mode")
+  ownerUserId         String   @map("owner_user_id")
+  ownerPhoneLookupKey String   @map("owner_phone_lookup_key") @db.VarChar(64)
+  ownerPhoneMasked    String   @map("owner_phone_masked")
+  ownerPhoneCiphertext String?  @map("owner_phone_ciphertext")
+  verificationId      String   @unique @map("verification_id")
+  applicationId       String   @unique @map("application_id")
+  uploadSessionId     String   @map("upload_session_id")
+  licenseUploadId     String   @unique @map("license_upload_id")
+  createdAt           DateTime @default(now()) @map("created_at")
+
+  ownerUser     User                            @relation(fields: [ownerUserId], references: [id], onDelete: Restrict)
+  verification  UserVerification                @relation(fields: [verificationId], references: [id], onDelete: Restrict)
+  application   EnterpriseOnboardingApplication @relation(fields: [applicationId, verificationId], references: [id, verificationId], onDelete: Restrict)
+  uploadSession EnterpriseAdminUploadSession    @relation(fields: [uploadSessionId], references: [id], onDelete: Restrict)
+  licenseUpload EnterpriseAdminLicenseUpload    @relation(fields: [licenseUploadId, uploadSessionId], references: [id, sessionId], onDelete: Restrict)
+  events        EnterpriseAdminCreationEvent[]
+
+  @@unique([createdByAdminId, idempotencyKey])
+  @@unique([applicationId, verificationId])
+  @@unique([licenseUploadId, uploadSessionId])
+  @@index([createdAt, id])
+  @@index([ownerUserId, createdAt])
+  @@index([createdByAdminId, createdAt])
+  @@map("enterprise_admin_creation_requests")
+}
+
+// Admin 身份不写入 User 身份字段；此会话支持先传执照、后选择客户。
+model EnterpriseAdminUploadSession {
+  id              String   @id @default(uuid())
+  uploaderAdminId String   @map("uploader_admin_id")
+  expiresAt       DateTime @map("expires_at")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  uploads  EnterpriseAdminLicenseUpload[]
+  requests EnterpriseAdminCreationRequest[]
+
+  @@index([uploaderAdminId, createdAt])
+  @@index([expiresAt])
+  @@map("enterprise_admin_upload_sessions")
+}
+
+// 先预留UPLOADING元数据，再写对象。清理用状态CAS，消费后永不清理执照对象。
+model EnterpriseAdminLicenseUpload {
+  id               String    @id @default(uuid())
+  sessionId        String    @map("session_id")
+  objectKey        String    @unique @map("object_key")
+  sha256           String    @db.VarChar(64)
+  contentType      String    @map("content_type")
+  size             Int
+  originalFilename String    @map("original_filename")
+  status           String    @default("UPLOADING")
+  uploadedAt       DateTime? @map("uploaded_at")
+  consumedAt       DateTime? @map("consumed_at")
+  cleanupAttempts  Int       @default(0) @map("cleanup_attempts")
+  cleanupError     String?   @map("cleanup_error")
+  writeOwner       String?   @map("write_owner")
+  writeLeaseUntil  DateTime? @map("write_lease_until")
+  cleanupOwner     String?   @map("cleanup_owner")
+  cleanupLeaseUntil DateTime? @map("cleanup_lease_until")
+  cleanupDueAt     DateTime? @map("cleanup_due_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  session EnterpriseAdminUploadSession    @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  request EnterpriseAdminCreationRequest?
+
+  @@index([sessionId, status])
+  @@index([status, updatedAt])
+  @@index([status, cleanupDueAt])
+  @@unique([id, sessionId])
+  @@map("enterprise_admin_license_uploads")
+}
+
+// 拒绝受理时requestId可空；关键事件与受理/开通/重试状态同事务，detail只允许脱敏关联值。
+model EnterpriseAdminCreationEvent {
+  id             String   @id @default(uuid())
+  requestId      String?  @map("request_id")
+  operatorType   String   @default("ADMIN") @map("operator_type")
+  operatorId     String?  @map("operator_id")
+  correlationId  String   @map("correlation_id")
+  idempotencyKey String?  @map("idempotency_key")
+  action         String
+  errorCode      String?  @map("error_code")
+  detail         Json?
+  dedupKey       String?  @unique @map("dedup_key") @db.VarChar(64)
+  fingerprint    String?  @db.VarChar(64)
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  request EnterpriseAdminCreationRequest? @relation(fields: [requestId], references: [id], onDelete: Restrict)
+
+  @@index([requestId, createdAt])
+  @@index([operatorId, idempotencyKey, createdAt])
+  @@index([correlationId])
+  @@map("enterprise_admin_creation_events")
+}
+
+// 自助/后台共同主体占用。usccKey是独立域HMAC，不存明文USCC；释放历史写审计事件。
+model EnterpriseSubjectClaim {
+  usccKey        String    @id @map("uscc_key") @db.VarChar(64)
+  verificationId String    @map("verification_id")
+  userId         String    @map("user_id")
+  claimedAt      DateTime  @default(now()) @map("claimed_at")
+  releasedAt     DateTime? @map("released_at")
+  releaseReason  String?   @map("release_reason")
+
+  verification UserVerification @relation(fields: [verificationId], references: [id], onDelete: Restrict)
+  claimant     User             @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([verificationId])
+  @@index([userId, releasedAt])
+  @@map("enterprise_subject_claims")
+}
+
+// 法务协议同意留痕：国内版（authing）充值前须同意《充值协议》，
+// facade 在创建 RECHARGE 订单时按当前版本强制校验并 upsert 此表（每个 userId+协议+版本一条）。
+// 仅记录用户/版本/时间/来源元数据，不含任何业务/支付数据，属用户域（ruidong_console）。
+model UserAgreementConsent {
+  id        String        @id @default(uuid())
+  userId    String        @map("user_id")
+  agreement AgreementType
+  version   String
+  ip        String?
+  userAgent String?       @map("user_agent")
+  agreedAt  DateTime      @default(now()) @map("agreed_at")
+  createdAt DateTime      @default(now()) @map("created_at")
+  updatedAt DateTime      @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, agreement, version])
+  @@index([userId])
+  @@map("user_agreement_consents")
+}
+
+enum AgreementType {
+  RECHARGE
+  SUBSCRIPTION
+  // 实名（个人信息核验）授权同意。真实核验模式下提交实名前须同意，调阿里云前留痕。
+  REALNAME
+}
+
+// 运行时下发配置（user 自有，仅本服务读写，替代旧的跨域 system_configs）。
+// admin 控制台经 internal API（PUT internal/user/admin/deployment-config）
+// 下发 authConfig / oauthConfig 等公开参数至此；机密一律留本服务 env，不落此表。
+model RuntimeConfig {
+  key       String   @id
+  value     String   @default("{}")
+  version   BigInt   @default(0)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("runtime_configs")
+}
+
+model OnboardingProvisioningOutbox {
+  id             String    @id @default(uuid())
+  userId         String    @map("user_id")
+  step           String
+  source         String    @default("register_free")
+  idempotencyKey String    @unique @map("idempotency_key")
+  payload        Json
+  status         String    @default("PENDING")
+  attempts       Int       @default(0)
+  maxAttempts    Int       @default(12) @map("max_attempts")
+  nextRunAt      DateTime  @default(now()) @map("next_run_at")
+  lockedAt       DateTime? @map("locked_at")
+  claimedBy      String?   @map("claimed_by")
+  lastError      String?   @map("last_error")
+  processedAt    DateTime? @map("processed_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  @@index([userId, step])
+  @@index([status, nextRunAt])
+  @@index([status, lockedAt])
+  @@map("onboarding_provisioning_outbox")
+}
+
+model UserMirrorOutbox {
+  id              String    @id @default(uuid())
+  userId          String    @map("user_id")
+  eventType       String    @default("user.updated") @map("event_type")
+  idempotencyKey  String    @unique @map("idempotency_key")
+  payload         Json
+  sourceUpdatedAt DateTime? @map("source_updated_at")
+  status          String    @default("PENDING")
+  attempts        Int       @default(0)
+  maxAttempts     Int       @default(24) @map("max_attempts")
+  nextRunAt       DateTime  @default(now()) @map("next_run_at")
+  lockedAt        DateTime? @map("locked_at")
+  claimedBy       String?   @map("claimed_by")
+  lastError       String?   @map("last_error")
+  processedAt     DateTime? @map("processed_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  @@index([userId, sourceUpdatedAt])
+  @@index([status, nextRunAt])
+  @@index([status, lockedAt])
+  @@map("user_mirror_outbox")
+}
+
+model WorkspaceMirrorOutbox {
+  id             String    @id @default(uuid())
+  tenantId       String    @map("tenant_id")
+  userId         String    @map("user_id")
+  eventType      String    @default("workspace_member.updated") @map("event_type")
+  idempotencyKey String    @unique @map("idempotency_key")
+  payload        Json
+  status         String    @default("PENDING")
+  attempts       Int       @default(0)
+  maxAttempts    Int       @default(24) @map("max_attempts")
+  nextRunAt      DateTime  @default(now()) @map("next_run_at")
+  lockedAt       DateTime? @map("locked_at")
+  claimedBy      String?   @map("claimed_by")
+  lastError      String?   @map("last_error")
+  processedAt    DateTime? @map("processed_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  @@index([tenantId, userId, createdAt])
+  @@index([status, nextRunAt])
+  @@index([status, lockedAt])
+  @@index([eventType, tenantId, userId])
+  @@map("workspace_mirror_outbox")
+}
+
+model Tenant {
+  id               String    @id @default(uuid())
+  name             String
+  slug             String?   @unique
+  type             String    @default("personal")
+  status           String    @default("active")
+  ownerUserId      String    @map("owner_user_id")
+  /// 企业主体分组键：仅 enterprise 写入，与 billing 企业账户 id 对齐；personal/team 为 null。
+  billingAccountId String?   @map("billing_account_id")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+  deletedAt        DateTime? @map("deleted_at")
+
+  owner           User           @relation("TenantOwner", fields: [ownerUserId], references: [id], onDelete: Cascade)
+  currentForUsers User[]         @relation("CurrentTenant")
+  members         TenantMember[]
+  invites         TenantInvite[]
+  apiKeys         ApiKey[]
+
+  @@index([ownerUserId])
+  @@index([status])
+  @@index([billingAccountId])
+  @@map("tenants")
+}
+
+model TenantMember {
+  id          String   @id @default(uuid())
+  tenantId    String   @map("tenant_id")
+  userId      String   @map("user_id")
+  // 仅 owner/member；owner 必须与 Tenant.ownerUserId 指向同一用户。
+  role        String   @default("member")
+  status      String   @default("active")
+  displayName String?  @map("display_name")
+  joinedAt    DateTime @default(now()) @map("joined_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User   @relation("TenantMembershipUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, userId])
+  @@index([userId])
+  @@index([tenantId, role])
+  @@map("tenant_members")
+}
+
+model TenantInvite {
+  id              String    @id @default(uuid())
+  tenantId        String    @map("tenant_id")
+  email           String?
+  // Phone-only invitations never persist the full phone number. Matching is
+  // performed by the keyed digest; the masked value is display-only.
+  phoneLookupKey  String?   @map("phone_lookup_key")
+  phoneMasked     String?   @map("phone_masked")
+  // 自助邀请只允许 member；owner 仅由工作区/企业开通流程建立。
+  role            String    @default("member")
+  status          String    @default("accepted")
+  invitedByUserId String?   @map("invited_by_user_id")
+  displayName     String?   @map("display_name")
+  tokenHash       String?   @unique @map("token_hash")
+  expiresAt       DateTime? @map("expires_at")
+  acceptedAt      DateTime? @map("accepted_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  tenant  Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  inviter User?  @relation("TenantInviteInviter", fields: [invitedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([email])
+  @@index([phoneLookupKey])
+  @@map("tenant_invites")
+}
+
+model ApiKey {
+  id                         String    @id @default(uuid())
+  userId                     String    @map("user_id")
+  tenantId                   String    @map("tenant_id")
+  productId                  String?   @map("product_id")
+  codingPlanEntitlementId    String?   @map("coding_plan_entitlement_id")
+  name                       String
+  prefix                     String
+  keyHash                    String    @unique @map("key_hash")
+  keyEncrypted               String?   @map("key_encrypted")
+  isActive                   Boolean   @default(true) @map("is_active")
+  allowedModels              String?   @map("allowed_models")
+  budgetUsd                  Decimal?  @map("budget_usd") @db.Decimal(20, 12)
+  expiresAt                  DateTime? @map("expires_at")
+  ipWhitelist                String?   @map("ip_whitelist")
+  rateLimitRpm               Int?      @default(60) @map("rate_limit_rpm")
+  rateLimitTpm               Int?      @map("rate_limit_tpm")
+  concurrencyLimit           Int?      @map("concurrency_limit")
+  sseConcurrency             Int?      @map("sse_concurrency")
+  maxTokensPerCall           Int?      @map("max_tokens_per_call")
+  maxMessages                Int?      @map("max_messages")
+  allowTools                 Boolean   @default(true) @map("allow_tools")
+  allowVision                Boolean   @default(true) @map("allow_vision")
+  provisioningStatus         String    @default("PROVISIONING") @map("provisioning_status")
+  provisioningError          String?   @map("provisioning_error")
+  provisioningSequence       Int       @default(0) @map("provisioning_sequence")
+  billingProvisionedSequence Int       @default(0) @map("billing_provisioned_sequence")
+  billingMirroredAt          DateTime? @map("billing_mirrored_at")
+  activatedAt                DateTime? @map("activated_at")
+  lastUsedAt                 DateTime? @map("last_used_at")
+  createdAt                  DateTime  @default(now()) @map("created_at")
+  deletedAt                  DateTime? @map("deleted_at")
+
+  user               User                       @relation(fields: [userId], references: [id])
+  tenant             Tenant                     @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  provisioningOutbox ApiKeyProvisioningOutbox[]
+
+  @@index([userId])
+  @@index([userId, productId])
+  @@index([tenantId])
+  @@index([tenantId, productId])
+  @@index([productId])
+  @@index([codingPlanEntitlementId])
+  @@index([provisioningStatus])
+  @@map("api_keys")
+}
+
+model ApiKeyProvisioningOutbox {
+  id             String    @id @default(uuid())
+  apiKeyId       String    @map("api_key_id")
+  eventType      String    @map("event_type")
+  sequence       Int
+  idempotencyKey String    @unique @map("idempotency_key")
+  payload        Json
+  status         String    @default("PENDING")
+  attempts       Int       @default(0)
+  maxAttempts    Int       @default(24) @map("max_attempts")
+  nextRunAt      DateTime  @default(now()) @map("next_run_at")
+  lockedAt       DateTime? @map("locked_at")
+  claimedBy      String?   @map("claimed_by")
+  lastError      String?   @map("last_error")
+  processedAt    DateTime? @map("processed_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  apiKey ApiKey @relation(fields: [apiKeyId], references: [id], onDelete: Cascade)
+
+  @@unique([apiKeyId, sequence])
+  @@index([apiKeyId])
+  @@index([apiKeyId, sequence])
+  @@index([status, nextRunAt])
+  @@index([status, lockedAt])
+  @@index([eventType, apiKeyId])
+  @@map("api_key_provisioning_outbox")
+}
+
+model TeamMember {
+  id       String   @id @default(uuid())
+  ownerId  String   @map("owner_id")
+  userId   String   @map("user_id")
+  role     String   @default("member")
+  status   String   @default("active")
+  joinedAt DateTime @default(now()) @map("joined_at")
+
+  owner  User @relation("TeamOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  member User @relation("TeamMember", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([ownerId, userId])
+  @@index([ownerId])
+  @@map("team_members")
+}
+
+model Ticket {
+  id           String         @id @default(uuid())
+  ticketNumber String         @unique @map("ticket_number")
+  userId       String         @map("user_id")
+  subject      String
+  category     TicketCategory
+  priority     TicketPriority @default(NORMAL)
+  status       TicketStatus   @default(OPEN)
+  assigneeId   String?        @map("assignee_id")
+  createdAt    DateTime       @default(now()) @map("created_at")
+  resolvedAt   DateTime?      @map("resolved_at")
+  closedAt     DateTime?      @map("closed_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+
+  user     User            @relation(fields: [userId], references: [id])
+  messages TicketMessage[]
+
+  @@index([userId])
+  @@index([status, priority])
+  @@index([assigneeId, status])
+  @@index([createdAt])
+  @@map("tickets")
+}
+
+enum TicketCategory {
+  BILLING
+  TECHNICAL
+  REFUND
+  FEATURE
+  OTHER
+}
+
+enum TicketPriority {
+  URGENT
+  HIGH
+  NORMAL
+  LOW
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+model TicketMessage {
+  id          String           @id @default(uuid())
+  ticketId    String           @map("ticket_id")
+  authorType  TicketAuthorType @map("author_type")
+  authorId    String           @map("author_id")
+  content     String
+  attachments String           @default("[]")
+  isInternal  Boolean          @default(false) @map("is_internal")
+  createdAt   DateTime         @default(now()) @map("created_at")
+
+  ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId, createdAt])
+  @@map("ticket_messages")
+}
+
+enum TicketAuthorType {
+  USER
+  ADMIN
+  SYSTEM
+}
+
+model PortalAnnouncement {
+  revision String @default(dbgenerated("(gen_random_uuid())::text"))
+  segmentId String? @map("segment_id")
+  id             String    @id
+  title          String
+  content        String
+  type           String
+  targetAudience String    @map("target_audience")
+  isActive       Boolean   @map("is_active")
+  startAt        DateTime? @map("start_at")
+  endAt          DateTime? @map("end_at")
+  publishedAt    DateTime  @map("published_at")
+  updatedAt      DateTime  @map("updated_at")
+
+  reads PortalAnnouncementRead[]
+  deliveries PortalAnnouncementDelivery[]
+  opens PortalAnnouncementOpen[]
+
+  @@index([isActive, publishedAt])
+  @@map("portal_announcements")
+}
+
+model PortalAnnouncementRead {
+  userId         String   @map("user_id")
+  announcementId String   @map("announcement_id")
+  readAt         DateTime @default(now()) @map("read_at")
+
+  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  announcement PortalAnnouncement @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+
+  @@id([userId, announcementId])
+  @@index([userId, readAt])
+  @@map("portal_announcement_reads")
+}
+
+model PortalAnnouncementDelivery {
+  userId String @map("user_id")
+  announcementId String @map("announcement_id")
+  deliveredAt DateTime @default(now()) @map("delivered_at")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  announcement PortalAnnouncement @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+  @@id([userId, announcementId])
+  @@index([announcementId])
+  @@map("portal_announcement_deliveries")
+}
+model PortalAnnouncementOpen {
+  id String @id @default(uuid())
+  userId String @map("user_id")
+  announcementId String @map("announcement_id")
+  openedAt DateTime @default(now()) @map("opened_at")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  announcement PortalAnnouncement @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+  @@index([announcementId, openedAt])
+  @@map("portal_announcement_opens")
+}
+model PortalAnnouncementSyncState {
+  id Int @id
+  version Int @default(0)
+  @@map("portal_announcement_sync_state")
+}

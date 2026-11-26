@@ -1,0 +1,1847 @@
+{
+  "tokenPlanPromo": {
+    "title": "TokenPlan 活动上线",
+    "description": "订阅 GLM Coding Pro V2、Kimi 等厂商套餐 —— 旗舰模型、精选 MCP 工具、更快的生成速度。订阅后即可管理用量并创建 API Key。",
+    "go": "立即购买",
+    "dismiss": "以后再说"
+  },
+  "verification": {
+    "title": "实名认证",
+    "description": "购买套餐前需完成个人实名认证，请选择证件类型并完成认证。",
+    "personal": "个人",
+    "enterprise": "企业",
+    "idTypeMainland": "内地居民",
+    "idTypeHmt": "港澳台居民",
+    "personalHint": "个人实名：提供姓名与身份证号完成核验。",
+    "enterpriseHint": "企业实名：提供企业名称与统一社会信用代码完成核验。",
+    "startVerification": "开始实名认证",
+    "confirmDone": "我已完成认证",
+    "checking": "正在校验...",
+    "startHint": "请在认证流程中完成信息填写，完成后点击「我已完成认证」。",
+    "notCompleted": "尚未检测到认证完成，请完成后重试。",
+    "syncFailed": "认证状态同步失败，请稍后重试。",
+    "alreadyVerified": "你已完成实名认证。",
+    "continue": "继续",
+    "realName": "姓名",
+    "realNamePlaceholder": "请输入真实姓名",
+    "idCard": "身份证号",
+    "idCardPlaceholder": "请输入身份证号",
+    "hmtCert": "港澳台居民居住证号",
+    "hmtCertPlaceholder": "请输入港澳台居民居住证号",
+    "hmtHint": "港澳台居民请使用「港澳台居民居住证」完成认证；暂不支持港澳居民来往内地通行证（回乡证）、台湾居民来往大陆通行证（台胞证）。",
+    "enterpriseName": "企业名称",
+    "enterpriseNamePlaceholder": "请输入企业名称",
+    "uscc": "统一社会信用代码",
+    "usccPlaceholder": "请输入统一社会信用代码",
+    "personalRequired": "请填写姓名和身份证号",
+    "identityRequired": "请填写姓名和证件号",
+    "enterpriseRequired": "请填写企业名称和统一社会信用代码",
+    "submit": "提交实名认证",
+    "submitting": "提交中...",
+    "submitFailed": "实名认证提交失败，请重试",
+    "consent": "您理解并同意 {{brand}} 开放平台有权自行或委托第三方，审查您在实名认证时提供的信息是否真实、准确及有效；若提供虚假信息，由此带来的全部后果由您承担。",
+    "consentRequired": "请先阅读并同意实名认证授权",
+    "sensitiveHint": "该信息属于敏感个人信息，请您谨慎提供。若泄露，可能危害您的人身、财产安全。我们将严格遵守相关法律法规，保护您的个人信息。",
+    "bannerHint": "完成实名认证后才能购买套餐与开通服务",
+    "bannerAction": "去实名",
+    "gateChecking": "正在确认实名状态…",
+    "gateTitle": "需要先完成实名认证",
+    "gateDescription": "根据相关法规要求，使用模型调用、API 密钥等功能前需完成实名认证。完成后即可正常使用全部功能。",
+    "gateAction": "前往实名认证",
+    "enterpriseManagedBanner": "当前企业认证或账户开通尚未完成，请联系企业管理员处理",
+    "enterpriseManagedGateTitle": "企业认证尚未完成",
+    "enterpriseManagedGateDescription": "当前企业的认证及账户开通由企业管理员统一维护，请联系企业管理员完成后再使用此功能。",
+    "tabPersonal": "个人认证",
+    "tabEnterprise": "企业认证",
+    "licenseLabel": "营业执照",
+    "licenseHint": "支持 JPG、PNG、PDF，单文件不超过 10MB。系统会先校验企业名称与统一社会信用代码一致性；营业执照作为企业主体凭证，用于运营人工审核与后台追溯。",
+    "licenseChoose": "选择文件",
+    "licenseUploading": "上传中…",
+    "licenseRequired": "请上传营业执照",
+    "licenseInvalidType": "仅支持 JPG、PNG、PDF 格式的营业执照",
+    "licenseTooLarge": "营业执照文件不能超过 10MB",
+    "licenseMimeMismatch": "文件内容与扩展名不一致，请重新选择 JPG、PNG 或 PDF 文件",
+    "licenseUploaded": "已上传",
+    "enterpriseConsent": "您理解并同意平台有权自行或委托第三方审查您在企业认证时提供的信息是否真实、准确及有效；若提供虚假信息，由此带来的全部后果由您承担。",
+    "enterpriseSubmit": "提交企业认证",
+    "enterpriseSwitchWarning": "企业认证通过后会开通独立企业账号；个人账号仍保留个人认证、账务和工作区。可在右上角账号菜单切换企业账号。",
+    "changeToEnterprise": "变更为企业认证",
+    "provisioning": "企业账户开通中…",
+    "provisioned": "企业账户已开通",
+    "provisionFailedRetryable": "开通失败，可重试",
+    "provisionFailedFinal": "开通失败，需人工处理",
+    "provisionFailedGeneric": "企业账户开通失败，请联系平台运营处理",
+    "provisionFailedUsccConflict": "该统一社会信用代码已绑定其他企业账户，请联系平台运营处理",
+    "retry": "重试开通",
+    "retrying": "重试中…",
+    "enterpriseVerifyInconsistent": "企业名称与统一社会信用代码不一致",
+    "enterpriseVerifyNotFound": "未查得该企业主体",
+    "enterpriseVerifyUnavailable": "企业核验服务暂不可用，请稍后重试",
+    "awaitingPaymentGuide": "请用贵司对公账户向软通动力公户转账任意金额（1 元以内即可）。付款方户名须与申请企业名一致（财务对账依据）。转账完成后填写实际打款金额并提交，财务确认到账后由运营审核。",
+    "corpAccountName": "开户名称",
+    "corpBankName": "开户银行",
+    "corpAccountNumber": "专属汇款账号",
+    "applicationNo": "申请编号（转账备注）",
+    "paymentAmount": "打款金额",
+    "paymentSubmittedAmount": "已提交打款金额",
+    "paymentSubmittedAt": "打款提交时间",
+    "paymentAmountPlaceholder": "请输入实际打款金额",
+    "paymentAmountRequired": "请填写正确的打款金额，最多保留两位小数",
+    "submitPaymentAmount": "提交打款金额",
+    "uploadProof": "上传转账截图",
+    "uploadingProof": "上传中…",
+    "paymentRejectedGuide": "付款信息未通过审核。请核对下方对公账户信息与申请编号后重新转账（或确认原转账信息），再重新填写实际打款金额提交审核。",
+    "rejectReason": "驳回原因",
+    "copy": "复制",
+    "copied": "已复制",
+    "copyFailed": "复制失败，请手动选中后复制",
+    "reVerify": "重新提交企业认证"
+  },
+  "auth": {
+    "login": "登录",
+    "loginOrRegister": "登录 / 注册",
+    "register": "注册",
+    "email": "邮箱",
+    "emailPlaceholder": "请输入邮箱",
+    "phone": "手机号",
+    "password": "密码",
+    "nickname": "昵称",
+    "loginTitle": "欢迎回来",
+    "registerTitle": "创建账号",
+    "loginButton": "登录",
+    "registerButton": "注册",
+    "noAccount": "没有账号？",
+    "hasAccount": "已有账号？",
+    "goRegister": "去注册",
+    "goLogin": "去登录",
+    "loginSuccess": "登录成功",
+    "registerSuccess": "注册成功",
+    "loginFailed": "登录失败",
+    "registerFailed": "注册失败",
+    "passwordLogin": "密码登录",
+    "smsLogin": "验证码登录",
+    "smsCode": "验证码",
+    "smsCodePlaceholder": "输入验证码",
+    "phonePlaceholder": "输入手机号",
+    "sendSmsCode": "获取验证码",
+    "smsCodeResend": "{{seconds}} 秒后重发",
+    "smsCodeSent": "验证码已发送",
+    "smsCodeSending": "发送中...",
+    "phoneRequired": "请输入手机号",
+    "phoneInvalid": "手机号格式不正确",
+    "phoneCodeRequired": "请输入手机号和验证码",
+    "smsCodeSendFailed": "验证码发送失败，请稍后重试",
+    "wechat": "微信登录",
+    "logtoNotConfigured": "微信登录暂未配置",
+    "loginPageTitle": "欢迎回来。",
+    "loginDescription": "使用工作邮箱登录，管理密钥、账务和用量。",
+    "loginDescriptionLogto": "使用手机号或邮箱登录，管理密钥、账务和用量。",
+    "registerPageTitle": "创建账号。",
+    "registerDescription": "使用工作邮箱创建 Auth0 账号，验证邮箱后即可登录。",
+    "registerDescriptionLogto": "使用邮箱验证码完成验证并设置密码，注册后即可登录；手机号用户可在登录页用验证码直接登录，首次登录自动创建账号。",
+    "smsAutoRegisterHint": "未注册的手机号验证通过后将自动创建账号。",
+    "emailInvalid": "邮箱格式不正确",
+    "emailCodeRequired": "请输入邮箱和验证码",
+    "passwordPlaceholder": "输入密码",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
+    "signingIn": "登录中...",
+    "registering": "注册中...",
+    "forgotPassword": "忘记密码？",
+    "emailCodeLogin": "邮箱验证码登录",
+    "passwordMigrationRequired": "登录服务已升级，请用手机或邮箱验证码重新设置密码后再登录",
+    "forgotPasswordTitle": "重置登录密码",
+    "resetPasswordDone": "密码已重置，请用新密码登录",
+    "sendingReset": "正在发送重置邮件...",
+    "or": "或",
+    "terms": "继续即表示你同意我们的服务条款和隐私政策。",
+    "agreementPrefix": "我已阅读并同意",
+    "agreementAnd": "和",
+    "agreementSuffix": "。",
+    "termsOfService": "服务条款",
+    "privacyPolicy": "隐私政策",
+    "agreementRequired": "请先阅读并同意服务条款和隐私政策。",
+    "agreementAriaLabel": "我已阅读并同意服务条款和隐私政策",
+    "emailPasswordRequired": "请填写邮箱和密码",
+    "loginAccount": "手机号或邮箱",
+    "loginAccountPlaceholder": "请输入手机号或邮箱",
+    "accountPasswordRequired": "请填写手机号/邮箱和密码",
+    "accountFormatInvalid": "账号或密码错误，登录失败",
+    "passwordEmpty": "密码不能为空",
+    "resetEmailRequired": "请先填写邮箱，系统会向该邮箱发送重置密码邮件。",
+    "resetEmailOnly": "重置密码仅支持邮箱，请输入注册邮箱。",
+    "resetNotice": "重置密码邮件已发送，请检查邮箱。",
+    "resetFailed": "密码重置请求失败",
+    "registerVerifyNotice": "验证邮件已发送，请先完成邮箱验证，然后返回登录。",
+    "auth0NotConfigured": "Auth0 登录未配置，请联系支持。",
+    "autoTitle": "正在进入控制台",
+    "autoDescription": "正在使用当前账号完成安全登录，请稍候...",
+    "autoContinue": "如果没有自动跳转，点击继续",
+    "continuingLogin": "正在继续安全登录...",
+    "name": "姓名",
+    "namePlaceholder": "你的昵称",
+    "confirmPassword": "确认密码",
+    "confirmPasswordPlaceholder": "再次输入密码",
+    "passwordMinPlaceholder": "至少 8 位",
+    "passwordMismatch": "两次输入的密码不一致",
+    "passwordTooShort": "密码长度至少 8 位",
+    "emailCode": "邮箱验证码",
+    "emailCodePlaceholder": "请输入邮件中的验证码",
+    "sendEmailCode": "获取验证码",
+    "emailCodeSending": "发送中...",
+    "emailCodeSent": "验证码已发送到邮箱",
+    "emailCodeSendFailed": "验证码发送失败，请稍后重试",
+    "logtoNotConfigured": "登录服务未配置，请联系客服",
+    "forgotPasswordEmailHint": "请输入账号邮箱，若已注册，我们会发送验证码到该邮箱"
+  },
+  "common": {
+    "loading": "加载中...",
+    "error": "出错了",
+    "retry": "重试",
+    "confirm": "确认",
+    "cancel": "取消",
+    "save": "保存",
+    "delete": "删除",
+    "edit": "编辑",
+    "create": "创建",
+    "refresh": "刷新",
+    "search": "搜索",
+    "close": "关闭",
+    "noData": "暂无数据"
+  },
+  "nav": {
+    "tokenPlan": "TokenPlan",
+    "console": "API",
+    "models": "模型",
+    "docs": "文档"
+  },
+  "platform": {
+    "logoBadge": "API Platform",
+    "documentTitle": "Raytone API Platform"
+  },
+  "account": {
+    "menu": "账户菜单",
+    "userFallback": "用户",
+    "switchAccount": "切换账号",
+    "switchFailed": "账号切换失败",
+    "subjects": {
+      "personal": "个人账号",
+      "enterprise": "企业账号",
+      "team": "团队账号"
+    },
+    "language": "语言",
+    "languages": {
+      "zh": "中文",
+      "en": "English"
+    },
+    "signOut": "退出登录",
+    "account": "账户",
+    "session": "会话"
+  },
+  "console": {
+    "navigationLabel": "API 导航",
+    "groups": {
+      "account": "账户",
+      "api": "API"
+    },
+    "nav": {
+      "accountInfo": "账户信息",
+      "verification": "实名认证",
+      "usage": "用量",
+      "apiKeys": "API 密钥",
+      "credits": "额度",
+      "recharge": "充值",
+      "creditDetails": "额度明细",
+      "rechargeDetails": "充值明细",
+      "billing": "账单",
+      "invoiceIssuance": "发票开具",
+      "workspace": "工作区",
+      "members": "成员",
+      "referral": "推介计划",
+      "announcements": "公告通知"
+    },
+    "navDescriptions": {
+      "accountInfo": "查看账号和 UID。",
+      "verification": "完成个人或企业实名认证。",
+      "usage": "查看请求、Token、成本与延迟。",
+      "apiKeys": "创建、轮换和停用网关凭证。",
+      "credits": "购买 API 使用额度并查看额度包。",
+      "recharge": "账户充值并查看充值金额。",
+      "creditDetails": "查看购买本金和 Voucher 明细。",
+      "rechargeDetails": "查看充值本金和赠送金额明细。",
+      "billing": "查看 API 消耗与扣费记录。",
+      "invoiceIssuance": "申请发票并维护发票信息。",
+      "workspace": "管理工作区。",
+      "members": "管理工作区成员。",
+      "referral": "获取属于您的唯一推广链接。",
+      "announcements": "查看平台活动、维护与产品通知。"
+    }
+  },
+  "tokenPlan": {
+    "navigationLabel": "TokenPlan 导航",
+    "groups": {
+      "raytone": "TokenPlan",
+      "vendor": "厂商套餐",
+      "billing": "账单与发票"
+    },
+    "nav": {
+      "quota": "套餐额度",
+      "benefits": "套餐权益",
+      "market": "市场",
+      "purchased": "已购套餐",
+      "billing": "账单",
+      "invoices": "发票"
+    },
+    "benefits": {
+      "title": "套餐权益",
+      "description": "升级 TokenPlan，解锁更多额度、更高速率限制与更长上下文。",
+      "currentTitle": "权益概览",
+      "planTitle": "当前套餐",
+      "period": {
+        "monthly": "按月",
+        "quarterly": "按季度",
+        "yearly": "按年"
+      },
+      "items": {
+        "quota": {
+          "title": "套餐额度",
+          "description": "按订阅周期发放额度，当前账户共用同一额度池。"
+        },
+        "rate": {
+          "title": "调用频限",
+          "description": "套餐内置 RPM、TPM 和单次调用上限，用于控制稳定吞吐。"
+        },
+        "context": {
+          "title": "上下文能力",
+          "description": "根据套餐配置开放不同的模型上下文窗口和调用规模。"
+        },
+        "security": {
+          "title": "账户权限",
+          "description": "订阅、额度和 API Key 均按当前账户隔离。"
+        }
+      }
+    },
+    "market": {
+      "title": "厂商套餐市场",
+      "description": "选择智谱、Kimi 等厂商套餐，购买后可在已购套餐中查看用量并生成 API Key。",
+      "catalogTitle": "可购买厂商套餐",
+      "credits": "月度额度 {{value}}",
+      "pending": "待配置",
+      "purchaseAction": "购买",
+      "soldOutAction": "售罄",
+      "soldOutNote": "该套餐已售罄",
+      "activeAction": "已购买",
+      "activeUntil": "当前套餐有效至 {{date}}"
+    },
+    "purchased": {
+      "title": "已购套餐",
+      "description": "选择已经购买的厂商套餐，查看对应用量并为该套餐生成 API Key。",
+      "packagesTitle": "已购套餐",
+      "packageDescription": "{{credits}} 月度额度 · {{rpm}} RPM",
+      "upstreamPackageDescription": "额度、模型和周期由上游厂商套餐继承",
+      "expiresAt": "到期时间 {{date}}",
+      "emptyTitle": "暂无已购厂商套餐",
+      "emptyDescription": "先在市场购买智谱、Kimi 等厂商套餐，购买成功后会显示在这里。",
+      "usage": {
+        "monthly": "本月用量",
+        "remaining": "剩余额度 {{value}}",
+        "rate": "频限明细",
+        "benefit": "我的权益",
+        "model": "模型权限",
+        "inherited": "上游继承",
+        "statsTitle": "用量统计",
+        "lastUpdated": "最近更新时间：{{date}}",
+        "fiveHour": "每5小时使用额度",
+        "weekly": "每周使用额度",
+        "toolsMonthly": "MCP 每月额度",
+        "fiveHourHelp": "模型每 5 小时额度已使用百分比。",
+        "weeklyHelp": "模型每周额度已使用百分比。",
+        "toolsMonthlyHelp": "MCP 工具每月额度已使用百分比。",
+        "level": "套餐层级",
+        "levelUnknown": "未返回层级",
+        "usedPercent": "已用 {{value}}%",
+        "usedSuffix": "已使用",
+        "notLimited": "未触发限制",
+        "unavailable": "暂不可用",
+        "noData": "暂无数据",
+        "resetAt": "重置时间：{{date}}",
+        "syncedAt": "同步于 {{date}}",
+        "updatedAt": "更新时间 {{date}}",
+        "summaryTitle": "使用详情",
+        "summaryDescription": "来自合作商套餐用量接口，按区间展示模型 Token 用量。",
+        "summaryUnavailable": "暂时无法获取 Token 用量。",
+        "summaryDay": "当日",
+        "summaryLast7Days": "近7天",
+        "summaryLast30Days": "近30天",
+        "modelsTotal": "模型用量",
+        "toolsTotal": "工具用量",
+        "tokenTotal": "Token 消耗总量",
+        "toolTotal": "工具调用总量",
+        "modelConsumption": "{{name}} 消耗",
+        "toolConsumption": "{{name}} 调用",
+        "chartEmpty": "当前范围暂无用量数据",
+        "topModel": "最高模型 {{name}} · {{value}}",
+        "topTool": "最高工具 {{name}} · {{value}}"
+      },
+      "apiKeys": {
+        "title": "API Keys",
+        "description": "这里创建的 Key 绑定到当前厂商套餐，每个套餐最多 {{limit}} 个。点击复制时会获取完整 Key；历史未加密保存的 Key 需要重新创建。",
+        "create": "新建 API Key",
+        "creating": "创建中...",
+        "limitHint": "已创建 {{count}}/{{limit}} 个",
+        "limitReached": "每个套餐最多创建 {{limit}} 个 API Key",
+        "validity": "当前套餐有效期：{{range}}",
+        "validityOpenEnded": "长期有效",
+        "showUpstreamKey": "查看原厂 Key",
+        "upstreamKeyTitle": "智谱套餐原厂 Key",
+        "upstreamKeyLoading": "正在获取原厂 Key...",
+        "upstreamKeyUnavailable": "暂时无法获取原厂 Key",
+        "upstreamKeyCombined": "原厂 Key",
+        "upstreamKeyNoResetHint": "【原厂 Key 不支持重置，请妥善保管】",
+        "upstreamApiKey": "API Key",
+        "upstreamSecretKey": "Secret Key",
+        "copyUpstreamKey": "复制",
+        "upstreamKeyExpires": "原厂套餐到期时间：{{date}}",
+        "upstreamBaseUrls": {
+          "title": "智谱原厂 Base URL",
+          "anthropicMessage": "Anthropic Messages 协议",
+          "openaiChatCompletion": "OpenAI Chat Completions 协议"
+        },
+        "createdTitle": "仅显示一次",
+        "createdDescription": "请立即保存，不要与他人共享 API Key。",
+        "copyAll": "复制连接信息",
+        "copyPrefix": "复制 Key 前缀",
+        "copyFullKey": "复制完整 Key",
+        "fullKeyUnavailable": "历史 Key 未加密保存，完整 Key 不可恢复，请重新创建",
+        "copyFailed": "复制失败，请手动选中 Key 后复制",
+        "empty": "暂无 API Key",
+        "emptyForPackage": "当前套餐下暂无 API Key",
+        "active": "生效中",
+        "inactive": "已停用",
+        "enable": "启用",
+        "disable": "停用",
+        "confirmDelete": "确认删除这个 API Key？",
+        "createFailed": "API Key 创建失败",
+        "deleteFailed": "API Key 删除失败",
+        "actionFailed": "API Key 操作失败",
+        "integrationGuide": {
+          "open": "使用密钥",
+          "title": "使用 API Key",
+          "description": "已为当前 Key 生成 Anthropic / OpenAI 协议配置，复制后即可接入。",
+          "loading": "正在获取完整 Key...",
+          "loadFailed": "获取完整 Key 失败，请稍后重试",
+          "copy": "复制",
+          "copied": "已复制",
+          "securityNote": "请勿把完整 Key 提交到代码仓库、公开截图或日志系统。",
+          "protocols": {
+            "anthropic": "Anthropic 协议",
+            "openai": "OpenAI 协议"
+          },
+          "shells": {
+            "posix": "macOS / Linux",
+            "cmd": "Windows CMD",
+            "powershell": "PowerShell"
+          },
+          "sections": {
+            "env": "环境变量",
+            "curl": "测试请求"
+          }
+        },
+        "createDialog": {
+          "title": "新建 API Key",
+          "description": "为当前套餐创建专属 Key，名称用于区分环境、项目或使用人。",
+          "packageLabel": "当前套餐",
+          "nameLabel": "Key 名称",
+          "namePlaceholder": "例如：生产环境 / Cursor / 团队项目",
+          "nameRequired": "请填写 API Key 名称",
+          "nameTooLong": "API Key 名称不能超过 {{limit}} 个字符",
+          "cancel": "取消",
+          "submit": "创建",
+          "creating": "创建中..."
+        },
+        "columns": {
+          "id": "API ID",
+          "name": "名称",
+          "createdAt": "创建时间",
+          "key": "Key",
+          "status": "状态码",
+          "actions": "操作"
+        }
+      }
+    },
+    "billingPage": {
+      "title": "账单",
+      "description": "合并展示 TokenPlan 与厂商套餐的订阅账单，便于统一对账和开票。",
+      "ordersTitle": "订阅账单",
+      "empty": "暂无 TokenPlan 订阅账单",
+      "invoiceAction": "开发票",
+      "columns": {
+        "date": "日期",
+        "product": "产品",
+        "validity": "有效期",
+        "total": "总计",
+        "paymentStatus": "付款状态",
+        "action": "操作"
+      },
+      "validity": {
+        "monthly": "1 个月",
+        "quarterly": "3 个月",
+        "yearly": "1 年"
+      },
+      "paymentStatus": {
+        "paid": "已支付",
+        "pending": "待支付",
+        "failed": "支付失败",
+        "canceled": "已取消",
+        "expired": "已过期",
+        "refunding": "退款中",
+        "refunded": "已退款",
+        "refundFailed": "退款失败"
+      },
+      "invoiceDialog": {
+        "title": "填写开票信息",
+        "description": "信息将用于开具发票与发送电子发票，请仔细核对",
+        "close": "关闭",
+        "amountTitle": "本单可开金额",
+        "originalPrice": "原价",
+        "discount": "折扣价",
+        "totalInvoiceable": "总可开金额",
+        "invoiceType": "发票类型",
+        "invoiceTypeNormal": "普通发票",
+        "invoiceTypeSpecial": "专用发票",
+        "profileKind": "抬头类型",
+        "invoiceTitle": "发票抬头",
+        "taxNo": "企业税号",
+        "email": "邮箱地址",
+        "billingAddress": "账单地址",
+        "note": "备注",
+        "notePlaceholder": "选填",
+        "cancel": "取消",
+        "submit": "提交"
+      }
+    },
+    "invoicesPage": {
+      "title": "发票",
+      "description": "查看 TokenPlan 的开票申请记录和处理状态。",
+      "recordsTitle": "开票记录",
+      "emptyTitle": "暂无开票记录",
+      "emptyDescription": "提交开票申请后，记录会显示在这里。",
+      "defaultProduct": "TokenPlan 套餐",
+      "tokenPlanAccountTitle": "TokenPlan 归属账户",
+      "tokenPlanAccountDescription": "TokenPlan 订单与发票归属 TokenPlan 账户，不受 API 工作区切换影响。",
+      "tokenPlanAccountMissing": "未找到 TokenPlan 归属账户，请刷新后重试或联系管理员。",
+      "columns": {
+        "date": "日期",
+        "product": "产品",
+        "amount": "开票金额",
+        "status": "状态",
+        "action": "操作"
+      }
+    }
+  },
+  "subscription": {
+    "title": "TokenPlan",
+    "description": "查看当前账户的 TokenPlan 订阅、套餐额度和可订阅套餐。",
+    "loadingDescription": "正在加载 TokenPlan 订阅状态。",
+    "selfOperated": {
+      "title": "TokenPlan · 套餐额度",
+      "description": "查看当前账户 TokenPlan 的订阅状态、套餐额度和可订阅套餐。",
+      "loadingDescription": "正在加载 TokenPlan 套餐额度。",
+      "productMissing": "{{brand}} TokenPlan 尚未启用，敬请期待。",
+      "planHint": "按当前账户的 TokenPlan 订阅计算。",
+      "plansEmpty": "即将上线，敬请期待。",
+      "defaultPlanDescription": "TokenPlan 套餐"
+    },
+    "resale": {
+      "title": "TokenPlan · 厂商套餐",
+      "description": "查看当前账户的厂商套餐订阅、套餐额度和可订阅套餐。",
+      "loadingDescription": "正在加载厂商套餐订阅状态。",
+      "productMissing": "厂商套餐尚未启用，请联系管理员配置转售产品。",
+      "planHint": "按当前账户的厂商套餐订阅计算。",
+      "plansEmpty": "暂无厂商可订阅套餐，请先在后台为转售 TokenPlan 配置套餐。",
+      "defaultPlanDescription": "厂商套餐"
+    },
+    "errors": {
+      "productMissing": "{{brand}} TokenPlan 尚未启用，敬请期待。",
+      "loadFailed": "订阅状态加载失败",
+      "paymentUnavailable": "支付链接未配置，请联系支持。",
+      "checkoutFailed": "订阅下单失败"
+    },
+    "status": {
+      "title": "订阅状态",
+      "active": "已订阅",
+      "expired": "已过期",
+      "none": "未订阅",
+      "noPlan": "未订阅",
+      "noExpiry": "无到期日"
+    },
+    "metrics": {
+      "plan": "当前套餐",
+      "planHint": "按当前账户的 TokenPlan 订阅计算。",
+      "credits": "剩余额度",
+      "creditsHint": "本周期已用 {{used}}",
+      "expiry": "到期时间",
+      "expiryHint": "续费成功后会刷新。"
+    },
+    "limits": {
+      "rpm": "RPM",
+      "tpm": "TPM",
+      "context": "上下文"
+    },
+    "plans": {
+      "title": "可订阅套餐",
+      "description": "选择套餐后将进入 Stripe 支付确认页。",
+      "empty": "暂无可订阅套餐，请先在后台为 TokenPlan 配置套餐。",
+      "defaultDescription": "TokenPlan 产品套餐",
+      "current": "当前",
+      "perMonth": "/ 月",
+      "billedMonthly": "按月支付",
+      "billedQuarterly": "按季度支付 {{value}} / 季",
+      "billedYearly": "按年支付 {{value}} / 年",
+      "monthlyCredits": "月度额度 {{value}}",
+      "rateLimit": "{{rpm}} RPM · {{tpm}} TPM",
+      "currentAction": "当前套餐",
+      "redirecting": "跳转中...",
+      "subscribe": "订阅",
+      "upgrade": "升级",
+      "switch": "切换",
+      "renew": "续订",
+      "downgradeBlocked": "不支持降档",
+      "soldOut": "售罄",
+      "downgradeBlockedHint": "自营套餐不支持降档，否则当前套餐的剩余抵扣额将作废。请用完本期后下月重新购买，或走退套餐流程。",
+      "switchConfirm": "切换到「{{plan}}」将替换当前自营套餐并迁移专属 Key；旧套餐剩余价值将按已付款抵扣新套餐费用（不结转积分）；若剩余价值高于目标套餐价格，暂不支持直接切换。确认继续？"
+    },
+    "planDetail": {
+      "title": "Plan Detail",
+      "plan": "套餐",
+      "credits": "周期额度",
+      "features": "权益"
+    },
+    "quota": {
+      "pageDescription": "查看当前账户的 TokenPlan 订阅，以及本周期额度的使用情况。",
+      "planTagline": "当前 TokenPlan 订阅。",
+      "renewsOn": "续期时间",
+      "planActions": "套餐操作",
+      "viewChangePlans": "查看 / 更换套餐",
+      "usageTitle": "额度用量",
+      "usageDescription": "周期额度由当前账户共用。",
+      "ofTotalRemaining": "剩余，共 {{total}} 周期额度",
+      "usageHint": "本周期已用 {{used}} · 已消耗 {{percent}}%",
+      "breakdownPlan": "套餐额度",
+      "breakdownBonus": "加油包额度",
+      "breakdownGrant": "奖励 / 赠送",
+      "limitsTitle": "速率与上下文上限",
+      "limitsDescription": "套餐内置的限额，用于保障稳定吞吐。",
+      "rule": {
+        "window": {
+          "days": "每 {{n}} 天",
+          "hours": "每 {{n}} 小时",
+          "minutes": "每 {{n}} 分钟",
+          "seconds": "每 {{n}} 秒"
+        },
+        "metric": {
+          "REQUESTS": "次请求",
+          "TOTAL_TOKENS": "Tokens",
+          "INPUT_TOKENS": "输入 Tokens",
+          "OUTPUT_TOKENS": "输出 Tokens",
+          "CREDITS": "积分"
+        },
+        "statLabel": "{{window}}{{metric}}",
+        "sharedSuffix": "（套餐共享）",
+        "limitsTitle": "套餐配额",
+        "limitsDescription": "按配额模板规则执行，限额由本套餐所有 Key 共享同一配额池计数。"
+      },
+      "keys": {
+        "title": "专属 API Key",
+        "description": "本套餐的调用凭证，配额按套餐共享池计数。",
+        "defaultName": "{{plan}} 专属 Key",
+        "create": "创建 Key",
+        "creating": "创建中…",
+        "createdTitle": "Key 创建成功",
+        "createdDescription": "明文 Key 仅显示一次，请立即复制并妥善保存。",
+        "copyAll": "复制 Base URL 与 Key",
+        "copyPrefix": "复制前缀",
+        "empty": "尚未创建专属 Key，点击右上角「创建 Key」开始接入。",
+        "active": "启用中",
+        "inactive": "已停用",
+        "enable": "启用",
+        "disable": "停用",
+        "confirmDelete": "确定删除该 API Key？删除后立即失效且不可恢复。",
+        "boundaryNote": "套餐调用请使用本页专属 Key；通用 API Keys 页的 Key 按余额充值计费，与套餐无关。",
+        "loadFailed": "加载专属 Key 失败",
+        "createFailed": "创建 Key 失败",
+        "actionFailed": "操作失败，请稍后重试",
+        "deleteFailed": "删除 Key 失败",
+        "copyFailed": "复制失败，请手动选择并复制",
+        "columns": {
+          "id": "ID",
+          "name": "名称",
+          "createdAt": "创建时间",
+          "key": "Key",
+          "status": "状态",
+          "actions": "操作"
+        }
+      },
+      "notSubscribedTitle": "尚未订阅",
+      "notSubscribedDesc": "订阅 TokenPlan 即可获得周期额度与更高的调用限额。",
+      "browsePlans": "浏览套餐与权益",
+      "cards": {
+        "weekTitle": "本周用量",
+        "fiveHourTitle": "5小时用量",
+        "monthTitle": "月度用量",
+        "currentBenefitTitle": "当前权益",
+        "currentPlanTitle": "当前套餐",
+        "expiresShort": "到期日 {{date}}",
+        "memberTag": "会员",
+        "monthlyCredits": "月度积分额度 {{value}}",
+        "expiresOn": "套餐到期 {{date}}",
+        "upgradeTitle": "升级套餐",
+        "upgradeHeadline": "解锁更高额度",
+        "viewPlans": "查看套餐",
+        "usedOfBudget": "已用 {{used}} / 预算 {{budget}}",
+        "sustainingNote": "月度套餐额度已用尽，正消耗加油包/赠送",
+        "upsellDepletedTitle": "额度不够？",
+        "upsellDepletedDesc": "升级解锁更高每月 / 每周 / 5h 积分",
+        "window": {
+          "ample": "额度充足",
+          "resetInMinutes": "{{n}} 分钟后重置",
+          "resetInHours": "{{n}} 小时后重置",
+          "resetInDays": "{{n}} 天后重置",
+          "waitingMonthlyReset": "等待月额度重置",
+          "quotaExhausted": "额度已用尽",
+          "waitingWeeklyReset": "等待周额度重置"
+        }
+      },
+      "freeCredits": {
+        "title": "免费体验积分",
+        "hint": "登录即可使用，先用免费积分体验，再选择合适的套餐。",
+        "unit": "可用积分"
+      }
+    },
+    "benefits": {
+      "perMonthEquivalent": "/ 月",
+      "creditRows": {
+        "monthly": "月度积分",
+        "week": "每周积分",
+        "fiveHour": "每 5 小时"
+      },
+      "creditsSuffix": "月度额度",
+      "contextSuffix": "上下文",
+      "unavailable": "暂不可订阅",
+      "prorationNote": "升级即时生效，当前套餐未使用的权益将折抵新套餐费用；暂不支持降档，如需更换更低档套餐，可在当前套餐到期后重新订阅。",
+      "promo": {
+        "badge": "限时",
+        "note": "活动价不含优惠码，最终以结算页为准"
+      }
+    }
+  },
+  "profile": {
+    "title": "账户信息",
+    "description": "查看账号和 UID。",
+    "information": "基本信息",
+    "emptyValue": "未设置",
+    "invoiceProfiles": {
+      "title": "开票抬头",
+      "description": "管理用于申请发票的抬头信息（名称、邮箱、账单地址）。"
+    },
+    "verification": {
+      "title": "认证信息",
+      "verified": "已认证",
+      "verifying": "认证中",
+      "unverified": "未认证",
+      "unverifiedHint": "完成实名认证后才能购买套餐与开通服务。",
+      "loading": "加载中...",
+      "goVerify": "去认证",
+      "type": "认证类型",
+      "personal": "个人",
+      "enterprise": "企业",
+      "realName": "姓名",
+      "idCard": "证件号",
+      "enterpriseName": "企业名称",
+      "uscc": "统一社会信用代码",
+      "verifiedAt": "认证时间",
+      "inheritedHint": "企业认证由企业管理员统一维护，工作区成员无需重复认证。",
+      "managedPendingHint": "企业认证及账户开通由企业管理员统一维护，当前尚未完成，请联系企业管理员处理。",
+      "enterprisePending": "企业（认证中）",
+      "enterpriseRejected": "企业（未通过）"
+    },
+    "basic": {
+      "title": "基础信息",
+      "description": "这些信息用于登录、账单记录和工作区成员识别。"
+    },
+    "security": {
+      "title": "安全设置",
+      "description": "定期更新密码以保护 API 资产和额度。",
+      "notice": "不要与他人共享登录密码或 API Key。团队协作请通过 Members 邀请成员。",
+      "loginPassword": "登录密码",
+      "loginPasswordDesc": "用于「手机号 + 密码」登录，建议设置高强度密码。",
+      "phoneRow": "手机号",
+      "phoneRowDesc": "用于登录、短信验证码与账户安全通知。",
+      "deleteAccount": "注销账号",
+      "deleteAccountDesc": "注销后账号将被停用，其下服务、数据及权益将无法恢复。",
+      "modify": "修改",
+      "deleteBtn": "注销",
+      "changePasswordTitle": "修改登录密码",
+      "changePhoneTitle": "修改手机号",
+      "bindPhoneTitle": "绑定手机号",
+      "verificationUnavailable": "暂无可用的验证方式，请绑定邮箱或等待短信服务启用。",
+      "smsPending": "短信服务尚未启用，可使用邮箱验证码修改密码或注销账号。",
+      "deleteAccountTitle": "注销账号",
+      "currentPhone": "当前手机号",
+      "newPhone": "新手机号",
+      "newPhonePlaceholder": "输入新手机号",
+      "currentPhoneCodeLabel": "当前手机验证码",
+      "newPhoneCodeLabel": "新手机验证码",
+      "passwordHint": "8-64 位，须包含字母和数字，可使用特殊字符",
+      "passwordPolicy": "密码需 8-64 位，须包含字母和数字，可使用特殊字符",
+      "noPhone": "当前账号未绑定手机号，暂无法使用该功能",
+      "samePhone": "新手机号与当前手机号相同",
+      "deleteWarning": "注销账号后，其下所有服务、数据及权益将被删除且无法恢复，请谨慎操作。",
+      "deleteConfirmHint": "我已知晓上述风险，确认注销账号。",
+      "cancellationAgreement": "《注销协议》",
+      "confirmDelete": "确认注销",
+      "emailRow": "邮箱",
+      "emailRowDesc": "绑定邮箱后可使用邮箱+密码登录。",
+      "bindEmail": "绑定邮箱",
+      "bindEmailTitle": "绑定邮箱",
+      "changeEmailTitle": "修改邮箱",
+      "currentEmail": "当前邮箱",
+      "newEmail": "新邮箱",
+      "newEmailPlaceholder": "请输入新邮箱",
+      "currentEmailCodeLabel": "当前邮箱验证码",
+      "newEmailCodeLabel": "新邮箱验证码",
+      "bindEmailCodeLabel": "邮箱验证码",
+      "emailBound": "邮箱绑定成功",
+      "emailChanged": "邮箱修改成功",
+      "emailUnbound": "邮箱已解绑",
+      "unbind": "解绑",
+      "unbindEmailTitle": "解绑邮箱",
+      "unbindEmailWarning": "解绑后无法使用邮箱登录，需重新绑定才能恢复。",
+      "passwordChanged": "登录密码已修改",
+      "phoneChanged": "手机号已修改",
+      "accountDeleted": "账号已注销"
+    },
+    "workspace": {
+      "title": "当前工作区",
+      "current": "工作区",
+      "role": "角色",
+      "count": "可访问工作区"
+    },
+    "fields": {
+      "account": "账号",
+      "userId": "User ID",
+      "emailPhone": "邮箱/手机号",
+      "email": "邮箱",
+      "phone": "手机号",
+      "uid": "UID",
+      "role": "账户角色",
+      "nickname": "显示名称",
+      "oldPassword": "当前密码",
+      "newPassword": "新密码",
+      "confirmPassword": "确认新密码",
+      "createdAt": "创建时间",
+      "updatedAt": "更新时间",
+      "status": "状态"
+    },
+    "status": {
+      "active": "正常",
+      "inactive": "已停用"
+    },
+    "actions": {
+      "copy": "复制",
+      "saveProfile": "保存资料",
+      "changePassword": "修改密码"
+    },
+    "validation": {
+      "nicknameTooShort": "用户名至少2个字符",
+      "nicknameTooLong": "用户名最多20个字符"
+    },
+    "toast": {
+      "profileSaved": "账户资料已更新",
+      "profileSaveFailed": "保存账户资料失败",
+      "passwordRequired": "请输入当前密码和新密码",
+      "passwordMismatch": "两次输入的新密码不一致",
+      "passwordSaved": "密码已更新",
+      "passwordSaveFailed": "修改密码失败",
+      "copied": "已复制"
+    }
+  },
+  "usage": {
+    "eyebrow": "API Usage",
+    "title": "用量统计",
+    "description": "基于 API Key 调用记录，聚合 Token、调用次数、成本、模型和 Key 维度。",
+    "actions": {
+      "recharge": "购买额度",
+      "exportCsv": "导出 CSV",
+      "exporting": "导出中..."
+    },
+    "balance": {
+      "label": "可用额度",
+      "workspaceBudgetLimited": "受 Workspace 预算限制"
+    },
+    "domestic": {
+      "actions": {
+        "recharge": "充值"
+      },
+      "balance": {
+        "label": "可用金额",
+        "workspaceBudgetLimited": "受 Workspace 预算限制"
+      }
+    },
+    "range": {
+      "7d": "近 7 天",
+      "30d": "近 30 天",
+      "90d": "近 90 天"
+    },
+    "filters": {
+      "dateSeparator": "至",
+      "allKeys": "全部 API Key",
+      "modelPlaceholder": "模型名",
+      "reset": "重置筛选"
+    },
+    "kpis": {
+      "tokens": "Token 用量",
+      "tokensHint": "{{count}} 次调用",
+      "cost": "花费",
+      "calls": "调用数",
+      "callsHint": "API Key 请求",
+      "avgTokens": "平均 Token",
+      "avgTokensHint": "单次调用均值",
+      "activeKeys": "活跃 Key",
+      "activeKeysHint": "{{count}} 个启用中",
+      "models": "模型",
+      "modelsHint": "本期被调用"
+    },
+    "trendMetrics": {
+      "tokens": "用量",
+      "calls": "调用",
+      "cost": "金额",
+      "total": "总计"
+    },
+    "sections": {
+      "trend": {
+        "title": "用量趋势",
+        "description": "{{startDate}} 至 {{endDate}}，按天聚合。"
+      },
+      "tokenMix": {
+        "title": "Token 构成",
+        "description": "按输入、缓存读取、缓存写入和输出拆分。"
+      },
+      "modelRank": {
+        "title": "模型排行",
+        "description": "按 Token 用量排序。"
+      },
+      "keyRank": {
+        "title": "API Key 排行",
+        "description": "识别消耗最高的接入方。"
+      },
+      "hourly": {
+        "title": "小时活跃",
+        "description": "按本地时间统计调用高峰。"
+      },
+      "details": {
+        "title": "聚合明细",
+        "description": "按日期、API Key、模型分组，共 {{count}} 个统计项。"
+      }
+    },
+    "tokenMix": {
+      "input": "输入",
+      "cacheRead": "缓存读取",
+      "cacheWrite": "缓存写入",
+      "output": "输出"
+    },
+    "empty": {
+      "trend": "暂无趋势数据",
+      "tokenMix": "暂无 Token 构成",
+      "modelRank": "暂无模型用量",
+      "keyRank": "暂无 Key 用量",
+      "hourly": "暂无小时分布",
+      "details": "暂无统计数据",
+      "filteredDetails": "无符合条件的统计项"
+    },
+    "details": {
+      "searchPlaceholder": "搜索模型或 Key",
+      "date": "日期",
+      "model": "模型",
+      "calls": "调用",
+      "cost": "金额",
+      "avgCost": "均价"
+    },
+    "pagination": {
+      "summary": "第 {{page}} / {{totalPages}} 页 · 共 {{count}} 个统计项",
+      "prev": "上一页",
+      "next": "下一页"
+    },
+    "rank": {
+      "meta": "{{tokens}} tokens · {{calls}} 次"
+    },
+    "units": {
+      "calls": "次"
+    },
+    "chart": {
+      "dateLabel": "日期 {{label}}"
+    },
+    "unknown": {
+      "model": "未知模型",
+      "key": "未知 Key"
+    },
+    "errors": {
+      "loadFailed": "用量数据加载失败"
+    }
+  },
+  "team": {
+    "currentWorkspace": "当前工作区",
+    "switchWorkspace": "切换工作区",
+    "createWorkspace": "创建工作区",
+    "workspaceName": "工作区名称",
+    "noWorkspace": "暂无工作区",
+    "types": {
+      "personal": "个人工作区",
+      "enterprise": "企业工作区",
+      "department": "部门工作区",
+      "team": "团队工作区",
+      "default": "默认工作区"
+    },
+    "roles": {
+      "owner": "管理员",
+      "member": "成员"
+    },
+    "errors": {
+      "switchFailed": "工作区切换失败",
+      "createFailed": "工作区创建失败"
+    }
+  },
+  "apiKeys": {
+    "title": "API 密钥",
+    "description": "创建、停用和审计 API 密钥。每个密钥可以限制模型范围，也可以设置独立消费上限。",
+    "loadingDescription": "正在加载密钥列表。",
+    "actions": {
+      "create": "新建 API 密钥",
+      "refresh": "刷新"
+    },
+    "listTitle": "密钥列表",
+    "searchPlaceholder": "搜索名称、ID、前缀或模型",
+    "filters": {
+      "all": "全部",
+      "active": "启用",
+      "inactive": "停用",
+      "allAccess": "全部权限",
+      "allModels": "全部模型",
+      "specificModels": "指定模型",
+      "budgeted": "有限额"
+    },
+    "columns": {
+      "name": "名称",
+      "key": "密钥标识",
+      "models": "模型权限",
+      "budget": "已消费 / 限额",
+      "limits": "网关限制",
+      "lastUsed": "最近使用",
+      "status": "状态",
+      "actions": "操作"
+    },
+    "empty": {
+      "noKeys": "还没有 API 密钥，先创建一个用于 API 调用。",
+      "noMatch": "没有符合条件的密钥。",
+      "noModels": "没有可选模型"
+    },
+    "row": {
+      "createdAt": "创建 {{date}}",
+      "copyPrefix": "复制密钥前缀",
+      "useKey": "使用密钥",
+      "fullKeyUnavailable": "历史 Key 未加密保存，完整 Key 不可恢复，请重新创建",
+      "unlimited": "不限额",
+      "noBudgetBlock": "不拦截消费",
+      "exhausted": "已用尽",
+      "defaultLimits": "默认限制",
+      "active": "启用",
+      "inactive": "停用",
+      "statusProvisioning": "同步中",
+      "statusActive": "启用",
+      "statusSuspended": "停用",
+      "statusFailed": "同步失败",
+      "statusRevoked": "已吊销",
+      "enable": "启用",
+      "disable": "停用",
+      "delete": "删除",
+      "neverUsed": "未使用",
+      "unpriced": "未配置价格",
+      "price": "输入 {{input}}/M · 输出 {{output}}/M",
+      "gateway": {
+        "concurrency": "并发 {{value}}",
+        "stream": "流式 {{value}}",
+        "tokens": "Token {{value}}",
+        "expires": "到期 {{date}}",
+        "ip": "IP {{count}}",
+        "disableTools": "禁用 Tools",
+        "disableVision": "禁用 Vision"
+      }
+    },
+    "usageGuide": {
+      "modelsUnavailable": "当前模型目录加载失败，请刷新页面后再复制调用示例。",
+      "title": "使用 API Key",
+      "description": "已为当前 Key 生成 Anthropic / OpenAI 协议配置，复制后即可接入。",
+      "loading": "正在获取完整 Key...",
+      "loadFailed": "获取完整 Key 失败，请稍后重试",
+      "copy": "复制",
+      "copied": "已复制",
+      "securityNote": "请勿把完整 Key 提交到代码仓库、公开截图或日志系统。",
+      "protocols": {
+        "anthropic": "Anthropic 协议",
+        "openai": "OpenAI 协议"
+      },
+      "shells": {
+        "posix": "macOS / Linux",
+        "cmd": "Windows CMD",
+        "powershell": "PowerShell"
+      },
+      "sections": {
+        "env": "环境变量",
+        "curl": "测试请求"
+      }
+    },
+    "createModal": {
+      "createdTitle": "API 密钥已创建",
+      "createdDescription": "请立即保存连接信息，完整密钥关闭后无法再次查看。",
+      "connectionInfo": "连接信息",
+      "connectionDescription": "OpenAI 兼容客户端使用下面的 Base URL 和密钥。",
+      "copyAll": "复制全部",
+      "copyBaseUrl": "复制 Base URL",
+      "copyApiKey": "复制 API 密钥",
+      "saved": "我已保存",
+      "title": "新建 API 密钥",
+      "description": "建议为每个环境和应用单独创建密钥，便于停用、限额和审计。",
+      "editTitle": "编辑 API 密钥",
+      "editDescription": "修改模型权限、消费限额或 TPM 等网关限制。保存后会同步到网关。",
+      "basicInfo": "基础信息",
+      "keyName": "密钥名称",
+      "keyPlaceholder": "例如：生产环境、内部测试",
+      "budgetLimit": "消费限额",
+      "noBudget": "不限额",
+      "setBudget": "设置限额",
+      "budgetPlaceholder": "例如 50",
+      "budgetHelp": "按该密钥的累计 API 消费拦截，不会按月重置。",
+      "expiryDate": "过期日期",
+      "expiryHelp": "留空为永不过期。",
+      "ipWhitelist": "IP 白名单",
+      "ipPlaceholder": "例如 203.0.113.10",
+      "ipHelp": "多个 IP 或 CIDR 用逗号分隔。",
+      "modelAccess": "模型权限",
+      "allModels": "全部模型",
+      "specificModels": "指定模型",
+      "searchModels": "搜索模型",
+      "loadingModels": "加载模型列表...",
+      "allModelsHelp": "该密钥可以访问当前开放的所有 API 模型。后续平台新增模型后也会自动可用。",
+      "rateLimits": "流控限制",
+      "guardrails": "请求护栏",
+      "rpmHelp": "RPM 默认每分钟 60 次；清空后不设置密钥级 RPM。",
+      "maxTokens": "单次最大 Token",
+      "maxMessages": "消息数上限",
+      "noLimit": "不限",
+      "summaryAllModels": "模型权限：全部模型",
+      "summarySelectedModels": "模型权限：已选择 {{count}} 个模型",
+      "summaryBudget": "消费限额：{{value}}",
+      "summaryNoBudget": "消费限额：不限额",
+      "summaryRpm": "RPM：{{value}}",
+      "summaryNoRpm": "RPM：不限",
+      "summaryConcurrency": "并发：{{value}}",
+      "create": "创建密钥",
+      "creating": "创建中...",
+      "saving": "保存中..."
+    },
+    "errors": {
+      "loadFailed": "加载失败",
+      "deleteFailed": "删除失败",
+      "actionFailed": "操作失败",
+      "createFailed": "创建失败",
+      "updateFailed": "保存失败",
+      "copyFailed": "复制失败，请手动选中后复制",
+      "productNotFound": "指定产品不存在或未启用",
+      "selectModel": "请至少选择一个模型",
+      "budgetRequired": "请输入大于 0 的消费限额",
+      "positiveInteger": "{{label}}必须是大于 0 的整数",
+      "gatewayInvalid": "网关限制配置不正确"
+    },
+    "confirmDelete": "确定删除该 API 密钥？删除后无法恢复。"
+  },
+  "credits": {
+    "title": "额度",
+    "description": "购买 API 使用额度，用于 API 按量调用；购买额度 1 年有效。",
+    "loadingDescription": "选择 API 使用额度金额。",
+    "amount": "购买金额",
+    "custom": "自定义",
+    "viewPricing": "查看价格",
+    "customAmount": "自定义金额",
+    "customAmountPlaceholder": "输入金额",
+    "customAmountRange": "最低 {{min}}，最高 {{max}}",
+    "total": "总计",
+    "paymentNote": "实际支付金额以支付渠道确认页为准。额度购买后将作为 API 使用权益生效，请按需购买。",
+    "bonusIncluded": "本次购买将额外赠送 {{amount}} 额度。",
+    "bonusFixed": "赠送 {{amount}} 额度",
+    "bonusPercent": "赠送 {{percent}}% 额度（{{amount}}）",
+    "noBonus": "无赠送额度",
+    "next": "购买额度",
+    "ordering": "下单中...",
+    "accountUnavailable": "账户主体尚未确认",
+    "creditToAccount": "额度将充入账户：{{account}}",
+    "agreement": {
+      "prefix": "我已阅读并同意",
+      "linkText": "《充值协议》",
+      "required": "请先阅读并同意《充值协议》"
+    },
+    "balance": {
+      "title": "API 使用额度",
+      "current": "可用额度",
+      "monthlySpend": "本月已用额度",
+      "totalGranted": "累计购买/赠送额度"
+    },
+    "readOnly": {
+      "title": "工作区额度",
+      "description": "查看当前工作区的 API 使用额度。",
+      "message": "当前角色可以查看工作区额度和用量，但不能购买额度。需要充值时请联系工作区管理员。"
+    },
+    "tips": {
+      "title": "额度规则",
+      "items": [
+        "购买的额度仅可用于平台 API 按量调用服务。",
+        "额度自购买成功之日起 1 年内有效，到期未使用部分自动失效。",
+        "额度购买成功后即作为 API 使用权益生效，请按实际使用需求购买。",
+        "支付成功后通常即时到账，若长时间未到账请联系支持。"
+      ]
+    },
+    "errors": {
+      "invalidAmount": "请输入有效的购买金额",
+      "amountRange": "充值金额最低 {{min}}，最高 {{max}}",
+      "missingProduct": "未找到启用的按量付费产品，请先在后台产品管理中配置 PAY_AS_YOU_GO 产品",
+      "tiersUnavailable": "购买金额暂时不可用，请稍后重试",
+      "subjectUnavailable": "无法确认当前工作区的账务账户，请刷新后重试",
+      "tenantUnavailable": "当前没有可用工作区，请切换工作区或刷新后重试",
+      "paymentNotConfigured": "支付功能配置中，请联系管理员",
+      "createFailed": "额度下单失败"
+    },
+    "domestic": {
+      "title": "充值",
+      "description": "充值金额可用于 API 按量调用及 {{brand}} 平台相关服务。",
+      "loadingDescription": "选择充值金额。",
+      "amount": "充值金额",
+      "custom": "自定义",
+      "viewPricing": "查看价格",
+      "customAmount": "自定义金额",
+      "customAmountPlaceholder": "输入金额",
+      "customAmountRange": "请输入实际充值金额",
+      "total": "总计",
+      "paymentNote": "实际支付金额以支付渠道确认页为准。充值成功后金额将计入账户余额。",
+      "bonusIncluded": "本次充值将额外赠送 {{amount}}。",
+      "bonusFixed": "赠送 {{amount}}",
+      "bonusPercent": "赠送 {{percent}}%（{{amount}}）",
+      "noBonus": "无赠送",
+      "next": "立即充值",
+      "ordering": "下单中...",
+      "accountUnavailable": "账户主体尚未确认",
+      "creditToAccount": "充值金额将充入账户：{{account}}",
+      "agreement": {
+        "prefix": "我已阅读并同意",
+        "linkText": "《充值协议》",
+        "required": "请先阅读并同意《充值协议》"
+      },
+      "balance": {
+        "title": "账户金额",
+        "current": "可用金额",
+        "monthlySpend": "本月已用金额",
+        "totalGranted": "累计充值/赠送金额"
+      },
+      "readOnly": {
+        "title": "工作区金额",
+        "description": "查看当前工作区的 API 可用金额。",
+        "message": "当前角色可以查看工作区金额和用量，但不能充值。需要充值时请联系工作区管理员。"
+      },
+      "tips": {
+        "title": "充值规则",
+        "items": [
+          "充值余额为预付服务费，可用于 {{brand}} 平台支持的 API 调用及相关服务。",
+          "充值成功后通常即时到账；如长时间未到账，请联系客服处理。"
+        ]
+      },
+      "errors": {
+        "invalidAmount": "请输入有效的充值金额",
+        "missingProduct": "未找到启用的按量付费产品，请先在后台产品管理中配置 PAY_AS_YOU_GO 产品",
+        "tiersUnavailable": "充值金额暂时不可用，请稍后重试",
+        "subjectUnavailable": "无法确认当前工作区的账务账户，请刷新后重试",
+        "tenantUnavailable": "当前没有可用工作区，请切换工作区或刷新后重试",
+        "createFailed": "充值下单失败"
+      }
+    }
+  },
+  "creditDetails": {
+    "title": "额度明细",
+    "description": "按购买本金和代金券 / 赠送额度分开展示发放与剩余金额。",
+    "sections": {
+      "credits": "额度明细",
+      "vouchers": "代金券明细",
+      "invoices": "发票"
+    },
+    "sectionDescriptions": {
+      "credits": "用户实际充值购买的额度本金。",
+      "vouchers": "充值赠额和后台发放的代金券。",
+      "invoices": "查看您的购买记录，并对未开票的购买申请发票。"
+    },
+    "columns": {
+      "time": "发放时间",
+      "source": "来源",
+      "reference": "关联编号",
+      "amount": "发放金额",
+      "remaining": "剩余金额",
+      "status": "状态",
+      "expiresAt": "过期时间",
+      "invoice": "开票"
+    },
+    "emptyCredits": "暂无购买本金记录",
+    "emptyVouchers": "暂无代金券记录",
+    "pagination": {
+      "summary": "共 {{total}} 条，第 {{page}}/{{totalPages}} 页",
+      "prev": "上一页",
+      "next": "下一页"
+    },
+    "types": {
+      "RECHARGE": "购买本金",
+      "RECHARGE_BONUS": "充值赠额",
+      "VOUCHER": "代金券",
+      "MIGRATION_OPENING": "期初余额"
+    },
+    "statuses": {
+      "ACTIVE": "可用",
+      "USED_UP": "已用完",
+      "EXPIRED": "已过期"
+    },
+    "invoices": {
+      "columns": {
+        "name": "套餐",
+        "amount": "金额",
+        "date": "购买时间",
+        "operation": "操作"
+      },
+      "actions": {
+        "obtainInvoice": "申请开票",
+        "invoiceIssued": "已开票",
+        "inReview": "审核中",
+        "download": "下载发票"
+      },
+      "plans": {
+        "PRO": "专业版",
+        "BASIC": "基础版",
+        "TOKEN_PACK": "Token 包",
+        "RECHARGE": "余额充值"
+      },
+      "empty": "暂无可开票订单。",
+      "status": {
+        "PENDING_REVIEW": "待审核",
+        "APPROVED_ISSUING": "已通过待开票",
+        "ISSUED": "已开票",
+        "REJECTED": "已驳回",
+        "CANCELLED": "已撤回",
+        "FAILED": "开票失败",
+        "VOIDED": "已作废",
+        "RED_OFFSET": "已红冲"
+      },
+      "profile": {
+        "defaultLabel": "默认抬头",
+        "noneTip": "尚未创建发票抬头，请先创建后再申请开票。",
+        "manage": "管理抬头",
+        "createFirst": "创建抬头",
+        "dialogTitle": "发票抬头管理",
+        "addNew": "新增抬头",
+        "edit": "编辑",
+        "delete": "删除",
+        "save": "保存",
+        "cancel": "取消",
+        "setDefault": "设为默认",
+        "isDefault": "默认",
+        "deleteConfirm": "确定删除该抬头？",
+        "empty": "暂无抬头。",
+        "kindLabel": "抬头类型",
+        "kind": {
+          "PERSONAL": "个人",
+          "ENTERPRISE": "企业"
+        },
+        "invoiceTypeLabel": "发票类型",
+        "invoiceType": {
+          "VAT_NORMAL": "增值税普通发票",
+          "VAT_SPECIAL": "增值税专用发票",
+          "COMMERCIAL_HK": "香港商业发票"
+        },
+        "vatSpecialDisabledTip": "增值税专用发票需要企业认证和公对公转账完善后才支持，暂未开放。",
+        "fields": {
+          "title": "抬头 / 公司名称",
+          "taxNo": "税号 / VAT 号",
+          "bankName": "开户行",
+          "bankAccount": "银行账号",
+          "registeredAddress": "注册地址",
+          "registeredPhone": "注册电话",
+          "recipientName": "收件人",
+          "recipientEmail": "收件邮箱",
+          "recipientPhone": "收件电话",
+          "recipientAddress": "收件地址",
+          "overseasName": "姓名 / 公司名称",
+          "overseasEmail": "邮箱",
+          "overseasBillingAddress": "账单地址",
+          "overseasTaxId": "Tax ID / VAT（可选）",
+          "overseasTaxIdHint": "B2B 开票需要，例如欧盟 VAT 号"
+        },
+        "required": "必填",
+        "setDefaultHint": "设为默认抬头"
+      },
+      "obtainDialog": {
+        "title": "申请开票",
+        "intro": "本订单本次可开票金额：",
+        "chooseProfile": "选择抬头",
+        "createNewProfile": "新建抬头",
+        "submit": "提交申请",
+        "cancel": "取消",
+        "noProfileTip": "您还没有可用发票抬头，请先新增发票抬头后再开票。",
+        "submitting": "提交中…"
+      },
+      "history": {
+        "title": "申请历史",
+        "columns": {
+          "appNo": "申请单号",
+          "amount": "金额",
+          "submittedAt": "提交时间",
+          "status": "状态",
+          "pdfStatus": "PDF 状态",
+          "operation": "操作"
+        },
+        "filters": {
+          "all": "全部"
+        },
+        "actions": {
+          "cancel": "撤回",
+          "viewDetail": "查看详情",
+          "downloadPdf": "下载 PDF"
+        },
+        "empty": "暂无开票申请。",
+        "filteredEmpty": "当前筛选条件下暂无开票申请。",
+        "cancelConfirm": "确定撤回该待审核申请？"
+      },
+      "pdfStatus": {
+        "ready": "PDF 已就绪",
+        "processing": "处理中",
+        "notAvailable": "暂无 PDF"
+      },
+      "detailDialog": {
+        "title": "申请详情",
+        "sections": {
+          "application": "申请信息",
+          "profile": "抬头快照",
+          "items": "明细",
+          "invoice": "发票信息"
+        },
+        "fields": {
+          "applicationNo": "申请单号",
+          "status": "状态",
+          "subtotal": "小计",
+          "tax": "税额",
+          "total": "总金额",
+          "submittedAt": "提交时间",
+          "invoiceNumber": "发票号",
+          "issuingEntity": "开票主体",
+          "issueDate": "开票日期",
+          "dueDate": "到期日",
+          "pdfUrl": "PDF",
+          "pdfStatus": "PDF 状态",
+          "rejectReason": "驳回原因",
+          "voidReason": "作废原因",
+          "failedReason": "失败原因",
+          "orderId": "订单",
+          "description": "明细行",
+          "principal": "本金"
+        },
+        "close": "关闭",
+        "downloadPdf": "下载 PDF"
+      },
+      "toast": {
+        "profileCreated": "抬头已创建",
+        "profileSaved": "抬头已保存",
+        "profileDeleted": "抬头已删除",
+        "submitSuccess": "开票申请已提交",
+        "cancelSuccess": "申请已撤回"
+      },
+      "errors": {
+        "loadFailed": "加载失败。",
+        "submitFailed": "提交失败。",
+        "cancelFailed": "撤回失败。",
+        "profileSaveFailed": "抬头保存失败。",
+        "profileDeleteFailed": "抬头删除失败。",
+        "noProfileSelected": "请选择发票抬头。",
+        "titleRequired": "请填写姓名/名称。",
+        "taxNoRequired": "请填写税号。",
+        "emailRequired": "请填写邮箱。",
+        "addressRequired": "请填写账单地址。"
+      },
+      "domesticPlaceholder": {
+        "intro": "国内开票（增值税发票）走另一套流程。",
+        "body": "当前版本暂未上线国内开票，如需开具增值税发票请联系客服。"
+      }
+    },
+    "domestic": {
+      "title": "充值明细",
+      "description": "按充值本金和赠送金额分开展示发放与剩余金额。",
+      "sections": {
+        "credits": "充值明细",
+        "vouchers": "赠送金额"
+      },
+      "sectionDescriptions": {
+        "credits": "用户实际充值的本金金额。",
+        "vouchers": "充值赠额和后台发放的代金券。"
+      },
+      "emptyCredits": "暂无充值本金记录"
+    }
+  },
+  "billing": {
+    "title": "账单",
+    "description": "查看当前工作区的 API 消耗、聚合扣费记录，并导出逐请求明细。",
+    "domesticDescription": "查看当前工作区的月账单、日账单和请求明细，月账单用于对账与发票申请。",
+    "accountStatus": {
+      "debt": {
+        "title": "账户存在待处理欠款",
+        "owner": "当前待处理欠款为 {{amount}}，请充值或联系支持处理。",
+        "unapproved": "其中 {{amount}} 未获得信用额度审批，需立即支付，且不属于已审批应收款。",
+        "ownerUnknown": "当前账户存在待处理欠款，金额暂不可用，请联系支持。",
+        "member": "当前账户存在待处理欠款，请联系账户管理员。"
+      },
+      "receivable": {
+        "title": "企业信用账期应收款待支付",
+        "reviewTitle": "企业历史未结清款项待核对",
+        "owner": "按用量发生时有效的信用额度与账期确认的应收款为 {{amount}}；即使当前信用额度已到期或停用，仍须按原账期支付。",
+        "member": "当前企业账户存在按约定账期支付的已审批应收款，账户管理员可查看金额。",
+        "classificationIncomplete": "部分历史未结清记录尚无可验证的资金分类；在将分类金额视为完整总额前，请联系支持核对。"
+      },
+      "restricted": {
+        "title": "API 按量访问受限",
+        "description": "账户状态恢复前，新的按量 API 请求可能被拒绝。"
+      }
+    },
+    "tabs": {
+      "monthly": "月账单",
+      "daily": "日账单",
+      "requests": "请求明细"
+    },
+    "filters": {
+      "year": "年份",
+      "month": "月份",
+      "startMonth": "开始月份",
+      "endMonth": "结束月份",
+      "startDate": "开始日期",
+      "endDate": "结束日期",
+      "apiKey": "API Key",
+      "allApiKeys": "全部 API Key"
+    },
+    "actions": {
+      "search": "搜索",
+      "export": "导出",
+      "exporting": "导出中..."
+    },
+    "notice": {
+      "monthly": "月账单按月份范围展示账期，便于对账和后续开票。",
+      "daily": "日账单按选中日期范围内已结算的 API 用量聚合。",
+      "requests": "可查询近 3 个月请求日志，导出文件包含符合所选筛选条件的记录。"
+    },
+    "empty": "暂无账单记录",
+    "errors": {
+      "loadFailed": "账单记录加载失败",
+      "loadMonthlyFailed": "月账单加载失败",
+      "exportFailed": "请求明细导出失败"
+    },
+    "pagination": {
+      "page": "第 {{page}} / {{totalPages}} 页",
+      "prev": "上一页",
+      "next": "下一页"
+    },
+    "daily": {
+      "columns": {
+        "date": "日期",
+        "requests": "请求数",
+        "tokens": "Token",
+        "consumption": "消耗金额 ({{currency}})",
+        "paymentDeduction": "账户扣费 ({{currency}})",
+        "voucherDeduction": "代金券扣费 ({{currency}})"
+      }
+    },
+    "monthly": {
+      "enterpriseSummary": {
+        "currentBalance": "当前余额",
+        "creditEnabled": "企业信用已开启",
+        "recharge": "充值",
+        "rechargeDetails": "充值明细",
+        "availableBalance": "可用余额",
+        "totalRecharge": "累计充值",
+        "bonusAmount": "赠送金额",
+        "creditRemaining": "信用余额"
+      },
+      "columns": {
+        "period": "账期",
+        "requests": "请求数",
+        "tokens": "Token",
+        "consumption": "消耗金额 ({{currency}})",
+        "paymentDeduction": "账户扣费 ({{currency}})",
+        "voucherDeduction": "代金券扣费 ({{currency}})"
+      }
+    },
+    "requests": {
+      "columns": {
+        "date": "日期",
+        "model": "模型",
+        "apiKeyName": "API Key 名称",
+        "apiKeyId": "API Key ID",
+        "requests": "请求数",
+        "tokens": "Token",
+        "consumption": "消耗金额 ({{currency}})",
+        "paymentDeduction": "账户扣费 ({{currency}})",
+        "voucherDeduction": "代金券扣费 ({{currency}})"
+      }
+    }
+  },
+  "workspace": {
+    "title": "工作区",
+    "description": "查看各工作区的用量、额度和 API 密钥数量，并在列表中维护名称与切换状态。",
+    "create": "新建工作区",
+    "listTitle": "工作区列表",
+    "empty": "暂无工作区",
+    "columns": {
+      "name": "名称",
+      "balance": "可用额度",
+      "allowance": "Workspace 预算",
+      "accountBalance": "账户余额",
+      "tokens": "Token 使用量",
+      "apiKeys": "API 密钥",
+      "type": "类型",
+      "role": "角色",
+      "status": "状态",
+      "createdAt": "创建时间",
+      "actions": "操作"
+    },
+    "actions": {
+      "current": "当前",
+      "switch": "切换",
+      "editName": "编辑工作区名称",
+      "setAllowance": "设置 Workspace 预算",
+      "delete": "删除工作区",
+      "personalCannotDelete": "个人工作区不能删除",
+      "enterpriseCannotDelete": "企业工作区不能删除"
+    },
+    "dialogs": {
+      "createTitle": "新建工作区",
+      "editTitle": "编辑工作区名称",
+      "name": "名称",
+      "namePlaceholder": "例如：产品团队",
+      "slug": "标识符",
+      "slugPlaceholder": "可选，如 product-team",
+      "slugHelp": "留空时系统会自动生成。",
+      "nameEditPlaceholder": "工作区名称",
+      "allowanceTitle": "设置 Workspace 预算",
+      "allowanceHelp": "账户余额是资金池；Workspace 预算决定该工作区最多可使用的额度。选「不限制」，或上限填 0 / 留空，则该工作区不受预算封顶，只受账户可用余额约束。",
+      "allowanceUnlimited": "不限制",
+      "allowanceLimited": "设置上限",
+      "allowanceAmount": "预算金额",
+      "allowancePlaceholder": "例如 500.00"
+    },
+    "types": {
+      "personal": "个人工作区",
+      "enterprise": "企业工作区",
+      "department": "部门工作区",
+      "team": "团队工作区",
+      "default": "默认工作区"
+    },
+    "roles": {
+      "owner": "管理员",
+      "member": "成员"
+    },
+    "statuses": {
+      "active": "活跃",
+      "suspended": "已暂停",
+      "deleted": "已删除",
+      "unlimited": "不限制",
+      "unknown": "未知"
+    },
+    "allowanceUsed": "已用 {{amount}}",
+    "allowanceUsedLabel": "已用预算",
+    "confirmDelete": "确定删除工作区「{{name}}」吗？删除前会校验该工作区是否还有 API 密钥或额度；存在 API 密钥或额度时不能删除。",
+    "errors": {
+      "reportsFailed": "获取工作区报表失败",
+      "nameRequired": "请输入工作区名称",
+      "nameEmpty": "工作区名称不能为空",
+      "nameDuplicate": "同一企业下已存在同名工作区",
+      "createFailed": "创建工作区失败",
+      "saveFailed": "保存工作区失败",
+      "allowanceInvalid": "请输入有效的预算金额（上限 ¥9,999,999）",
+      "allowanceSaveFailed": "保存预算失败",
+      "switchFailed": "切换工作区失败",
+      "deleteFailed": "删除工作区失败"
+    },
+    "toast": {
+      "updated": "工作区已更新",
+      "allowanceUpdated": "Workspace 预算已更新",
+      "deleted": "工作区已删除"
+    }
+  },
+  "members": {
+    "title": "成员",
+    "description": "管理当前工作区的成员、角色和访问状态。",
+    "sectionTitle": "成员管理",
+    "currentWorkspace": "当前工作区：{{name}}",
+    "searchPlaceholder": "搜索名字或邮箱...",
+    "searchPlaceholderDomestic": "搜索名字、脱敏手机号或邮箱...",
+    "refresh": "刷新",
+    "invite": "邀请成员",
+    "loading": "加载中...",
+    "loadFailedTitle": "成员列表加载失败",
+    "columns": {
+      "nickname": "昵称",
+      "email": "邮箱",
+      "contact": "手机号 / 邮箱",
+      "role": "角色",
+      "status": "状态",
+      "joinedAt": "加入时间",
+      "actions": "操作"
+    },
+    "roles": {
+      "owner": "管理员",
+      "member": "成员"
+    },
+    "statuses": {
+      "active": "活跃",
+      "inactive": "已禁用",
+      "pending": "待加入"
+    },
+    "empty": {
+      "title": "暂无成员",
+      "description": "点击「邀请成员」添加第一位成员",
+      "noMatchTitle": "没有匹配的成员",
+      "noMatchDescription": "尝试换一个关键词搜索"
+    },
+    "dialog": {
+      "title": "邀请成员",
+      "inviteChannel": "邀请方式",
+      "channels": {
+        "phone": "手机号",
+        "email": "邮箱"
+      },
+      "phone": "手机号",
+      "phonePlaceholder": "请输入 11 位大陆手机号",
+      "phoneHint": "已有平台账号会立即加入；尚未注册的成员使用该手机号注册后会自动加入。",
+      "email": "邮箱",
+      "displayName": "显示名称",
+      "displayNamePlaceholder": "可选，留空则使用邮箱前缀",
+      "displayNamePlaceholderPhone": "可选，填写成员姓名或昵称",
+      "inviting": "邀请中..."
+    },
+    "actions": {
+      "enable": "启用",
+      "disable": "禁用",
+      "remove": "移除成员",
+      "transferOwner": "将管理员转让给 {{name}}"
+    },
+    "transfer": {
+      "title": "转让企业管理员",
+      "description": "确认由「{{name}}」接任当前企业管理员。",
+      "warning": "转让完成后，管理员权限会立即变更：",
+      "personalAccountPreserved": "接任员工保留原有平台个人账号、手机号和登录方式，并同时接管此企业工作区。",
+      "currentOwnerBecomesMember": "你将从企业管理员变为普通成员，之后可由新管理员移除。",
+      "workspaceAssetsPreserved": "企业工作区及其数据、余额、API Key 和相关 ID 均保持不变。",
+      "verificationTitle": "验证当前管理员身份",
+      "phoneHint": "验证码将发送至你当前绑定的手机号 {{phone}}。",
+      "phoneHintWithoutNumber": "验证码将发送至你当前绑定的手机号。",
+      "codeLabel": "短信验证码",
+      "codePlaceholder": "请输入 6 位验证码",
+      "codeRequired": "请输入 6 位短信验证码",
+      "confirm": "确认转让",
+      "transferring": "转让中..."
+    },
+    "confirmRemove": "确定要移除成员「{{name}}」吗？此操作不可恢复。",
+    "unknownDate": "未知",
+    "unnamed": "未命名成员",
+    "noContact": "暂无联系方式",
+    "toast": {
+      "loadFailed": "获取成员列表失败",
+      "inviteSuccess": "邀请成功，已加入当前工作区",
+      "invitePending": "邀请已记录。对方使用该邮箱完成注册或验证登录后会自动加入当前工作区。",
+      "invitePendingPhone": "邀请已记录。对方使用该手机号完成注册或验证登录后会自动加入当前工作区。",
+      "invitePendingExisting": "邀请已记录。该账号恢复可用并完成验证登录后会自动加入当前工作区。",
+      "inviteFailed": "邀请失败，请检查邮箱或成员状态",
+      "inviteFailedDomestic": "邀请失败，请检查手机号、邮箱或成员状态",
+      "enabled": "已启用成员",
+      "disabled": "已禁用成员",
+      "actionFailed": "操作失败",
+      "removed": "成员已移除",
+      "removeFailed": "移除失败",
+      "emailRequired": "请输入邮箱地址",
+      "phoneRequired": "请输入手机号",
+      "phoneInvalid": "请输入正确的 11 位大陆手机号",
+      "transferSuccess": "企业管理员已转让",
+      "transferFailed": "企业管理员转让失败"
+    }
+  },
+  "paymentAgreement": {
+    "title": "同意 {{brand}} 的协议",
+    "descriptionPrefix": "支付即表示你已阅读并同意",
+    "subscriptionAgreement": "《订阅及自动续费协议》",
+    "rechargeAgreement": "《充值协议》",
+    "and": "和",
+    "cancel": "取消",
+    "confirm": "同意并继续",
+    "continuing": "处理中..."
+  },
+  "referral": {
+    "title": "推介计划",
+    "subtitle": "把下面的链接分享给他人,通过该链接注册的用户会自动归属到您名下。",
+    "linkLabel": "属于您的唯一推广链接",
+    "copy": "复制链接",
+    "copied": "已复制",
+    "copyFailed": "复制失败,请手动选中复制",
+    "loading": "正在获取推广链接…",
+    "retry": "重试",
+    "noProgram": "当前没有正在进行的推介活动,请稍后再来或联系客服。",
+    "loadFailed": "推广链接获取失败",
+    "codeLabel": "推广码"
+  },
+  "announcements": {
+    "title": "公告通知",
+    "description": "平台动态、服务通知与开发者活动，都在这里。",
+    "panel": "公告通知面板",
+    "detail": "公告详情",
+    "bellLabel": "公告通知，{{count}} 条未读",
+    "unreadCount": "{{count}} 未读",
+    "unread": "未读",
+    "markAllRead": "全部标为已读",
+    "allRead": "所有公告已标为已读",
+    "viewAll": "查看全部公告",
+    "viewDetail": "查看详情",
+    "closeDetail": "关闭公告详情",
+    "closePanel": "关闭通知面板",
+    "gotIt": "我知道了",
+    "markedRead": "已读",
+    "readHint": "仅在打开详情后标记已读",
+    "important": "重要通知",
+    "importantBanner": "重要公告",
+    "dismissBanner": "收起本条横幅，不标记已读",
+    "bannerDismissed": "已收起横幅，公告仍保留在通知中心",
+    "publisher": "Raytone 运营团队",
+    "audienceAll": "面向所有用户",
+    "search": "搜索公告",
+    "filters": "公告筛选",
+    "emptyTitle": "你已读完所有新消息",
+    "emptyDescription": "新的平台动态会在这里与你见面。",
+    "searchEmptyTitle": "没有找到相关公告",
+    "searchEmptyDescription": "试试其他关键词，或查看全部公告。",
+    "filter": {
+      "all": "全部",
+      "unread": "未读",
+      "important": "重要通知"
+    },
+    "types": {
+      "info": "通知",
+      "warning": "警告",
+      "maintenance": "维护通知",
+      "update": "产品更新"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "migrationId": "20260917000100_tenant_billing_account_id",
+  "migrationPath": "apps/api/prisma/migrations/20260917000100_tenant_billing_account_id/migration.sql",
+  "sha256LF": "384be61649e9ab3bbe50af625b1d79afd9fb6b9ee32f422485c552e4ce90e871",
+  "runner": "scripts/deploy-user-migrations.mjs",
+  "runnerSha256LF": "2cf4446742ec10c8a16ce742bab8a5d02922847942f00ea1c41ae771902e920f",
+  "maxLockMs": 5000,
+  "approvedScope": "Named historical User migration; SQL and deployed checksum remain unchanged"
+}

@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Token Platform — 用户指南</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#3b5bdb;
+  --accent-light:rgba(59,91,219,.08);
+  --accent-dark:#2f4ac0;
+  --bg:#ffffff;
+  --bg-secondary:#f9fafb;
+  --bg-code:#f6f8fa;
+  --text:#2a2a2a;
+  --text-muted:rgba(4,0,17,.6);
+  --border:#e5e7eb;
+  --info-bg:rgba(0,140,255,.04);
+  --info-border:rgba(0,136,246,.28);
+  --info-text:rgba(0,109,203,.92);
+  --tip-bg:rgba(22,163,74,.05);
+  --tip-border:rgba(22,163,74,.25);
+  --tip-text:#166534;
+  --warn-bg:rgba(245,158,11,.06);
+  --warn-border:rgba(245,158,11,.3);
+  --warn-text:#92400e;
+  --sidebar-w:288px;
+  --otp-w:216px;
+  --header-h:64px;
+  --subnav-h:44px;
+  --top:108px;
+  font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB',sans-serif;
+}
+body{color:var(--text);background:var(--bg);font-size:15px;line-height:1.7}
+
+/* === Topbar === */
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--header-h);background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;z-index:100;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);flex-shrink:0}
+.logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#3b5bdb,#7c3aed);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px}
+.logo-text{font-weight:700;font-size:16px}
+.topbar-spacer{flex:1}
+.topbar-link{color:var(--text-muted);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:6px;transition:color .15s,background .15s}
+.topbar-link:hover{color:var(--text);background:var(--bg-secondary)}
+.topbar-btn{background:var(--accent);color:#fff;font-size:13px;font-weight:500;padding:6px 14px;border-radius:7px;text-decoration:none;transition:background .15s}
+.topbar-btn:hover{background:var(--accent-dark);color:#fff}
+
+/* === Subnav === */
+.subnav{position:fixed;top:var(--header-h);left:0;right:0;height:var(--subnav-h);background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:stretch;padding:0 24px;z-index:99;gap:0}
+.subnav-item{display:flex;align-items:center;padding:0 14px;font-size:14px;color:var(--text-muted);text-decoration:none;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap}
+.subnav-item:hover{color:var(--text)}
+.subnav-item.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+
+/* === Three-column layout === */
+.layout{display:flex;margin-top:var(--top);min-height:calc(100vh - var(--top))}
+
+/* === Left Sidebar === */
+.sidebar{width:var(--sidebar-w);flex-shrink:0;position:sticky;top:var(--top);height:calc(100vh - var(--top));overflow-y:auto;border-right:1px solid var(--border);padding:12px 0 40px}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(0,0,0,.1);border-radius:2px}
+.nav-group-label{padding:16px 16px 5px;font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:14px;color:var(--text-muted);text-decoration:none;cursor:pointer;border-radius:6px;margin:1px 8px;transition:color .15s,background .15s;user-select:none}
+.nav-item:hover{color:var(--text);background:var(--bg-secondary)}
+.nav-item.active{color:var(--accent);background:var(--accent-light);font-weight:500}
+.nav-icon{font-size:13px;opacity:.6;flex-shrink:0;width:14px;text-align:center}
+.nav-item.active .nav-icon{opacity:1}
+
+/* === Main Content === */
+.content-area{flex:1;min-width:0;padding:0 40px}
+.content-inner{max-width:640px;padding:40px 0 100px;margin:0 auto}
+
+/* === On This Page === */
+.on-this-page{width:var(--otp-w);flex-shrink:0;position:sticky;top:var(--top);height:calc(100vh - var(--top));overflow-y:auto;padding:32px 16px}
+.otp-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:12px}
+.otp-link{display:block;color:var(--text-muted);text-decoration:none;padding:5px 0 5px 12px;border-left:2px solid transparent;font-size:13px;line-height:1.5;transition:color .15s,border-color .15s}
+.otp-link:hover{color:var(--text)}
+.otp-link.active{color:var(--accent);border-left-color:var(--accent)}
+
+/* === Sections === */
+section{display:none}
+section.active{display:block}
+
+/* === Page Header === */
+.page-breadcrumb{font-size:14px;color:var(--accent);margin-bottom:8px;font-weight:500}
+h1.page-title{font-size:36px;font-weight:800;color:var(--text);line-height:1.2;margin-bottom:8px}
+.page-subtitle{font-size:16px;color:var(--text-muted);margin-bottom:32px}
+.copy-page-btn{float:right;background:var(--bg-secondary);border:1px solid var(--border);color:var(--text-muted);padding:5px 12px;border-radius:7px;font-size:13px;cursor:pointer;font-family:inherit;transition:border-color .15s,color .15s;display:flex;align-items:center;gap:5px;margin-top:4px}
+.copy-page-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* === Typography === */
+h2{font-size:24px;font-weight:700;color:var(--text);margin:48px 0 14px;scroll-margin-top:calc(var(--top) + 24px)}
+h2:first-of-type{margin-top:32px}
+h3{font-size:18px;font-weight:600;color:var(--text);margin:28px 0 10px;scroll-margin-top:calc(var(--top) + 24px)}
+h4{font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin:20px 0 8px}
+p{color:var(--text-muted);margin-bottom:14px;font-size:15px;line-height:1.7}
+ul,ol{padding-left:20px;margin-bottom:14px;color:var(--text-muted)}
+li{margin-bottom:5px;font-size:15px}
+strong{color:var(--text)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:13px;color:var(--accent);background:rgba(59,91,219,.07);padding:2px 6px;border-radius:4px}
+pre code{color:inherit;background:none;padding:0;border-radius:0;font-size:13px}
+
+/* === Tables === */
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0 24px;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+th{background:var(--bg-secondary);text-align:left;padding:10px 14px;font-weight:600;color:var(--text);border-bottom:1px solid var(--border);font-size:13px}
+td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--text-muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td code{font-size:12px}
+
+/* === Callout Boxes === */
+.callout{border-radius:8px;padding:13px 16px;margin:16px 0;font-size:14px;display:flex;gap:12px;align-items:flex-start;line-height:1.65}
+.callout-icon{font-size:15px;flex-shrink:0;margin-top:1px}
+.callout-body{flex:1}
+.callout.info{background:var(--info-bg);border:1px solid var(--info-border);color:var(--info-text)}
+.callout.tip{background:var(--tip-bg);border:1px solid var(--tip-border);color:var(--tip-text)}
+.callout.warn{background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text)}
+.callout a{color:inherit;text-decoration:underline}
+.callout code{background:rgba(0,0,0,.07);color:inherit;border-radius:3px}
+.callout strong{color:inherit}
+
+/* === Tab Groups (code) === */
+.tab-group{margin:16px 0 24px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.tab-bar{display:flex;background:var(--bg-secondary);border-bottom:1px solid var(--border);padding:0 6px;gap:0}
+.tab-btn{padding:9px 14px;font-size:13px;cursor:pointer;color:var(--text-muted);background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s;font-family:inherit;font-weight:400}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+
+/* === Code Blocks === */
+.code-wrap{position:relative;background:var(--bg-code)}
+.code-wrap pre,.standalone-code pre{margin:0;overflow-x:auto}
+.code-wrap pre code,.standalone-code pre code{padding:18px 20px!important;font-size:13px!important;display:block;background:var(--bg-code)!important;border-radius:0!important}
+.standalone-code{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:10px 0 20px;position:relative;background:var(--bg-code)}
+.standalone-code pre code{padding:16px 20px!important}
+.copy-btn{position:absolute;top:9px;right:9px;background:#fff;border:1px solid var(--border);color:var(--text-muted);padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer;z-index:2;transition:border-color .15s,color .15s;font-family:inherit}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* === Feature Cards === */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;margin:16px 0}
+.feature-card{background:var(--bg-secondary);border:1px solid var(--border);border-radius:10px;padding:16px;transition:border-color .15s}
+.feature-card:hover{border-color:var(--accent)}
+.fc-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px}
+.fc-desc{font-size:12.5px;color:var(--text-muted);line-height:1.5}
+
+/* === Provider Tags === */
+.provider-grid{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
+.provider-tag{background:var(--bg-secondary);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:13px;color:var(--text-muted)}
+
+/* === Steps === */
+.steps{margin:16px 0}
+.step{display:flex;gap:16px;margin-bottom:24px}
+.step-num{width:28px;height:28px;min-width:28px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:2px}
+.step-body{flex:1}
+.step-title{font-weight:600;color:var(--text);margin-bottom:5px;font-size:15px}
+.step-desc{font-size:14px;color:var(--text-muted);line-height:1.65}
+.step-img{display:block;margin-top:14px;max-width:100%;border-radius:8px;border:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+
+/* === FAQ === */
+.faq-item{border:1px solid var(--border);border-radius:9px;margin-bottom:8px;overflow:hidden}
+.faq-q{padding:14px 18px;cursor:pointer;font-weight:500;color:var(--text);display:flex;justify-content:space-between;align-items:center;transition:background .15s;font-size:14px;gap:12px}
+.faq-q:hover{background:var(--bg-secondary)}
+.faq-q::after{content:'＋';font-size:16px;color:var(--text-muted);flex-shrink:0}
+.faq-item.open .faq-q::after{content:'－'}
+.faq-a{display:none;padding:12px 18px 16px;color:var(--text-muted);font-size:14px;border-top:1px solid var(--border);line-height:1.7}
+.faq-item.open .faq-a{display:block}
+
+/* === Chapter Nav === */
+.chapter-nav{display:flex;justify-content:space-between;margin-top:60px;padding-top:24px;border-top:1px solid var(--border);gap:12px}
+.chapter-btn{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:8px;border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:13px;font-family:inherit;background:var(--bg);transition:border-color .15s,background .15s;text-align:left;flex:1;max-width:280px}
+.chapter-btn:hover{border-color:var(--accent);background:var(--accent-light)}
+.chapter-label{font-size:11px;color:var(--text-muted);margin-bottom:2px}
+.chapter-title{font-weight:500}
+.chapter-arrow{font-size:18px;color:var(--text-muted);flex-shrink:0}
+.chapter-spacer{flex:1}
+
+/* Badge */
+.badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:4px;font-weight:500;margin-left:6px}
+.badge-new{background:#dcfce7;color:#166534}
+.badge-soon{background:#fef3c7;color:#92400e}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:rgba(0,0,0,.1);border-radius:3px}
+
+/* Responsive */
+@media(max-width:1200px){.on-this-page{display:none}}
+@media(max-width:768px){.sidebar{display:none}.content-area{padding:0 16px}h1.page-title{font-size:26px}h2{font-size:20px}}
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<header class="topbar">
+  <a class="logo" href="#">
+    <div class="logo-icon">T</div>
+    <span class="logo-text">Token Platform</span>
+  </a>
+  <div class="topbar-spacer"></div>
+  <a class="topbar-link" href="#">Models</a>
+  <a class="topbar-link" href="#">控制台</a>
+  <a class="topbar-btn" href="API手册.html">API 手册 →</a>
+</header>
+
+<!-- Subnav -->
+<nav class="subnav">
+  <a class="subnav-item active" href="#">用户指南</a>
+  <a class="subnav-item" href="API手册.html">API 参考</a>
+</nav>
+
+<!-- Layout -->
+<div class="layout">
+
+<!-- Left Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <div class="nav-group-label">快速开始</div>
+  <a class="nav-item active" href="#intro" onclick="navTo('intro',this)"><span class="nav-icon">🏠</span>产品简介</a>
+  <a class="nav-item" href="#apikey-prog" onclick="navTo('apikey-prog',this)"><span class="nav-icon">🔑</span>API Key 管理</a>
+
+  <div class="nav-group-label">功能特性</div>
+  <a class="nav-item" href="#workspaces" onclick="navTo('workspaces',this)"><span class="nav-icon">◫</span>工作空间</a>
+  <a class="nav-item" href="#models-api" onclick="navTo('models-api',this)"><span class="nav-icon">◈</span>模型</a>
+  <a class="nav-item" href="#credits-billing" onclick="navTo('credits-billing',this)">额度</a>
+  <a class="nav-item" href="#streaming" onclick="navTo('streaming',this)"><span class="nav-icon">〜</span>流式输出</a>
+  <a class="nav-item" href="#routing" onclick="navTo('routing',this)"><span class="nav-icon">⇄</span>模型路由</a>
+  <a class="nav-item" href="#fallbacks" onclick="navTo('fallbacks',this)"><span class="nav-icon">↺</span>模型故障转移</a>
+  <a class="nav-item" href="#usage-stats" onclick="navTo('usage-stats',this)">用量统计</a>
+
+  <div class="nav-group-label">接入示例</div>
+  <a class="nav-item" href="#tool-claude-code" onclick="navTo('tool-claude-code',this)"><span class="nav-icon">◆</span>Claude Code</a>
+  <a class="nav-item" href="#tool-codex" onclick="navTo('tool-codex',this)"><span class="nav-icon">◆</span>Codex</a>
+  <a class="nav-item" href="#tool-openclaw" onclick="navTo('tool-openclaw',this)"><span class="nav-icon">◆</span>OpenClaw</a>
+  <a class="nav-item" href="#tool-gemini" onclick="navTo('tool-gemini',this)"><span class="nav-icon">◆</span>Gemini CLI</a>
+  <a class="nav-item" href="#tool-cursor" onclick="navTo('tool-cursor',this)"><span class="nav-icon">◆</span>Cursor</a>
+  <a class="nav-item" href="#tool-cline" onclick="navTo('tool-cline',this)"><span class="nav-icon">◆</span>Cline</a>
+  <a class="nav-item" href="#tool-cherrystudio" onclick="navTo('tool-cherrystudio',this)"><span class="nav-icon">◆</span>CherryStudio</a>
+  <a class="nav-item" href="#tool-dify" onclick="navTo('tool-dify',this)"><span class="nav-icon">◆</span>Dify</a>
+
+  <div class="nav-group-label">帮助</div>
+  <a class="nav-item" href="#faq" onclick="navTo('faq',this)"><span class="nav-icon">?</span>常见问题</a>
+</nav>
+
+<!-- Main Content -->
+<main class="content-area" id="mainContent">
+<div class="content-inner">
+
+<!-- ========== 产品简介 ========== -->
+<section id="intro" class="active">
+  <div class="page-breadcrumb">快速开始</div>
+  <h1 class="page-title">产品简介</h1>
+
+  <p>Token Platform 为企业和开发者提供统一、兼容 OpenAI 格式的 AI 模型接入网关。公开目录当前提供 Z.ai 与 Moonshot 的模型；模型可用性、上下文限制和价格可能变化，请以<a href="/models">模型页面</a>为唯一准确信息源。平台负责路由、上游故障转移与用量管控，并屏蔽供应商协议差异。</p>
+
+  <p>以下是三种典型接入方式，根据你需要的控制程度选择：</p>
+
+  <table>
+    <thead><tr><th>方式</th><th>适合场景</th></tr></thead>
+    <tbody>
+      <tr><td><strong>直接调用 HTTP API</strong></td><td>任何语言 / 框架，完全掌控请求细节</td></tr>
+      <tr><td><strong>OpenAI SDK 兼容</strong></td><td>通常只需替换 base_url 与 API Key</td></tr>
+      <tr><td><strong>第三方工具接入</strong></td><td>Cursor、Cline、Dify 等，配置即用</td></tr>
+    </tbody>
+  </table>
+
+  <h2>为什么选择 Token Platform</h2>
+  <div class="feature-grid">
+    <div class="feature-card"><div class="fc-title">标准化接口</div><div class="fc-desc">兼容 OpenAI API 格式，无论使用 Python、Node.js 还是 cURL，通常只需将 <code style="font-size:11px;background:rgba(0,0,0,.06);padding:1px 4px;border-radius:3px">base_url</code> 切换为平台地址并替换 API Key，即可接入平台已上架的模型，减少多厂商 SDK 的维护负担。</div></div>
+    <div class="feature-card"><div class="fc-title">性能与成本优选</div><div class="fc-desc">跨多家 Provider 进行加权路由，结合延迟、吞吐量、价格与健康状态选择上游。相比直连单一厂商，可降低单点限速、故障或价格波动带来的影响。</div></div>
+    <div class="feature-card"><div class="fc-title">高可用保障</div><div class="fc-desc">任一 Provider 出现故障、限速或响应超时时，网关会尝试切换备用路由，调用方通常无需额外处理。配合冷却重试机制，可降低上游不稳定对业务的影响。</div></div>
+    <div class="feature-card"><div class="fc-title">精细化管控</div><div class="fc-desc">每个 API Key 可独立配置消费预算上限、可访问模型白名单、RPM / TPM 速率限制。企业场景下可按项目、团队或用途分别签发 Key，实现资源隔离与成本归因。</div></div>
+    <div class="feature-card"><div class="fc-title">统一计费</div><div class="fc-desc">API 使用额度制，支持支付宝、银行卡等多种支付方式。无论调用了多少家 Provider，所有消费汇总在一张账单，Token 用量实时可见，告别逐厂商对账的繁琐。</div></div>
+    <div class="feature-card"><div class="fc-title">完整可观测</div><div class="fc-desc">每次请求均生成结构化调用日志，涵盖模型、Key、延迟、Token 消耗和费用。控制台提供多维度用量图表，支持按模型、Key、时间段聚合分析，并可导出 CSV 用于外部对账或报表。</div></div>
+  </div>
+
+  <h2>直接调用 API</h2>
+  <p>最直接的方式。向模型调用网关的 <code>/v1/chat/completions</code> 端点发送标准 HTTP 请求，兼容任何语言或框架。下方示例使用本指南发布时可用的 <code>glm-5.1</code>；如模型目录发生变化，请改用控制台中当前展示的 <code>modelName</code>。调用网关的 Base URL 以控制台 API Keys 页面展示或团队提供的地址为准；下方示例使用 <code>https://api.raytone.ai/v1</code>。</p>
+
+  <div class="callout tip"><span class="callout-icon">☆</span><div class="callout-body">将 <code>rk-YOUR_API_KEY</code> 替换为你在控制台创建的真实 API Key。成功请求通常会返回 <code>choices</code> 与 <code>usage</code> 字段；若返回 401，请先检查 Key 是否完整、启用且使用了正确的 Base URL。</div></div>
+
+  <div class="tab-group" id="tg-quickguide">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('quickguide','curl',this)">cURL</button>
+      <button class="tab-btn" onclick="switchTab('quickguide','python',this)">Python</button>
+      <button class="tab-btn" onclick="switchTab('quickguide','nodejs',this)">Node.js</button>
+    </div>
+    <div class="tab-pane active" data-lang="curl">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">复制</button>
+        <pre><code class="language-bash">curl https://api.raytone.ai/v1/chat/completions \
+  -H "Authorization: Bearer rk-YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "glm-5.1",
+    "messages": [
+      {"role": "system", "content": "你是一个有帮助的 AI 助手"},
+      {"role": "user",   "content": "请用一句话介绍自己"}
+    ]
+  }'</code></pre>
+      </div>
+    </div>
+    <div class="tab-pane" data-lang="python">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">复制</button>
+        <pre><code class="language-python">import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["RAYTONE_API_KEY"],
+    base_url="https://api.raytone.ai/v1"
+)
+
+response = client.chat.completions.create(
+    model="glm-5.1",
+    messages=[
+        {"role": "system", "content": "你是一个有帮助的 AI 助手"},
+        {"role": "user",   "content": "请用一句话介绍自己"}
+    ]
+)
+
+print(response.choices[0].message.content)
+print(f"消耗 Token: {response.usage.total_tokens}")</code></pre>
+      </div>
+    </div>
+    <div class="tab-pane" data-lang="nodejs">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">复制</button>
+        <pre><code class="language-javascript">import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: process.env.RAYTONE_API_KEY,
+  baseURL: 'https://api.raytone.ai/v1',
+});
+
+const response = await client.chat.completions.create({
+  model: 'glm-5.1',
+  messages: [
+    { role: 'system', content: '你是一个有帮助的 AI 助手' },
+    { role: 'user',   content: '请用一句话介绍自己' },
+  ],
+});
+
+console.log(response.choices[0].message.content);
+console.log('消耗 Token:', response.usage.total_tokens);</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <h2>使用 OpenAI SDK</h2>
+  <p>已有基于 OpenAI SDK 的代码？通常只需修改两处即可迁移到 Token Platform：将 <code>api_key</code> 替换为 Token Platform 的 API Key（新创建的 Key 使用 <code>rk-</code> 前缀），并将 <code>base_url</code> 设置为控制台 API Keys 页面展示的模型调用网关地址。</p>
+
+  <div class="tab-group" id="tg-openai-sdk">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('openai-sdk','python',this)">Python</button>
+      <button class="tab-btn" onclick="switchTab('openai-sdk','nodejs',this)">Node.js</button>
+    </div>
+    <div class="tab-pane active" data-lang="python">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">复制</button>
+        <pre><code class="language-python">from openai import OpenAI
+
+# 仅需修改这两处
+client = OpenAI(
+    api_key="rk-YOUR_API_KEY",          # 替换为 Token Platform API Key
+    base_url="https://api.raytone.ai/v1" # 替换为 Token Platform 地址
+)
+
+# 业务调用代码通常保持不变
+response = client.chat.completions.create(
+    model="glm-5.1",
+    messages=[{"role": "user", "content": "Hello!"}]
+)
+print(response.choices[0].message.content)</code></pre>
+      </div>
+    </div>
+    <div class="tab-pane" data-lang="nodejs">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">复制</button>
+        <pre><code class="language-javascript">import OpenAI from 'openai';
+
+// 仅需修改这两处
+const client = new OpenAI({
+  apiKey: 'rk-YOUR_API_KEY',             // 替换为 Token Platform API Key
+  baseURL: 'https://api.raytone.ai/v1',  // 替换为 Token Platform 地址
+});
+
+// 业务调用代码通常保持不变
+const resp = await client.chat.completions.create({
+  model: 'glm-5.1',
+  messages: [{ role: 'user', content: 'Hello!' }],
+});
+console.log(resp.choices[0].message.content);</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <h2>第三方工具接入</h2>
+  <p>主流 AI 编程助手和工作流工具均支持自定义模型端点，只需在设置中填入 Token Platform 的地址和 API Key 即可切换。</p>
+
+  <table>
+    <thead><tr><th>工具</th><th>接入方式</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Claude Code</strong></td><td>设置 <code>ANTHROPIC_BASE_URL</code> 和 <code>ANTHROPIC_AUTH_TOKEN</code> 环境变量</td></tr>
+      <tr><td><strong>Cursor / Cline</strong></td><td>在模型设置中填入自定义 Base URL 和 API Key</td></tr>
+      <tr><td><strong>CherryStudio</strong></td><td>新增自定义服务商，填入端点地址和 Key</td></tr>
+      <tr><td><strong>Dify</strong></td><td>在「模型供应商」中添加 OpenAI 兼容类型，填入平台地址</td></tr>
+      <tr><td><strong>Gemini CLI / Codex</strong></td><td>通过配置文件指定 provider 端点和凭证</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout tip"><span class="callout-icon">☆</span><div class="callout-body">各工具的详细配置步骤见左侧「<strong>接入示例</strong>」章节。</div></div>
+</section>
+
+<!-- ========== 工作空间 ========== -->
+<section id="workspaces">
+  <div class="page-breadcrumb">功能特性</div>
+  <h1 class="page-title">工作空间</h1>
+
+  <p>工作空间（Workspace）让你将平台资源按项目、团队或部署阶段隔离管理，每个工作空间拥有独立的 API Key、路由策略、用量配额和观测集成，所有资源在工作空间边界内彼此隔离，互不干扰。你的默认设置已处于<strong>默认工作空间</strong>中，现有的 API Key、路由配置和观测集成均属于该空间。</p>
+
+  <h2>每个工作空间包含的资源</h2>
+  <ul>
+    <li><strong>API Key</strong>：每个 API Key 归属于唯一的工作空间。成员可在其所属的任意工作空间内创建和管理自己的 Key，Key 的消费和限流约束由所在工作空间的策略决定。</li>
+    <li><strong>路由策略</strong>：为每个工作空间单独配置模型路由偏好，按成本、延迟、稳定性或吞吐量优化调用路径，不同项目可使用完全不同的路由策略。</li>
+    <li><strong>用量观测</strong>：为每个工作空间接入不同的观测平台，或将所有工作空间的调用日志汇聚到同一平台。Token 消耗、延迟和错误均按工作空间维度独立统计。</li>
+    <li><strong>安全策略</strong>：工作空间继承账户级别的模型访问策略，并可在此基础上进一步收紧——限制可访问的模型范围、单 Key 消费上限或并发数。账户策略是上限，工作空间只能更严，不能更宽。</li>
+  </ul>
+
+  <h2>团队与成员</h2>
+  <p>企业账户可邀请成员加入一个或多个工作空间，实现跨团队协作与集中管控：</p>
+  <ul>
+    <li><strong>成员权限</strong>：普通成员可在其所属工作空间内创建 API Key、查看本空间用量，无法访问其他工作空间的资源。</li>
+    <li><strong>管理员权限</strong>：组织管理员对所有工作空间拥有完整管理权，可查看和操作全部 Key、路由、配额及成员，并且是唯一可以创建或删除工作空间的角色。</li>
+    <li><strong>移除成员</strong>：将成员从工作空间移除后，其对该空间的访问立即终止。移除前需先删除该成员在此空间创建的全部 API Key，其他工作空间的访问不受影响。</li>
+  </ul>
+
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">成员可同时属于多个工作空间，不同空间内的 Key 和用量彼此独立核算。适合按业务线、环境（开发 / 测试 / 生产）或客户项目拆分管理。</div></div>
+
+  <h2>创建工作空间</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">进入工作空间管理页</div><div class="step-desc">登录控制台，点击顶部导航中的组织名称，选择「工作空间」进入管理页。</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">新建工作空间</div><div class="step-desc">点击「+ 新建工作空间」，填写名称和描述，确认后即创建成功。</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">配置策略与成员</div><div class="step-desc">在新空间内设置路由偏好、安全策略，然后邀请成员加入，或通过 Management API 以编程方式完成批量配置。</div></div></div>
+  </div>
+
+  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body">只有<strong>组织管理员</strong>可以创建和删除工作空间。删除工作空间前，需先转移或删除该空间内的全部 API Key，否则操作将被拒绝。</div></div>
+</section>
+
+<!-- ========== 模型 ========== -->
+<section id="models-api">
+  <div class="page-breadcrumb">功能特性</div>
+  <h1 class="page-title">模型</h1>
+
+  <p>Token Platform 的模型目录由平台运营发布，覆盖文本生成、代码补全、图像理解、向量嵌入等多种能力类型。模型调用时，客户端只需要修改请求体中的 <code>model</code> 字段；该字段应填写控制台目录中的 <code>modelName</code>。</p>
+  <p>在控制台<strong>模型</strong>页面可以浏览完整目录，查看每个模型的上下文窗口大小、分项定价（输入 / 缓存读 / 输出）以及支持的能力标签。若需要在已登录的控制台上下文中读取目录，可使用用户侧目录接口。</p>
+
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">模型目录接口属于控制台用户 API，需要登录态 Cookie；它不是模型调用网关接口，也不使用 <code>rk-</code> API Key 鉴权。实际模型调用仍使用模型网关的 <code>/v1/chat/completions</code>。</div></div>
+  <div class="callout info"><span class="callout-icon">🔑</span><div class="callout-body">OpenAI 兼容的网关接口 <code>GET /v1/models</code> 会把可调用的 <code>modelName</code> 作为每个模型的 <code>id</code> 返回，不会用 <code>displayName</code> 替换调用 ID。</div></div>
+
+  <h2>目录接口</h2>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">复制</button>
+    <pre><code class="language-bash">GET https://&lt;your-console-domain&gt;/api/v1/models/catalog
+GET https://&lt;your-console-domain&gt;/api/v1/models/catalog/:id-or-modelName
+
+# 可选筛选
+GET https://&lt;your-console-domain&gt;/api/v1/models/catalog?provider=zhipu
+GET https://&lt;your-console-domain&gt;/api/v1/models/catalog?tag=vision</code></pre>
+  </div>
+
+  <h2>响应结构</h2>
+  <p>接口返回平台标准响应包，<code>data.items</code> 中每个元素对应一个已上架且启用的模型。<code>displayName</code> 用于展示，<code>modelName</code> 则是模型调用请求体中 <code>model</code> 的取值。</p>
+
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">复制</button>
+    <pre><code class="language-javascript">{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "items": [
+      {
+        "id": "cm_01H...",
+        "modelName": "glm-5.1",
+        "displayName": "GLM 5.1",
+        "provider": "zhipu",
+        "modelId": "GLM 5.1",
+        "description": "Catalog description supplied by platform operations",
+        "inputModalities": ["text"],
+        "outputModalities": ["text"],
+        "contextLength": null,
+        "maxOutputTokens": null,
+        "tags": [],
+        "supportedFeatures": ["streaming"],
+        "inputPricePerMToken": 1,
+        "outputPricePerMToken": 1,
+        "cachedInputPrice": null,
+        "cacheWritePrice": null
+      }
+    ]
+  }
+}</code></pre>
+  </div>
+
+  <h3>根对象字段</h3>
+  <table>
+    <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>code</code></td><td>number</td><td><code>0</code> 表示请求成功；非 0 时根据 <code>message</code> 排查登录态、权限或参数问题。</td></tr>
+      <tr><td><code>message</code></td><td>string</td><td>接口提示信息，成功时通常为 <code>"ok"</code>。</td></tr>
+      <tr><td><code>data.items</code></td><td>object[]</td><td>模型对象数组，每个元素描述一个当前可用的模型。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Model 对象字段</h3>
+  <table>
+    <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>string</td><td>目录记录 ID，可用于详情页或 <code>/api/v1/models/catalog/:id</code> 查询；不要把它误认为模型调用 ID。</td></tr>
+      <tr><td><code>modelName</code></td><td>string</td><td>模型调用 ID。调用 <code>/v1/chat/completions</code> 时应原样填写此值。当前示例包括 <code>glm-5.1</code> 与 <code>kimi-k2.6</code>，请始终复制实时值。</td></tr>
+      <tr><td><code>displayName</code></td><td>string</td><td>面向用户的展示名称，仅用于界面与选项标签。它可能由运营人员调整；API 请求中的 <code>model</code> 必须继续使用 <code>modelName</code>。</td></tr>
+      <tr><td><code>provider</code></td><td>string | null</td><td>模型 Provider 标识，例如 <code>zhipu</code> 或 <code>moonshot</code>。值会随目录变化，可用于筛选与成本分析。</td></tr>
+      <tr><td><code>modelId</code></td><td>string | null</td><td>兼容字段，与目录的用户展示名称共用配置。新客户端应读取 <code>displayName</code>；模型调用始终使用 <code>modelName</code>。</td></tr>
+      <tr><td><code>inputModalities</code> / <code>outputModalities</code></td><td>string[]</td><td>输入与输出模态，例如 <code>text</code>、<code>image</code>、<code>embedding</code>。用于判断模型是否适合视觉、嵌入或多模态任务。</td></tr>
+      <tr><td><code>contextLength</code></td><td>integer | null</td><td>模型支持的最大上下文窗口，单位为 Token。输入与历史消息总量不应超过此值。</td></tr>
+      <tr><td><code>maxOutputTokens</code></td><td>integer | null</td><td>单次请求最多可生成的输出 Token 数上限。实际输出长度还会受请求体中 <code>max_tokens</code> 限制。</td></tr>
+      <tr><td><code>tags</code> / <code>supportedFeatures</code></td><td>string[]</td><td>模型标签和能力，例如 <code>vision</code>、<code>streaming</code>、<code>function_calling</code>。选型时可据此过滤不支持工具调用或视觉输入的模型。</td></tr>
+      <tr><td><code>inputPricePerMToken</code> / <code>outputPricePerMToken</code></td><td>number</td><td>每百万 Token 的输入 / 输出价格，单位为 __RAYTONE_PLATFORM_CURRENCY_CODE__。缓存读写价格和批处理折扣以返回字段为准。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body">上方响应仅用于说明字段结构；可用性、元数据、限制和价格均以实时响应为准。调用时使用 bare <code>modelName</code>，不要拼接 Provider 前缀。第三方工具要求的 Provider 名称属于工具侧路由信息，不是平台模型 ID。</div></div>
+</section>
+
+
+
+<!-- ========== API Key 管理 ========== -->
+<section id="apikey-prog">
+  <div class="page-breadcrumb">快速开始</div>
+  <h1 class="page-title">API Key 管理</h1>
+
+  <p>API Key 是访问模型调用网关的身份凭证，每次模型请求都需要在 <code>Authorization</code> 请求头中以 Bearer 方式携带有效 Key。平台依据 Key 完成鉴权、模型权限校验、限流、预算控制，并将本次调用的 Token 消耗与费用关联到对应 Key。</p>
+
+  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body"><strong>安全提示：</strong>完整 Key 仅在创建时显示一次，平台不存储明文。请勿将 Key 硬编码到代码中或提交到代码仓库，推荐通过环境变量注入（如 <code>RAYTONE_API_KEY</code>）。Key 泄露后请立即在控制台删除并重新创建。</div></div>
+
+  <h2>创建 API Key</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">进入 API Keys 页面</div><div class="step-desc">登录控制台，在左侧菜单点击「API Keys」。先确认当前工作空间正确，因为 Key 会归属于当前工作空间。</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">填写 Key 信息</div><div class="step-desc">点击「+ 新建 API Key」，填写名称，并按需配置模型白名单、消费预算、过期时间、IP 白名单以及网关限流参数。</div><img class="step-img" src="images/apikey-create-screenshot.png" alt="新建 API Key 弹窗"/></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">保存完整 Key</div><div class="step-desc">创建成功后，页面会展示一次完整 Key（新 Key 使用 <code>rk-xxxxxxxx...</code> 格式）。请立即复制并安全保存，<strong>关闭弹窗后无法再次查看明文</strong>。</div><img class="step-img" src="images/apikey-save-screenshot.png" alt="API Key 创建成功"/></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">在请求头中使用</div><div class="step-desc">模型调用时加入 <code>Authorization: Bearer rk-xxxx</code> 请求头，并把 <code>base_url</code> 指向控制台提供的模型网关地址。</div></div></div>
+  </div>
+
+  <h2>Key 约束项</h2>
+  <table>
+    <thead><tr><th>约束项</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>模型白名单</td><td>填写模型目录中的 <code>modelName</code>。配置后，该 Key 只能调用白名单内模型。</td></tr>
+      <tr><td>消费预算</td><td>按 Key 单独设置预算上限。达到上限后，网关会拒绝后续模型请求。</td></tr>
+      <tr><td>RPM / TPM</td><td>限制每分钟请求数与每分钟 Token 数。未单独设置 RPM 时，平台会使用默认 Key 级限速。</td></tr>
+      <tr><td>并发与流式并发</td><td>限制普通请求并发数与 SSE 流式请求并发数，避免单个 Key 占满网关资源。</td></tr>
+      <tr><td>单次 Token / 消息数</td><td>限制单次请求最大 Token 和消息数量，适合控制成本和防止异常长上下文请求。</td></tr>
+      <tr><td>过期时间 / IP 白名单</td><td>用于临时授权、部署环境隔离和后端服务固定出口 IP 场景。</td></tr>
+      <tr><td>工具调用 / 视觉输入</td><td>可按 Key 禁用工具调用或视觉能力，适合收窄 Agent 和多模态场景权限。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Key 管理操作</h2>
+  <table>
+    <thead><tr><th>操作</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>查看列表</td><td>展示所有 Key 的名称、前缀、创建时间、最近使用时间、当前消耗、预算和限流配置。</td></tr>
+      <tr><td>启用 / 停用</td><td>切换 Key 的激活状态。停用后该 Key 的所有模型请求会被拒绝，但 Key 记录保留，可重新启用。</td></tr>
+      <tr><td>删除</td><td>永久删除该 Key，操作不可恢复。历史调用记录仍保留用于计费、审计和对账。</td></tr>
+      <tr><td>轮换</td><td>先创建新 Key 并完成应用配置切换，再停用或删除旧 Key。不要在旧 Key 仍被生产流量使用时直接删除。</td></tr>
+    </tbody>
+  </table>
+
+</section>
+
+
+<!-- ========== 额度 ========== -->
+<section id="credits-billing">
+  <div class="page-breadcrumb">功能特性</div>
+  <h1 class="page-title">额度</h1>
+
+  <p>平台采用 API 使用额度计费模式，用户先购买额度，每次 API 调用完成后按实际消耗的 Token 数量实时扣减。支持支付宝和信用卡 / 借记卡两种支付方式，额度购买成功后通常即时到账，可直接用于模型调用。</p>
+
+  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body">可用额度不足或 Key 预算耗尽时，新的模型调用会被网关拒绝。请根据响应错误信息检查账户额度、Key 预算和 Key 是否启用，并提前购买额度或设置额度预警，避免影响生产服务。</div></div>
+
+  <h2>额度购买流程</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">进入额度页面</div><div class="step-desc">登录控制台，在左侧菜单点击「额度」，页面展示当前可用额度及历史额度订单。</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">选择金额</div><div class="step-desc">从预设档位中选择，或手动输入金额（最低 __RAYTONE_PLATFORM_CURRENCY_SYMBOL__5.00，最高 __RAYTONE_PLATFORM_CURRENCY_SYMBOL__25,000）。部分档位附带赠送额度，赠送部分在支付成功后同步入账。</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">选择支付方式并完成支付</div><div class="step-desc">选择支付宝（扫描二维码）或 Card（跳转支付页填写信用卡 / 借记卡信息），确认后完成付款。</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">额度到账</div><div class="step-desc">支付成功后平台实时收到回调通知，额度自动到账，页面额度即时刷新，可立即用于 API 调用。</div></div></div>
+  </div>
+
+  <h2>额度规则</h2>
+  <ul>
+    <li>购买的额度仅用于平台 API 按量调用服务。</li>
+    <li>额度自购买成功之日起 1 年内有效，到期未使用部分自动失效。</li>
+    <li>额度购买成功后即作为 API 使用权益生效，请按实际使用需求购买。</li>
+  </ul>
+
+  <h2>支付方式</h2>
+  <ul>
+    <li><strong>支付宝</strong>：适合中国大陆用户，扫描页面二维码完成支付，到账实时。</li>
+    <li><strong>Card（信用卡 / 借记卡）</strong>：适合国际用户，跳转至支付页面填写卡片信息完成付款，到账实时。</li>
+  </ul>
+
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">额度购买金额以 __RAYTONE_PLATFORM_CURRENCY_CODE__ 计价，历史订单可在额度页面底部查看，包含金额、支付方式、状态和到账时间。</div></div>
+</section>
+
+<!-- ========== 流式输出 ========== -->
+<section id="streaming">
+  <div class="page-breadcrumb">功能特性</div>
+  <h1 class="page-title">流式输出</h1>
+
+  <p>流式输出基于 Server-Sent Events（SSE）协议，模型生成内容时会逐块推送至客户端，实现边生成边展示的效果。相比等待完整响应，流式模式可降低用户感知延迟，尤其适合长文本生成、对话交互和实时代码补全等场景。</p>
+
+  <h2>开启流式输出</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">在请求体中设置 stream</div><div class="step-desc">在请求 JSON 中添加 <code>"stream": true</code>，其余参数保持不变，平台即切换为 SSE 模式响应。</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">逐块读取响应</div><div class="step-desc">每个 SSE 事件以 <code>data: </code> 开头，包含一个 JSON chunk；读取 <code>choices[0].delta.content</code> 拼接即可得到完整输出。</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">检测结束标志</div><div class="step-desc">收到 <code>data: [DONE]</code> 表示本次生成结束，此后关闭连接并进行后续处理（如 Token 计数、保存历史）。</div></div></div>
+  </div>
+
+  <h2>代码示例</h2>
+  <div class="tab-group" id="tg-stream">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('stream','python',this)">Python</button>
+      <button class="tab-btn" onclick="switchTab('stream','nodejs',this)">Node.js</button>
+      <button class="tab-btn" onclick="switchTab('stream','curl',this)">cURL</button>
+    </div>
+    <div class="tab-pane active" data-lang="python">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">复制</button>
+        <pre><code class="language-python">from openai import OpenAI
+
+client = OpenAI(
+    api_key="rk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai/v1"
+)
+
+with client.chat.completions.stream(
+    model="glm-5.1",
+    messages=[{"role": "user", "content": "写一首关于秋天的诗"}],
+    timeout=60
+) as stream:
+    for chunk in stream:
+        delta = chunk.choices[0].delta
+        if delta.content:
+            print(delta.content, end="", flush=True)
+    print()</code></pre>
+      </div>
+    </div>
+    <div class="tab-pane" data-lang="nodejs">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">复制</button>
+        <pre><code class="language-javascript">import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: 'rk-YOUR_API_KEY',
+  baseURL: 'https://api.raytone.ai/v1',
+  timeout: 60000,
+});
+
+const stream = await client.chat.completions.stream({
+  model: 'glm-5.1',
+  messages: [{ role: 'user', content: '写一首关于秋天的诗' }],
+});
+
+for await (const chunk of stream) {
+  const content = chunk.choices[0]?.delta?.content ?? '';
+  process.stdout.write(content);
+}
+console.log();</code></pre>
+      </div>
+    </div>
+    <div class="tab-pane" data-lang="curl">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">复制</button>
+        <pre><code class="language-bash">curl https://api.raytone.ai/v1/chat/completions \
+  -H "Authorization: Bearer rk-YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Accept: text/event-stream" \
+  --no-buffer \
+  -d '{
+    "model": "glm-5.1",
+    "stream": true,
+    "messages": [{"role": "user", "content": "写一首关于秋天的诗"}]
+  }'</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <h2>返回数据格式</h2>
+  <p>每个 SSE 事件以 <code>data: </code> 开头，逐 Token 推送，最后以 <code>data: [DONE]</code> 结束：</p>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">复制</button>
+    <pre><code class="language-bash">data: {"id":"chatcmpl-abc123","choices":[{"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-abc123","choices":[{"delta":{"content":"秋"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-abc123","choices":[{"delta":{"content":"风"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-abc123","choices":[{"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]</code></pre>
+  </div>
+
+  <h2>注意事项</h2>
+  <ul>
+    <li><strong>delta.content 可能为 null</strong>：工具调用（Function Calling）的 chunk 中 <code>delta.content</code> 为 <code>null</code>，解析时需做空值判断，避免拼接出错。</li>
+    <li><strong>不要提前关闭连接</strong>：<code>[DONE]</code> 出现在最后一个实质内容 chunk 之后，过早断开会丢失尾部内容。</li>
+    <li><strong>TTFB 保障</strong>：平台保障首 Token 时间（TTFB）≤ 30 秒，超时未收到首个 chunk 可视为上游异常，建议触发重试。</li>
+    <li><strong>Token 计量</strong>：流式响应中 <code>usage</code> 字段仅在最终 chunk 中出现（部分模型不返回），如需精确计量建议以响应体 <code>usage</code> 为准，缺失时平台按输出字符数估算。</li>
+  </ul>
+
+</section>
+
+<!-- ========== 模型路由 ========== -->
+<section id="routing">
+  <div class="page-breadcrumb">功能特性</div>
+  <h1 class="page-title">模型路由</h1>
+
+  <p>平台聚合了多家主流 AI 供应商，调用时只需在请求体中指定模型名，平台自动完成供应商选择、上游凭证调度、负载均衡与故障切换，无需任何额外路由配置。整个过程对调用方透明，切换供应商或调整策略不影响接入代码。</p>
+
+  <h2>负载均衡策略</h2>
+  <p>平台从目标 Provider 的 Key 池中按策略选取上游凭证，支持三种模式：</p>
+  <ul>
+    <li><strong>加权随机（weighted）</strong>：多个 Key 按配额权重比例随机分流，默认策略。适合多 Key 均衡消耗、平摊速率限制的场景。</li>
+    <li><strong>固定优先级（fixed_priority）</strong>：按 Key 优先级顺序调用，主 Key 达到配额上限后才切换至备用 Key。适合主备容灾场景，优先消耗高配额 Key。</li>
+    <li><strong>最少并发（least_busy）</strong>：每次选取当前并发请求数最少的 Key 发起调用，避免单 Key 并发超限。适合 TPM 或并发受限的 Key 池。</li>
+  </ul>
+
+  <h2>故障切换</h2>
+  <p>上游出现异常时，平台依据响应类型决定是否触发自动切换：</p>
+  <ul>
+    <li><strong>5xx 错误</strong>：上游服务异常，平台自动切换到下一个候选供应商重试，调用方无感知。</li>
+    <li><strong>429 限速</strong>：该 Key 进入冷却期并从候选池中临时移除，请求自动转发至其他可用供应商，冷却结束后自动恢复。</li>
+    <li><strong>4xx（非 429）</strong>：请求本身存在问题（如参数非法、模型不存在），不触发供应商切换，直接将错误返回给调用方。</li>
+  </ul>
+
+  <h2>速率限制</h2>
+  <p>平台对每个 API Key 按三个维度独立检测调用配额，任一维度超限均返回 <code>429</code>：</p>
+  <ul>
+    <li><strong>RPM（每分钟请求数）</strong>：滑动窗口内发起的请求总次数超过限额，适用于控制调用频率。</li>
+    <li><strong>TPM（每分钟 Token 数）</strong>：滑动窗口内消耗的 Token 总量超过限额，适用于控制带宽消耗。</li>
+    <li><strong>并发数</strong>：同一时刻正在处理的请求数超过限额，适用于防止突发流量冲击上游。</li>
+  </ul>
+
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body"><code>429</code> 表示你自己的配额超限，需降低调用频率或联系管理员提升限额；<code>503</code> 表示平台所有上游均不可用，可稍后重试。两者处理方式不同，请勿混淆。</div></div>
+
+  <h2>数据安全</h2>
+  <ul>
+    <li><strong>传输加密</strong>：所有 API 通信强制使用 TLS 1.2 及以上版本，不支持明文 HTTP 访问。</li>
+    <li><strong>密钥安全</strong>：API Key（<code>rk-</code> 前缀）在平台侧以不可逆哈希方式存储，明文仅在创建时展示一次。上游供应商凭证由平台统一加密托管，调用方无法获取。</li>
+    <li><strong>日志范围</strong>：平台记录每次调用的元数据用于计费和监控，请求体（prompt）与响应内容不被网关持久化存储，数据经转发后即丢弃。调用元数据保留 <strong>90 天</strong>，到期自动删除。</li>
+  </ul>
+</section>
+
+<!-- ========== 模型故障转移 ========== -->
+<section id="fallbacks">
+  <div class="page-breadcrumb">功能特性</div>
+  <h1 class="page-title">模型故障转移</h1>
+
+  <p>模型故障转移是平台内置的高可用保障机制。当某个提供商出现服务异常、响应超时或触发限速时，平台会尝试将请求切换至下一个健康的备用提供商继续处理。调用方通常不需要感知切换过程，响应仍保持 OpenAI 兼容格式。</p>
+
+  <h2>触发条件</h2>
+  <ul>
+    <li><strong>5xx 服务异常</strong>：上游返回服务端错误，平台立即切换到下一个候选提供商重试。</li>
+    <li><strong>超时（TTFB &gt; 30s）</strong>：等同 5xx 处理，触发提供商切换。</li>
+    <li><strong>429 提供商限速</strong>：触发限速的凭证进入冷却期，从候选池中临时移除，请求转发至其他可用提供商。</li>
+    <li><strong>4xx（非 429）不触发切换</strong>：参数不合法、模型不存在等客户端错误属于请求本身问题，直接返回错误，不触发提供商切换。</li>
+  </ul>
+
+  <h2>熔断与恢复机制</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">故障检测</div><div class="step-desc">上游返回 5xx 或超时时，将该提供商标记为异常，暂时降低其在候选池中的权重。</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">限速冷却</div><div class="step-desc">上游返回 429 时，触发限速的凭证进入冷却期并从候选池中临时移除，避免持续请求已过载的提供商。</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">透明切换</div><div class="step-desc">请求被自动转发至下一个健康的候选提供商，调用方通常无需额外处理，响应保持 OpenAI 兼容格式。</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">自动恢复</div><div class="step-desc">冷却期结束后，提供商重新进入候选池。平台通过探活请求验证健康状态，确认可用后逐步恢复权重。</div></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">全量降级</div><div class="step-desc">若所有候选提供商均不可用，平台返回 <code>503 Service Unavailable</code>，此时需要应用侧做降级处理。</div></div></div>
+  </div>
+
+  <h2>处理 503 全量降级</h2>
+  <p>只有在所有上游同时不可用时才会收到 <code>503</code>，此时需要应用侧介入。推荐使用指数退避重试：</p>
+  <div class="tab-group" id="tg-fallback">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('fallback','python',this)">Python</button>
+      <button class="tab-btn" onclick="switchTab('fallback','nodejs',this)">Node.js</button>
+    </div>
+    <div class="tab-pane active" data-lang="python">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">复制</button>
+        <pre><code class="language-python">import time
+from openai import OpenAI, APIStatusError
+
+client = OpenAI(
+    api_key="rk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai/v1",
+    timeout=65.0,
+)
+
+def chat_with_retry(messages: list, model: str = "glm-5.1") -> str:
+    for attempt in range(3):
+        try:
+            resp = client.chat.completions.create(model=model, messages=messages)
+            return resp.choices[0].message.content
+        except APIStatusError as e:
+            if e.status_code == 503 and attempt < 2:
+                time.sleep(2 ** attempt)  # 1s, 2s
+                continue
+            raise
+
+result = chat_with_retry([{"role": "user", "content": "你好"}])
+print(result)</code></pre>
+      </div>
+    </div>
+    <div class="tab-pane" data-lang="nodejs">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">复制</button>
+        <pre><code class="language-javascript">import OpenAI, { APIError } from 'openai';
+
+const client = new OpenAI({
+  apiKey: 'rk-YOUR_API_KEY',
+  baseURL: 'https://api.raytone.ai/v1',
+  timeout: 65_000,
+});
+
+async function chatWithRetry(messages, model = 'glm-5.1') {
+  for (let attempt = 0; attempt &lt; 3; attempt++) {
+    try {
+      const resp = await client.chat.completions.create({ model, messages });
+      return resp.choices[0].message.content;
+    } catch (err) {
+      if (err instanceof APIError && err.status === 503 && attempt &lt; 2) {
+        await new Promise(r => setTimeout(r, 1000 * 2 ** attempt));
+        continue;
+      }
+      throw err;
+    }
+  }
+}
+
+const result = await chatWithRetry([{ role: 'user', content: '你好' }]);
+console.log(result);</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body"><code>429</code> 表示你自己的配额超限，需降低调用频率或联系管理员提升限额；<code>503</code> 表示平台所有上游均不可用，可稍后重试。两者处理方式不同，请勿混淆。</div></div>
+</section>
+
+<!-- ========== 用量统计 ========== -->
+<section id="usage-stats">
+  <div class="page-breadcrumb">功能特性</div>
+  <h1 class="page-title">用量统计</h1>
+
+  <p>用量统计页面提供账户下所有 API 调用的多维度分析视图，涵盖 Token 消耗、请求次数、费用趋势及模型分布。支持按时间范围、API Key 和模型自由筛选，帮助团队实时掌握资源消耗，识别异常波动，并为成本管控与预算决策提供数据支撑。</p>
+
+  <h2>查看用量</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">进入用量统计页面</div><div class="step-desc">登录控制台，在左侧菜单点击「用量统计」。</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">设置筛选条件</div><div class="step-desc">选择时间范围（预设 7 / 30 / 90 天或自定义区间），按需通过下拉列表筛选特定 API Key 或输入模型名关键词。</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">查看指标与图表</div><div class="step-desc">页面顶部展示核心汇总指标，下方图表区提供趋势、构成及时段分布，底部明细表支持关键词搜索与分页浏览。</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">导出明细数据</div><div class="step-desc">点击右上角「导出 CSV」，下载当前筛选条件下的全部调用明细，用于财务对账或深度分析。</div></div></div>
+  </div>
+
+  <h2>核心指标</h2>
+  <ul>
+    <li><strong>Token 用量</strong>：时间范围内消耗的 Token 总量及调用次数，反映整体使用规模。</li>
+    <li><strong>花费</strong>：总成本（__RAYTONE_PLATFORM_CURRENCY_CODE__）及每百万 Token 的均价，便于横向比较不同模型的性价比。</li>
+    <li><strong>平均 Token</strong>：每次调用的平均 Token 消耗，辅助评估 Prompt 设计效率。</li>
+    <li><strong>活跃 Key</strong>：本期有过调用的 Key 数量与账户启用 Key 总数之比，快速识别闲置密钥。</li>
+    <li><strong>模型数</strong>：本期被调用过的不同模型数量，帮助了解模型使用的多样性。</li>
+  </ul>
+
+  <h2>图表说明</h2>
+  <ul>
+    <li><strong>用量趋势图</strong>：按天聚合的面积图，可切换显示 Token 用量、调用次数或花费（__RAYTONE_PLATFORM_CURRENCY_CODE__），直观呈现使用量随时间的变化走势。</li>
+    <li><strong>Token 构成饼图</strong>：将消耗拆分为 Input / Cache Read / Cache Write / Output 四部分，展示各类型的占比与绝对数值，辅助优化缓存命中策略。</li>
+    <li><strong>小时活跃分布</strong>：基于本地时区的 24 小时柱状图，帮助识别调用高峰时段，为限流策略和容量规划提供参考。</li>
+  </ul>
+
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">明细表按「日期 × API Key × 模型」三维度聚合，每页展示 20 条记录。导出的 CSV 包含当前筛选条件下的全部数据，不受分页限制。</div></div>
+</section>
+
+<!-- ========== Claude Code ========== -->
+<section id="tool-claude-code">
+  <div class="page-breadcrumb">接入示例</div>
+  <h1 class="page-title">Claude Code</h1>
+  <p>Claude Code 是 Anthropic 推出的 AI 编程助手 CLI。本接入通过 Raytone 的 Anthropic 兼容端点，将 Claude Code 请求映射到 Raytone 当前目录中的模型。使用前请确认端点兼容性并复制实时模型名；工具配置本身不代表模型一定可用或具备冗余。</p>
+
+  <h2>安装</h2>
+  <h4>前置条件</h4>
+  <ul>
+    <li>Node.js 18+（<a href="https://nodejs.org/" target="_blank">nodejs.org</a> 下载 LTS 版本）</li>
+    <li>Windows 用户需额外安装 Git Bash 及开启脚本执行策略</li>
+  </ul>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">复制</button>
+    <pre><code class="language-bash">npm install -g @anthropic-ai/claude-code
+claude --version   # 验证安装</code></pre>
+  </div>
+
+  <h2>配置接入</h2>
+  <p>创建或编辑 <code>~/.claude/settings.json</code>：</p>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">复制</button>
+    <pre><code class="language-javascript">{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.raytone.ai",
+    "ANTHROPIC_AUTH_TOKEN": "rk-YOUR_API_KEY",
+    "ANTHROPIC_MODEL": "glm-5.1",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-5.1",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "glm-5.1",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "glm-5-turbo",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "glm-5-turbo"
+  }
+}</code></pre>
+  </div>
+  <p style="font-size:13px;color:var(--text-muted)">配置文件路径：Windows 为 <code>C:\Users\用户名\.claude\settings.json</code>，macOS/Linux 为 <code>~/.claude/settings.json</code>。</p>
+
+  <h4>配置项说明</h4>
+  <table>
+    <thead><tr><th>配置项</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>ANTHROPIC_BASE_URL</code></td><td>Token Platform 接入地址（不含 /v1）</td></tr>
+      <tr><td><code>ANTHROPIC_AUTH_TOKEN</code></td><td>Token Platform API Key，配置后跳过 OAuth 登录</td></tr>
+      <tr><td><code>ANTHROPIC_MODEL</code></td><td>默认主力模型</td></tr>
+      <tr><td><code>ANTHROPIC_DEFAULT_OPUS_MODEL</code></td><td>Opus 类请求映射的模型</td></tr>
+      <tr><td><code>ANTHROPIC_DEFAULT_SONNET_MODEL</code></td><td>Sonnet 类请求映射的模型</td></tr>
+      <tr><td><code>ANTHROPIC_DEFAULT_HAIKU_MODEL</code></td><td>快速 / 轻量场景使用的模型</td></tr>
+      <tr><td><code>CLAUDE_CODE_SUBAGENT_MODEL</code></td><td>子代理（Subagent）调用使用的模型</td></tr>
+    </tbody>
+  </table>
+
+  <h2>也可通过环境变量配置</h2>
+  <div class="tab-group" id="tg-cc-env">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('cc-env','mac',this)">macOS / Linux</button>
+      <button class="tab-btn" onclick="switchTab('cc-env','win',this)">Windows PowerShell</button>
+    </div>
+    <div class="tab-pane active" data-lang="mac">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">复制</button>
+        <pre><code class="language-bash">export ANTHROPIC_BASE_URL="https://api.raytone.ai"
+export ANTHROPIC_AUTH_TOKEN="rk-YOUR_API_KEY"</code></pre>
+      </div>
+    </div>
+    <div class="tab-pane" data-lang="win">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">复制</button>
+        <pre><code class="language-bash">$env:ANTHROPIC_BASE_URL="https://api.raytone.ai"
+$env:ANTHROPIC_AUTH_TOKEN="rk-YOUR_API_KEY"</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <h2>启动使用</h2>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">复制</button>
+    <pre><code class="language-bash">cd /your/project
+claude</code></pre>
+  </div>
+  <div class="callout tip"><span class="callout-icon">☆</span><div class="callout-body">配置完成后，Claude Code 会自动跳过 OAuth 登录流程，直接使用 Token Platform 的模型服务。</div></div>
+</section>
+
+<!-- ========== Codex ========== -->
+<section id="tool-codex">
+  <div class="page-breadcrumb">接入示例</div>
+  <h1 class="page-title">Codex</h1>
+  <p>OpenAI Codex CLI 是专注于代码任务的 AI 编程工具。通过 Token Platform，Codex 可使用 Raytone 实时目录中兼容的模型，例如目录可用时的 <code>kimi-k2.7-code</code>，同时在平台查看用量。复制示例前请重新检查实时目录。</p>
+
+  <h2>安装</h2>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">复制</button>
+    <pre><code class="language-bash">npm install -g @openai/codex</code></pre>
+  </div>
+
+  <h2>配置</h2>
+  <h4>~/.codex/config.toml</h4>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">复制</button>
+    <pre><code class="language-bash">model_provider = "tokenplatform"
+model = "kimi-k2.7-code"
+disable_response_storage = true
+preferred_auth_method = "apikey"
+model_reasoning_effort = "low"
+
+[model_providers.tokenplatform]
+name = "tokenplatform"
+base_url = "https://api.raytone.ai/v1"
+wire_api = "responses"</code></pre>
+  </div>
+
+  <h4>~/.codex/auth.json</h4>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">复制</button>
+    <pre><code class="language-javascript">{
+  "OPENAI_API_KEY": "rk-YOUR_API_KEY"
+}</code></pre>
+  </div>
+
+  <table>
+    <thead><tr><th>参数</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>model_provider</code></td><td>自定义提供商标识，与下方 <code>[model_providers.*]</code> 对应</td></tr>
+      <tr><td><code>model</code></td><td>使用的模型 ID</td></tr>
+      <tr><td><code>base_url</code></td><td>Token Platform API 地址（含 /v1）</td></tr>
+      <tr><td><code>wire_api</code></td><td>API 协议类型，设置为 <code>responses</code></td></tr>
+      <tr><td><code>model_reasoning_effort</code></td><td>推理强度：<code>low</code> / <code>medium</code> / <code>high</code></td></tr>
+    </tbody>
+  </table>
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">配置文件位置：Windows 为 <code>C:\Users\用户名\.codex\</code>，macOS/Linux 为 <code>~/.codex/</code>。</div></div>
+</section>
+
+<!-- ========== OpenClaw ========== -->
+<section id="tool-openclaw">
+  <div class="page-breadcrumb">接入示例</div>
+  <h1 class="page-title">OpenClaw</h1>
+  <p>OpenClaw 是开源的终端 AI 编程助手，具备代码生成、文件读写、命令执行和多轮对话等能力，适合在本地开发环境中完成复杂的自动化编程任务。接入 Token Platform 后，可通过单一 API Key 访问平台全部支持的模型，无需为每家供应商单独申请和管理密钥，切换模型只需修改配置中的 model 字段。</p>
+
+  <h2>安装</h2>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">复制</button>
+    <pre><code class="language-bash">npm install -g openclaw
+openclaw --version   # 验证安装</code></pre>
+  </div>
+
+  <h2>配置接入</h2>
+  <p>编辑 <code>~/.openclaw/openclaw.json</code>：</p>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">复制</button>
+    <pre><code class="language-javascript">{
+  "models": {
+    "providers": {
+      "tokenplatform": {
+        "name": "Token Platform",
+        "baseUrl": "https://api.raytone.ai/v1",
+        "apiKey": "rk-YOUR_API_KEY",
+        "api": "openai-completions",
+        "models": [
+          { "id": "glm-5.1",                "name": "GLM 5.1" },
+          { "id": "glm-5-turbo",            "name": "GLM 5 Turbo" },
+          { "id": "kimi-k2.6",              "name": "Kimi K2.6" },
+          { "id": "kimi-k2.7-code",         "name": "Kimi K2.7 Code" }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": { "primary": "tokenplatform/kimi-k2.7-code" }
+    }
+  }
+}</code></pre>
+  </div>
+  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body">请勿将包含 <code>apiKey</code> 的配置文件提交到代码仓库，建议将配置文件加入 <code>.gitignore</code>。</div></div>
+</section>
+
+<!-- ========== Gemini CLI ========== -->
+<section id="tool-gemini">
+  <div class="page-breadcrumb">接入示例</div>
+  <h1 class="page-title">Gemini CLI</h1>
+  <p>Gemini CLI 要求 Gemini 兼容协议与模型。只有实时 Raytone 目录明确列出兼容 Gemini 模型，且 Raytone Support 确认端点可用时才使用本接入；否则请选择 OpenAI 兼容客户端。</p>
+
+  <h2>安装</h2>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">复制</button>
+    <pre><code class="language-bash">npm install -g @google/gemini-cli</code></pre>
+  </div>
+
+  <h2>配置</h2>
+  <h4>~/.gemini/.settings.json</h4>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">复制</button>
+    <pre><code class="language-javascript">{
+  "model": { "name": "MODEL_FROM_LIVE_CATALOG" },
+  "general": { "previewFeatures": true },
+  "security": { "auth": { "selectedType": "gemini-api-key" } }
+}</code></pre>
+  </div>
+
+  <h4>~/.gemini/.env</h4>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">复制</button>
+    <pre><code class="language-bash">GEMINI_API_KEY=rk-YOUR_API_KEY
+GOOGLE_GEMINI_BASE_URL=https://api.raytone.ai</code></pre>
+  </div>
+
+  <table>
+    <thead><tr><th>参数</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>model.name</code></td><td>实时 Raytone 目录中的兼容 Gemini 模型 ID；不要猜测此值</td></tr>
+      <tr><td><code>GEMINI_API_KEY</code></td><td>Token Platform API Key</td></tr>
+      <tr><td><code>GOOGLE_GEMINI_BASE_URL</code></td><td>Token Platform 接入地址（不含 /v1）</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body"><code>.env</code> 文件建议权限设置为 600（<code>chmod 600 ~/.gemini/.env</code>），防止 API Key 泄露。</div></div>
+</section>
+
+<!-- ========== Cursor ========== -->
+<section id="tool-cursor">
+  <div class="page-breadcrumb">接入示例</div>
+  <h1 class="page-title">Cursor</h1>
+  <p>Cursor 是基于 VSCode 构建的 AI 原生代码编辑器，内置代码补全、对话式编程、代码解释和多文件重构等能力，是目前主流的 AI 辅助开发工具之一。只需在 Cursor 设置中将 API Key 替换为 Token Platform 的密钥、Base URL 指向平台端点，即可通过平台统一调用多家供应商模型，并在控制台集中查看用量与费用。</p>
+
+  <h2>配置步骤</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">打开 Cursor 设置</div><div class="step-desc">按 <code>Ctrl+,</code>（Windows）或 <code>Cmd+,</code>（macOS）打开设置，进入 <strong>Models</strong> 页面，展开 <strong>API Keys</strong> 区域。</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">配置 API Key 和 Base URL</div><div class="step-desc">填写以下两项并开启对应开关：</div></div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>配置项</th><th>值</th></tr></thead>
+    <tbody>
+      <tr><td>OpenAI API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
+      <tr><td>Override OpenAI Base URL</td><td><code>https://api.raytone.ai/v1</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="steps">
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">添加自定义模型</div><div class="step-desc">在 Models 页面点击 <strong>+ Add Custom Model</strong>，输入 Token Platform 支持的模型 ID，并开启该模型的开关。</div></div></div>
+  </div>
+
+  <h4>当前模型示例</h4>
+  <table>
+    <thead><tr><th>模型 ID</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>glm-5.1</code></td><td>当前目录示例，使用前请确认仍可用</td></tr>
+      <tr><td><code>glm-5-turbo</code></td><td>当前目录示例，使用前请确认仍可用</td></tr>
+      <tr><td><code>kimi-k2.6</code></td><td>当前目录示例，使用前请确认仍可用</td></tr>
+      <tr><td><code>kimi-k2.7-code</code></td><td>当前代码模型示例，使用前请确认仍可用</td></tr>
+    </tbody>
+  </table>
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">Base URL 必须包含 <code>/v1</code> 后缀。添加自定义模型后需将模型开关切换为开启状态才可使用。</div></div>
+</section>
+
+<!-- ========== Cline ========== -->
+<section id="tool-cline">
+  <div class="page-breadcrumb">接入示例</div>
+  <h1 class="page-title">Cline</h1>
+  <p>Cline 是功能强大的 VSCode AI 编程扩展，支持自主执行代码编写、终端命令、文件操作和浏览器交互等复杂任务，是目前能力最强的 IDE AI Agent 之一。Token Platform 兼容 Cline 的 OpenAI 接入协议，配置完成后即可通过平台统一调度模型，无需在 Cline 中为每家供应商单独维护密钥。</p>
+
+  <h2>协议特定模式</h2>
+  <p>只有 Raytone Support 确认所需端点及兼容实时模型已经启用时，才使用非 OpenAI 协议模式：</p>
+  <table>
+    <thead><tr><th>配置项</th><th>值</th></tr></thead>
+    <tbody>
+      <tr><td>API Provider</td><td>OpenRouter</td></tr>
+      <tr><td>Base URL</td><td><code>https://api.raytone.ai</code></td></tr>
+      <tr><td>API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
+      <tr><td>Model</td><td>实时目录中的精确兼容 <code>modelName</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>接入 OpenAI 兼容模型（OpenAI Compatible 模式）</h2>
+  <p>在 Cline 扩展设置中选择 <strong>OpenAI Compatible</strong> 作为 API Provider：</p>
+  <table>
+    <thead><tr><th>配置项</th><th>值</th></tr></thead>
+    <tbody>
+      <tr><td>API Provider</td><td>OpenAI Compatible</td></tr>
+      <tr><td>Base URL</td><td><code>https://api.raytone.ai/v1</code></td></tr>
+      <tr><td>API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
+      <tr><td>Model</td><td><code>glm-5.1</code>、<code>kimi-k2.7-code</code> 或其他当前目录模型</td></tr>
+    </tbody>
+  </table>
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">协议特定模式可能使用不同 Base URL。除非 Raytone Support 确认其他配置，否则优先使用带 <code>/v1</code> 的 OpenAI Compatible 模式。</div></div>
+</section>
+
+<!-- ========== CherryStudio ========== -->
+<section id="tool-cherrystudio">
+  <div class="page-breadcrumb">接入示例</div>
+  <h1 class="page-title">CherryStudio</h1>
+  <p>CherryStudio 是跨平台的桌面 AI 客户端，支持多模型对话、知识库管理、文档解析和自定义助手等功能，界面友好，适合非开发者日常使用。CherryStudio 兼容 OpenAI API 格式，只需在模型提供商设置中填入 Token Platform 的端点地址和 API Key，即可通过平台访问全部支持的模型，集中管理用量与费用。</p>
+
+  <h2>配置步骤</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">添加服务提供商</div><div class="step-desc">打开 CherryStudio，进入<strong>设置 → 模型服务</strong>，点击「添加」，类型选择 <strong>OpenAI</strong>，名称填写 <strong>Token Platform</strong>。</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">配置 API 信息</div><div class="step-desc">填写以下两项：</div></div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>配置项</th><th>值</th></tr></thead>
+    <tbody>
+      <tr><td>API 密钥</td><td><code>rk-YOUR_API_KEY</code></td></tr>
+      <tr><td>API 地址</td><td><code>https://api.raytone.ai</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="steps">
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">刷新模型列表</div><div class="step-desc">点击「刷新」按钮，CherryStudio 会自动拉取 Token Platform 当前可用的所有模型，选择所需模型即可开始对话。</div></div></div>
+  </div>
+  <div class="callout tip"><span class="callout-icon">☆</span><div class="callout-body">配置完成后可在 CherryStudio 中访问 Token Platform 支持的全部提供商模型，享受统一的对话体验。</div></div>
+</section>
+
+<!-- ========== Dify ========== -->
+<section id="tool-dify">
+  <div class="page-breadcrumb">接入示例</div>
+  <h1 class="page-title">Dify</h1>
+  <p>Dify 是开源的 LLM 应用开发平台，提供可视化的 AI 工作流编排、RAG 知识库、Agent 构建和 API 发布等能力，适合快速搭建企业级 AI 应用。Dify 支持自定义 OpenAI 兼容端点，将 Token Platform 配置为模型提供商后，即可在 Dify 工作流中调用平台全部模型，统一管控用量与成本，无需在每个工作流中单独管理各家供应商的密钥。</p>
+
+  <h2>配置步骤</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">安装模型供应商插件</div><div class="step-desc">在 Dify 管理后台进入<strong>设置 → 模型供应商</strong>，找到并安装 <strong>OpenAI-API-compatible</strong> 类型的插件。</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">添加模型配置</div><div class="step-desc">点击「添加模型」，填写以下参数：</div></div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>参数</th><th>值</th></tr></thead>
+    <tbody>
+      <tr><td>模型名称</td><td><code>glm-5.1</code>（或其他当前目录 <code>modelName</code>）</td></tr>
+      <tr><td>API 端点</td><td><code>https://api.raytone.ai/v1</code></td></tr>
+      <tr><td>API 密钥</td><td><code>rk-YOUR_API_KEY</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="steps">
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">在应用中使用</div><div class="step-desc">配置完成后，可在聊天助手、文本生成、Agent、工作流等各类 Dify 应用中选用该模型。支持添加多个不同模型配置，为不同场景选择最合适的模型。</div></div></div>
+  </div>
+  <div class="callout tip"><span class="callout-icon">☆</span><div class="callout-body">可重复步骤 2 为多个实时目录模型（如 <code>glm-5.1</code> 与 <code>kimi-k2.7-code</code>）添加配置，并在目录变化时重新确认。</div></div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section id="faq">
+  <div class="page-breadcrumb">帮助</div>
+  <h1 class="page-title">常见问题</h1>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">我有 OpenAI 的代码，如何迁移到 Token Platform？</div>
+    <div class="faq-a">通常只需修改两处：① 将 <code>api_key</code> 替换为 Token Platform 的 <code>rk-</code> 开头的 Key；② 将 <code>base_url</code> 改为控制台 API Keys 页面展示的模型网关地址。其余业务逻辑一般不需要调整，因为模型调用接口保持 OpenAI 兼容格式。</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">模型 ID 格式是什么？如何知道可以用哪些模型？</div>
+    <div class="faq-a">模型调用时使用目录中的精确 <code>modelName</code>，不含 Provider 前缀。当前示例包括 <code>glm-5.1</code> 与 <code>kimi-k2.6</code>，但控制台「模型」页面才是唯一准确信息源；登录态下可用 <code>GET /api/v1/models/catalog</code>。</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">流式响应中如何知道请求已完成？</div>
+    <div class="faq-a">当收到 <code>data: [DONE]</code> 时表示流式响应结束。正常结束时，最后一个有内容的 chunk 的 <code>choices[0].finish_reason</code> 会是 <code>stop</code>（正常结束）或 <code>length</code>（达到 max_tokens）。不要依赖连接关闭来判断结束，应以 <code>[DONE]</code> 为准。</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">收到 429 错误怎么办？</div>
+    <div class="faq-a">429 表示超出限速，分几种情况：<br>
+    • <code>rpm_exceeded</code>：每分钟请求数超限，等待当前分钟窗口刷新<br>
+    • <code>tpm_exceeded</code>：每分钟 Token 数超限，减少单次请求的 Token 用量<br>
+    • <code>concurrency_exceeded</code>：并发超限，等待前面的请求完成<br>
+    响应头 <code>Retry-After</code> 会告知建议等待秒数。建议实现指数退避重试策略。</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">如何让同一个请求在提供商宕机时自动切换？</div>
+    <div class="faq-a">平台已内置自动故障转移和熔断器，无需客户端做任何特殊处理。当某提供商出现故障时，平台会自动将请求路由到备用提供商，客户端感知到的只是稍长的响应时间。</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">context_length_exceeded 错误怎么解决？</div>
+    <div class="faq-a">这表示消息总 Token 数超出了模型上下文限制。解决方案：① 提前计算 Token 数并截断；② 选择实时目录中标注更大上下文窗口的模型；③ 实现滑动窗口，只保留最近 N 轮；④ 对长文档先做摘要再传入。</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">如何为团队创建不同权限的 API Key？</div>
+    <div class="faq-a">在控制台「API Keys」页面可以为每个 Key 单独配置：允许访问的模型列表、月度 Token 用量上限、RPM 限制。建议为不同项目、不同环境（开发 / 测试 / 生产）分别创建独立的 Key，便于权限隔离和用量追踪。</div>
+  </div>
+</section>
+
+</div><!-- content-inner -->
+</main><!-- content-area -->
+
+<!-- On This Page -->
+<aside class="on-this-page" id="onThisPage">
+  <p class="otp-title">本页目录</p>
+  <nav id="otpNav"></nav>
+</aside>
+
+</div><!-- layout -->
+
+<script>
+// ===== Navigation =====
+function navTo(id, el) {
+  event.preventDefault();
+  document.querySelectorAll('section[id]').forEach(s => s.classList.remove('active'));
+  const sec = document.getElementById(id);
+  if (sec) sec.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('mainContent').scrollTo(0, 0);
+  history.pushState(null, '', '#' + id);
+  buildOTP(sec);
+}
+
+// ===== Tab Groups =====
+function switchTab(groupId, lang, btn) {
+  const group = document.getElementById('tg-' + groupId);
+  group.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  group.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  const pane = group.querySelector('[data-lang="' + lang + '"]');
+  if (pane) pane.classList.add('active');
+}
+
+// ===== Copy =====
+function copyCode(btn) {
+  const wrap = btn.closest('.code-wrap, .standalone-code, .tab-pane');
+  const code = wrap ? wrap.querySelector('code') : null;
+  if (!code) return;
+  navigator.clipboard.writeText(code.innerText).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '已复制!';
+    setTimeout(() => btn.textContent = orig, 2000);
+  });
+}
+
+// ===== FAQ =====
+function toggleFaq(item) {
+  item.classList.toggle('open');
+}
+
+// ===== On This Page =====
+function buildOTP(section) {
+  const nav = document.getElementById('otpNav');
+  if (!nav || !section) { if (nav) nav.innerHTML = ''; return; }
+  const headings = section.querySelectorAll('h2, h3');
+  if (headings.length === 0) { nav.innerHTML = ''; return; }
+  nav.innerHTML = '';
+  headings.forEach(h => {
+    const a = document.createElement('a');
+    a.className = 'otp-link';
+    a.textContent = h.textContent.trim();
+    a.href = '#';
+    a.style.paddingLeft = h.tagName === 'H3' ? '20px' : '12px';
+    a.style.fontSize = h.tagName === 'H3' ? '12px' : '13px';
+    nav.appendChild(a);
+  });
+}
+
+// ===== Chapter prev/next =====
+(function() {
+  const items = [...document.querySelectorAll('.nav-item')];
+  const pages = items.map(el => ({ id: el.getAttribute('href').replace('#',''), title: el.textContent.trim(), el }));
+  pages.forEach((page, idx) => {
+    const sec = document.getElementById(page.id);
+    if (!sec) return;
+    const prev = pages[idx - 1];
+    const next = pages[idx + 1];
+    const bar = document.createElement('div');
+    bar.className = 'chapter-nav';
+    if (prev) {
+      const btn = document.createElement('button');
+      btn.className = 'chapter-btn';
+      btn.innerHTML = '<span class="chapter-arrow">←</span><div><div class="chapter-label">上一章</div><div class="chapter-title">' + prev.title + '</div></div>';
+      btn.onclick = () => {
+        document.querySelectorAll('section[id]').forEach(s => s.classList.remove('active'));
+        document.getElementById(prev.id)?.classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        prev.el.classList.add('active');
+        document.getElementById('mainContent').scrollTo(0,0);
+        history.pushState(null,'','#'+prev.id);
+        buildOTP(document.getElementById(prev.id));
+      };
+      bar.appendChild(btn);
+    } else {
+      bar.appendChild(Object.assign(document.createElement('div'), {className:'chapter-spacer'}));
+    }
+    if (next) {
+      const btn = document.createElement('button');
+      btn.className = 'chapter-btn';
+      btn.style.textAlign = 'right';
+      btn.innerHTML = '<div><div class="chapter-label">下一章</div><div class="chapter-title">' + next.title + '</div></div><span class="chapter-arrow">→</span>';
+      btn.onclick = () => {
+        document.querySelectorAll('section[id]').forEach(s => s.classList.remove('active'));
+        document.getElementById(next.id)?.classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        next.el.classList.add('active');
+        document.getElementById('mainContent').scrollTo(0,0);
+        history.pushState(null,'','#'+next.id);
+        buildOTP(document.getElementById(next.id));
+      };
+      bar.appendChild(btn);
+    } else {
+      bar.appendChild(Object.assign(document.createElement('div'), {className:'chapter-spacer'}));
+    }
+    sec.appendChild(bar);
+  });
+})();
+
+// ===== Init =====
+document.addEventListener('DOMContentLoaded', () => {
+  hljs.highlightAll();
+  const hash = location.hash.replace('#','') || 'intro';
+  const initSec = document.getElementById(hash);
+  const initLink = document.querySelector('.nav-item[href="#' + hash + '"]');
+  document.querySelectorAll('section[id]').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (initSec) {
+    initSec.classList.add('active');
+    if (initLink) initLink.classList.add('active');
+    buildOTP(initSec);
+  } else {
+    document.getElementById('intro')?.classList.add('active');
+    document.querySelector('.nav-item[href="#intro"]')?.classList.add('active');
+    buildOTP(document.getElementById('intro'));
+  }
+});
+hljs.highlightAll();
+</script>
+</body>
+</html>

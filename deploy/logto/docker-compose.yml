@@ -1,0 +1,49 @@
+# Local Logto for the domestic IdP migration.
+# End-user OIDC:  http://localhost:3001
+# Admin console:  http://localhost:3002
+# Postgres:       localhost:5434  (5433 is reserved by billing in some local setups)
+#
+#   pnpm logto:up
+#   pnpm logto:sms
+#   pnpm logto:bootstrap
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: codesphere-logto-pg
+    environment:
+      POSTGRES_USER: logto
+      POSTGRES_PASSWORD: logto
+      POSTGRES_DB: logto
+    ports:
+      - "5434:5432"
+    volumes:
+      - codesphere-logto-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U logto"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  logto:
+    image: svhd/logto:1.45.0
+    container_name: codesphere-logto
+    depends_on:
+      postgres:
+        condition: service_healthy
+    entrypoint: ["sh", "-c", "npm run cli db seed -- --swe && npm start"]
+    ports:
+      - "3001:3001"
+      - "3002:3002"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      TRUST_PROXY_HEADER: "1"
+      DB_URL: postgres://logto:logto@postgres:5432/logto
+      ENDPOINT: http://localhost:3001
+      ADMIN_ENDPOINT: http://localhost:3002
+      # Allow Logto (in Docker) to call the local SMS inbox on the host.
+      # 1.45+ only accepts IP/CIDR here; host.docker.internal is added via extra_hosts.
+      SSRF_ALLOWED_ADDRESSES: 172.16.0.0/12,192.168.0.0/16,10.0.0.0/8,127.0.0.1/32,0.250.250.0/24
+
+volumes:
+  codesphere-logto-pg:

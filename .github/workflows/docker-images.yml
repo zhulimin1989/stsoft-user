@@ -1,0 +1,150 @@
+name: Docker Images
+
+on:
+  push:
+    branches:
+      - main
+      - test
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional image tag to publish in addition to test-latest"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  OWNER: raytone-lab
+  IMAGE_TAG: ${{ inputs.tag || github.sha }}
+  VITE_PLATFORM_CURRENCY: ${{ vars.TEST_VITE_PLATFORM_CURRENCY || vars.TEST_BILLING_PLATFORM_CURRENCY || vars.TEST_PLATFORM_CURRENCY || vars.TEST_BILLING_CURRENCY || 'usd' }}
+
+jobs:
+  build:
+    name: Build and publish user images
+    runs-on: ubuntu-latest
+
+    # 集成测试（企业转让的唯一键切换 + 真实行锁）需要一个真 PostgreSQL。
+    # 自带 service container，而不是指向某个内网库 —— 托管 runner 到不了内网，
+    # 也不该为跑测试给运维留「维护一个测试库」的活儿。
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          # 库名必须含 test：集成测试会 TRUNCATE 十张表，跑前有库名白名单断言。
+          POSTGRES_DB: user_ci_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Apply migrations to the CI database
+        # 集成测试自己不建表，所以 migrate 必须先跑。
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/user_ci_test
+        run: pnpm db:migrate:deploy
+
+      - name: Test
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/user_ci_test
+          # 有了它，enterprise-transfer 的集成测试才真的跑；缺它时那组会在 CI 上直接失败
+          # （唯一键切换与真实行锁只有这组能验证，静默 skip 等于让它悄悄失效）。
+          USER_DB_TEST_URL: postgresql://postgres:postgres@localhost:5432/user_ci_test
+        run: pnpm test
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build user-api
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.api
+          push: true
+          cache-from: type=gha,scope=user-api
+          cache-to: type=gha,mode=max,scope=user-api
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/codesphere-user-api:${{ env.IMAGE_TAG }}
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/codesphere-user-api:test-latest
+
+      - name: Build user-web console
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.web
+          push: true
+          build-args: |
+            VITE_BASE=/console/
+            VITE_PLATFORM_CURRENCY=${{ env.VITE_PLATFORM_CURRENCY }}
+            VITE_GTM_ID=${{ vars.VITE_GTM_ID || 'GTM-TMRWS96V' }}
+          cache-from: type=gha,scope=user-web-console
+          cache-to: type=gha,mode=max,scope=user-web-console
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/codesphere-user-web:${{ env.IMAGE_TAG }}
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/codesphere-user-web:test-latest
+
+      - name: Build user-web root
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.web
+          push: true
+          build-args: |
+            VITE_BASE=/
+            VITE_PLATFORM_CURRENCY=${{ env.VITE_PLATFORM_CURRENCY }}
+            VITE_GTM_ID=${{ vars.VITE_GTM_ID || 'GTM-TMRWS96V' }}
+          cache-from: type=gha,scope=user-web-root
+          cache-to: type=gha,mode=max,scope=user-web-root
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/codesphere-user-web-root:${{ env.IMAGE_TAG }}
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/codesphere-user-web-root:test-latest
+
+      - name: Build user patch artifact
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.patch
+          push: true
+          build-args: |
+            API_IMAGE=${{ env.REGISTRY }}/${{ env.OWNER }}/codesphere-user-api:${{ env.IMAGE_TAG }}
+            WEB_IMAGE=${{ env.REGISTRY }}/${{ env.OWNER }}/codesphere-user-web-root:${{ env.IMAGE_TAG }}
+          cache-from: type=gha,scope=user-patch
+          cache-to: type=gha,mode=max,scope=user-patch
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/codesphere-user-patch:${{ env.IMAGE_TAG }}
+            ${{ env.REGISTRY }}/${{ env.OWNER }}/codesphere-user-patch:test-latest

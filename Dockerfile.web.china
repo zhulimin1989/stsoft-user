@@ -1,0 +1,30 @@
+FROM node:22-alpine AS build
+ARG VITE_BASE=/
+# 生产身份源和 OAuth 公开参数只从同源 /auth/config 获取；国内/海外复用同一静态产物。
+ARG VITE_PLATFORM_CURRENCY
+ARG VITE_BILLING_CURRENCY
+ARG VITE_API_BASE_URL
+ARG VITE_GTM_ID
+# 国内构建:corepack 拉 pnpm 本体、pnpm 拉依赖都走 npmmirror,避开默认 npmjs 跨境慢/抖。
+ENV COREPACK_NPM_REGISTRY=https://registry.npmmirror.com \
+    npm_config_registry=https://registry.npmmirror.com
+RUN corepack enable && corepack prepare pnpm@10 --activate
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY packages/shared/package.json packages/shared/
+COPY apps/web/package.json apps/web/
+RUN pnpm install --frozen-lockfile --prod=false
+COPY packages/shared packages/shared
+COPY apps/web apps/web
+RUN pnpm --filter @ruidong/shared build
+RUN cd apps/web && \
+    if [ -n "$VITE_PLATFORM_CURRENCY" ]; then export VITE_PLATFORM_CURRENCY; fi; \
+    if [ -n "$VITE_BILLING_CURRENCY" ]; then export VITE_BILLING_CURRENCY; fi; \
+    if [ -n "$VITE_API_BASE_URL" ]; then export VITE_API_BASE_URL; fi; \
+    if [ -n "$VITE_GTM_ID" ]; then export VITE_GTM_ID; fi; \
+    pnpm exec tsc -b && pnpm exec vite build --base=${VITE_BASE}
+
+FROM nginx:1.27-alpine
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/apps/web/dist /usr/share/nginx/html
+EXPOSE 80

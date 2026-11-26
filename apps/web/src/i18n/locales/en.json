@@ -1,0 +1,1840 @@
+{
+  "tokenPlanPromo": {
+    "title": "New: TokenPlan vendor plans",
+    "description": "Subscribe to vendor plans like GLM Coding Pro V2 and Kimi — flagship models, a curated selection of MCP tools, and faster generation. Manage usage and create API keys once you're subscribed.",
+    "go": "Buy now",
+    "dismiss": "Maybe later"
+  },
+  "verification": {
+    "title": "Identity Verification",
+    "description": "Complete personal identity verification before purchasing. Choose an ID type and finish verification.",
+    "personal": "Personal",
+    "enterprise": "Enterprise",
+    "idTypeMainland": "Mainland resident",
+    "idTypeHmt": "HK/Macao/Taiwan resident",
+    "personalHint": "Personal: verify with your name and ID number.",
+    "enterpriseHint": "Enterprise: verify with company name and unified social credit code.",
+    "startVerification": "Start verification",
+    "confirmDone": "I have completed it",
+    "checking": "Checking...",
+    "startHint": "Complete the verification flow, then click \"I have completed it\".",
+    "notCompleted": "Verification not detected yet. Please retry after completing.",
+    "syncFailed": "Failed to sync verification status. Please retry later.",
+    "alreadyVerified": "You have completed identity verification.",
+    "continue": "Continue",
+    "realName": "Full name",
+    "realNamePlaceholder": "Enter your real name",
+    "idCard": "ID number",
+    "idCardPlaceholder": "Enter your ID number",
+    "hmtCert": "HK/Macao/Taiwan residence permit no.",
+    "hmtCertPlaceholder": "Enter your residence permit number",
+    "hmtHint": "HK/Macao/Taiwan residents please verify with the \"Residence Permit for Hong Kong, Macao and Taiwan Residents\". The Mainland Travel Permit (home-return permit) and Taiwan Compatriot permit are not supported.",
+    "enterpriseName": "Company name",
+    "enterpriseNamePlaceholder": "Enter company name",
+    "uscc": "Unified social credit code",
+    "usccPlaceholder": "Enter unified social credit code",
+    "personalRequired": "Name and ID number are required",
+    "identityRequired": "Name and ID number are required",
+    "enterpriseRequired": "Company name and credit code are required",
+    "submit": "Submit verification",
+    "submitting": "Submitting...",
+    "submitFailed": "Verification submission failed, please retry",
+    "consent": "You understand and agree that the Raytone Open Platform may, by itself or through third parties, verify that the information you provide for identity verification is true, accurate and valid. You bear all consequences arising from providing false information.",
+    "consentRequired": "Please agree to the verification authorization first",
+    "sensitiveHint": "This is sensitive personal information — please provide it with care. If leaked, it may endanger your personal or property safety. We strictly comply with applicable laws and regulations to protect your personal information.",
+    "bannerHint": "Complete identity verification to purchase plans and enable services",
+    "bannerAction": "Verify now",
+    "gateChecking": "Checking verification status…",
+    "gateTitle": "Identity verification required",
+    "gateDescription": "Per regulatory requirements, please complete identity verification before using model calls, API keys, and other features.",
+    "gateAction": "Verify now",
+    "enterpriseManagedBanner": "Enterprise verification or account setup is incomplete. Contact the workspace owner.",
+    "enterpriseManagedGateTitle": "Enterprise verification incomplete",
+    "enterpriseManagedGateDescription": "Enterprise verification and account setup are managed by the workspace owner. Contact the owner before using this feature.",
+    "tabPersonal": "Personal",
+    "tabEnterprise": "Enterprise",
+    "licenseLabel": "Business license",
+    "licenseHint": "JPG, PNG or PDF, up to 10MB per file. The system first checks that the enterprise name matches the USCC; the license is kept as proof for manual review and audit tracing.",
+    "licenseChoose": "Choose file",
+    "licenseUploading": "Uploading…",
+    "licenseRequired": "Please upload the business license",
+    "licenseInvalidType": "Only JPG, PNG, and PDF business licenses are supported",
+    "licenseTooLarge": "The business license file must be 10MB or smaller",
+    "licenseMimeMismatch": "The file content does not match the extension. Choose a JPG, PNG, or PDF file.",
+    "licenseUploaded": "Uploaded",
+    "enterpriseConsent": "You understand and agree that the platform may, by itself or via a third party, review whether the information you provide for enterprise verification is true, accurate and valid; you bear all consequences of any false information.",
+    "enterpriseSubmit": "Submit enterprise verification",
+    "enterpriseSwitchWarning": "After enterprise verification succeeds, a separate enterprise account is opened. Your personal account keeps its own verification, billing, and workspaces. Switch accounts from the top-right account menu.",
+    "changeToEnterprise": "Switch to enterprise verification",
+    "provisioning": "Provisioning enterprise account…",
+    "provisioned": "Enterprise account is active",
+    "provisionFailedRetryable": "Provisioning failed, retryable",
+    "provisionFailedFinal": "Provisioning failed, needs manual handling",
+    "provisionFailedGeneric": "Enterprise account provisioning failed. Please contact platform operations.",
+    "provisionFailedUsccConflict": "This unified social credit code is already bound to another enterprise account. Please contact platform operations.",
+    "retry": "Retry provisioning",
+    "retrying": "Retrying…",
+    "enterpriseVerifyInconsistent": "Enterprise name and USCC do not match",
+    "enterpriseVerifyNotFound": "Enterprise entity not found",
+    "enterpriseVerifyUnavailable": "Enterprise verification service is temporarily unavailable, please retry later",
+    "awaitingPaymentGuide": "Transfer any small amount (within CNY 1) from your company corporate account to the designated account. The payer name must match the applied enterprise name for finance reconciliation. After the transfer, enter the actual amount and submit it for manual review.",
+    "corpAccountName": "Account holder",
+    "corpBankName": "Bank",
+    "corpAccountNumber": "Dedicated remittance account",
+    "applicationNo": "Application No. (transfer memo)",
+    "paymentAmount": "Transfer amount",
+    "paymentSubmittedAmount": "Submitted transfer amount",
+    "paymentSubmittedAt": "Transfer submitted at",
+    "paymentAmountPlaceholder": "Enter the actual transfer amount",
+    "paymentAmountRequired": "Enter a valid transfer amount with up to two decimal places",
+    "submitPaymentAmount": "Submit amount",
+    "uploadProof": "Upload transfer screenshot",
+    "uploadingProof": "Uploading…",
+    "paymentRejectedGuide": "Your payment info was rejected. Check the corporate account details and application number below, re-transfer (or verify the original transfer), then submit the actual transfer amount again for review.",
+    "rejectReason": "Reject reason",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copy failed. Select the text manually and copy it.",
+    "reVerify": "Re-submit enterprise verification"
+  },
+  "auth": {
+    "login": "Login",
+    "loginOrRegister": "Login / Register",
+    "register": "Register",
+    "email": "Email",
+    "emailPlaceholder": "Enter your email",
+    "phone": "Phone",
+    "password": "Password",
+    "nickname": "Nickname",
+    "loginTitle": "Welcome Back",
+    "registerTitle": "Create Account",
+    "loginButton": "Sign In",
+    "registerButton": "Sign Up",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "goRegister": "Sign Up",
+    "goLogin": "Sign In",
+    "loginSuccess": "Login successful",
+    "registerSuccess": "Registration successful",
+    "loginFailed": "Login failed",
+    "registerFailed": "Registration failed",
+    "passwordLogin": "Password",
+    "smsLogin": "SMS code",
+    "smsCode": "Verification code",
+    "smsCodePlaceholder": "Enter code",
+    "phonePlaceholder": "Enter phone number",
+    "sendSmsCode": "Get code",
+    "smsCodeResend": "Resend in {{seconds}}s",
+    "smsCodeSent": "Code sent",
+    "smsCodeSending": "Sending...",
+    "phoneRequired": "Phone number required",
+    "phoneInvalid": "Invalid phone number",
+    "phoneCodeRequired": "Phone and code required",
+    "smsCodeSendFailed": "Failed to send the code, please try again.",
+    "wechat": "WeChat",
+    "logtoNotConfigured": "WeChat login is not configured",
+    "loginPageTitle": "Welcome back.",
+    "loginDescription": "Sign in with your work email to manage keys, billing, and usage.",
+    "loginDescriptionLogto": "Sign in with your phone or email to manage keys, billing, and usage.",
+    "registerPageTitle": "Create your account.",
+    "registerDescription": "Create an Auth0 account with your work email, then verify it before signing in.",
+    "registerDescriptionLogto": "Verify your email with a code and set a password to sign up. Phone users can sign in with an SMS code on the login page — an account is created automatically on first sign-in.",
+    "smsAutoRegisterHint": "Unregistered phone numbers get an account automatically after verification.",
+    "emailInvalid": "Invalid email address",
+    "emailCodeRequired": "Enter your email and the verification code",
+    "passwordPlaceholder": "Enter password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "signingIn": "Signing in...",
+    "registering": "Registering...",
+    "forgotPassword": "Forgot password?",
+    "emailCodeLogin": "Sign in with an email code",
+    "passwordMigrationRequired": "Sign-in has been upgraded. Reset your password with a phone or email verification code, then sign in again.",
+    "forgotPasswordTitle": "Reset login password",
+    "resetPasswordDone": "Password reset. Please sign in with the new password.",
+    "sendingReset": "Sending reset email...",
+    "or": "or",
+    "terms": "By continuing, you agree to our Terms of Service and Privacy Policy.",
+    "agreementPrefix": "I have read and agree to the",
+    "agreementAnd": "and",
+    "agreementSuffix": ".",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "agreementRequired": "Please agree to the Terms of Service and Privacy Policy before continuing.",
+    "agreementAriaLabel": "I have read and agree to the Terms of Service and Privacy Policy",
+    "emailPasswordRequired": "Enter your email and password",
+    "loginAccount": "Phone or email",
+    "loginAccountPlaceholder": "Phone number or email",
+    "accountPasswordRequired": "Enter your phone/email and password",
+    "accountFormatInvalid": "Invalid account or password",
+    "passwordEmpty": "Password cannot be empty",
+    "resetEmailRequired": "Enter your email first. A password reset email will be sent to it.",
+    "resetEmailOnly": "Password reset is by email only. Please enter your email.",
+    "resetNotice": "A password reset email has been sent. Check your inbox.",
+    "resetFailed": "Password reset request failed",
+    "registerVerifyNotice": "A verification email has been sent. Verify your email, then return to sign in.",
+    "auth0NotConfigured": "Auth0 login is not configured. Please contact support.",
+    "autoTitle": "Entering Console",
+    "autoDescription": "Completing secure sign-in with the current account. Please wait...",
+    "autoContinue": "Click to continue if you are not redirected automatically",
+    "continuingLogin": "Continuing secure sign-in...",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "confirmPassword": "Confirm password",
+    "confirmPasswordPlaceholder": "Enter password again",
+    "passwordMinPlaceholder": "At least 8 characters",
+    "passwordMismatch": "Passwords do not match",
+    "passwordTooShort": "Password must be at least 8 characters",
+    "emailCode": "Email verification code",
+    "emailCodePlaceholder": "Enter the code from your email",
+    "sendEmailCode": "Get code",
+    "emailCodeSending": "Sending...",
+    "emailCodeSent": "A verification code has been sent to your email.",
+    "emailCodeSendFailed": "Failed to send the verification code. Please try again later.",
+    "logtoNotConfigured": "Sign-in is not configured. Please contact support.",
+    "forgotPasswordEmailHint": "Enter your account email. If it is registered, we will send you a verification code."
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "refresh": "Refresh",
+    "search": "Search",
+    "close": "Close",
+    "noData": "No data"
+  },
+  "nav": {
+    "tokenPlan": "TokenPlan",
+    "console": "API",
+    "models": "Models",
+    "docs": "Docs"
+  },
+  "platform": {
+    "logoBadge": "API Platform",
+    "documentTitle": "Raytone API Platform"
+  },
+  "account": {
+    "menu": "Account menu",
+    "userFallback": "User",
+    "switchAccount": "Switch account",
+    "switchFailed": "Account switch failed",
+    "subjects": {
+      "personal": "Personal account",
+      "enterprise": "Enterprise account",
+      "team": "Team account"
+    },
+    "language": "Language",
+    "languages": {
+      "zh": "中文",
+      "en": "English"
+    },
+    "signOut": "Sign out",
+    "account": "Account",
+    "session": "Session"
+  },
+  "console": {
+    "navigationLabel": "API navigation",
+    "groups": {
+      "account": "Account",
+      "api": "API"
+    },
+    "nav": {
+      "accountInfo": "Profile",
+      "verification": "Verification",
+      "usage": "Usage",
+      "apiKeys": "API Keys",
+      "credits": "Credits",
+      "recharge": "Recharge",
+      "creditDetails": "Credits detail",
+      "rechargeDetails": "Recharge details",
+      "billing": "Billing",
+      "invoiceIssuance": "Invoices",
+      "workspace": "Workspace",
+      "members": "Members",
+      "referral": "Referral program",
+      "announcements": "Announcements"
+    },
+    "navDescriptions": {
+      "accountInfo": "View account and UID.",
+      "verification": "Complete identity verification.",
+      "usage": "Inspect requests, token volume, cost, and latency.",
+      "apiKeys": "Create, rotate, and disable gateway credentials.",
+      "credits": "Buy API usage credits and review credit packs.",
+      "recharge": "Top up your account and review the credited amount.",
+      "creditDetails": "Review purchased credits and voucher details.",
+      "rechargeDetails": "Review principal and bonus credit details.",
+      "billing": "Review API consumption and charge records.",
+      "invoiceIssuance": "Request invoices and manage invoice details.",
+      "workspace": "Manage workspaces.",
+      "members": "Manage workspace members.",
+      "referral": "Get your unique referral link.",
+      "announcements": "Read platform activity, maintenance, and product notices."
+    }
+  },
+  "tokenPlan": {
+    "navigationLabel": "TokenPlan navigation",
+    "groups": {
+      "raytone": "TokenPlan",
+      "vendor": "Vendor plans",
+      "billing": "Billing & invoices"
+    },
+    "nav": {
+      "quota": "Plan quota",
+      "benefits": "Plan benefits",
+      "market": "Market",
+      "purchased": "Purchased plans",
+      "billing": "Billing",
+      "invoices": "Invoices"
+    },
+    "benefits": {
+      "title": "Plan Benefits",
+      "description": "Upgrade your TokenPlan to unlock more credits, higher rate limits and longer context.",
+      "currentTitle": "Benefits overview",
+      "planTitle": "Current plan",
+      "period": {
+        "monthly": "Monthly",
+        "quarterly": "Quarterly",
+        "yearly": "Yearly"
+      },
+      "items": {
+        "quota": {
+          "title": "Plan quota",
+          "description": "Credits are granted by subscription cycle and shared by the current account."
+        },
+        "rate": {
+          "title": "Call limits",
+          "description": "Built-in RPM, TPM, and per-call limits keep throughput controlled and stable."
+        },
+        "context": {
+          "title": "Context capacity",
+          "description": "Different plans unlock different model context windows and call capacity."
+        },
+        "security": {
+          "title": "Account access",
+          "description": "Subscriptions, credits, and API keys are scoped to the current account."
+        }
+      }
+    },
+    "market": {
+      "title": "Vendor Plan Market",
+      "description": "Choose vendor plans such as Zhipu or Kimi. After purchase, usage and API key creation are available under Purchased plans.",
+      "catalogTitle": "Available vendor plans",
+      "credits": "Monthly credits {{value}}",
+      "pending": "Pending config",
+      "purchaseAction": "Purchase",
+      "soldOutAction": "Sold out",
+      "soldOutNote": "This plan is sold out",
+      "activeAction": "Purchased",
+      "activeUntil": "Current plan active until {{date}}"
+    },
+    "purchased": {
+      "title": "Purchased Plans",
+      "description": "Select a purchased vendor plan to review usage and create API keys for that plan.",
+      "packagesTitle": "Purchased plans",
+      "packageDescription": "{{credits}} monthly credits · {{rpm}} RPM",
+      "upstreamPackageDescription": "Quota, models, and validity are inherited from the upstream vendor plan",
+      "expiresAt": "Expires {{date}}",
+      "emptyTitle": "No purchased vendor plans",
+      "emptyDescription": "Purchase Zhipu, Kimi, or another vendor plan in the market first.",
+      "usage": {
+        "monthly": "Monthly usage",
+        "remaining": "Remaining credits {{value}}",
+        "rate": "Rate limits",
+        "benefit": "Benefit",
+        "model": "Model access",
+        "inherited": "Inherited",
+        "statsTitle": "Usage statistics",
+        "lastUpdated": "Last updated: {{date}}",
+        "fiveHour": "5-hour usage quota",
+        "weekly": "Weekly usage quota",
+        "toolsMonthly": "MCP monthly quota",
+        "fiveHourHelp": "Model quota usage percentage for the 5-hour window.",
+        "weeklyHelp": "Model quota usage percentage for the weekly window.",
+        "toolsMonthlyHelp": "MCP tool quota usage percentage for the monthly window.",
+        "level": "Plan level",
+        "levelUnknown": "No level returned",
+        "usedPercent": "{{value}}% used",
+        "usedSuffix": "used",
+        "notLimited": "No limit hit",
+        "unavailable": "Unavailable",
+        "noData": "No data",
+        "resetAt": "Reset time: {{date}}",
+        "syncedAt": "Synced {{date}}",
+        "updatedAt": "Updated {{date}}",
+        "summaryTitle": "Usage details",
+        "summaryDescription": "Token usage from the vendor plan API, grouped by range and model.",
+        "summaryUnavailable": "Token usage is temporarily unavailable.",
+        "summaryDay": "Today",
+        "summaryLast7Days": "Last 7 days",
+        "summaryLast30Days": "Last 30 days",
+        "modelsTotal": "Model usage",
+        "toolsTotal": "Tool usage",
+        "tokenTotal": "Total token usage",
+        "toolTotal": "Total tool usage",
+        "modelConsumption": "{{name}} usage",
+        "toolConsumption": "{{name}} calls",
+        "chartEmpty": "No usage data for this range",
+        "topModel": "Top model {{name}} · {{value}}",
+        "topTool": "Top tool {{name}} · {{value}}"
+      },
+      "apiKeys": {
+        "title": "API Keys",
+        "description": "Keys created here are bound to the selected vendor plan. Each plan can have up to {{limit}} API keys. Click copy to fetch the full key; legacy keys that were not encrypted must be recreated.",
+        "create": "New API Key",
+        "creating": "Creating...",
+        "limitHint": "{{count}}/{{limit}} created",
+        "limitReached": "Each plan can have up to {{limit}} API keys",
+        "validity": "Current plan validity: {{range}}",
+        "validityOpenEnded": "No expiration",
+        "showUpstreamKey": "View upstream key",
+        "upstreamKeyTitle": "Zhipu plan upstream key",
+        "upstreamKeyLoading": "Fetching upstream key...",
+        "upstreamKeyUnavailable": "Unable to fetch the upstream key",
+        "upstreamKeyCombined": "Upstream key",
+        "upstreamKeyNoResetHint": "[The upstream key cannot be reset. Please keep it safe.]",
+        "upstreamApiKey": "API Key",
+        "upstreamSecretKey": "Secret Key",
+        "copyUpstreamKey": "Copy",
+        "upstreamKeyExpires": "Upstream plan expires at {{date}}",
+        "upstreamBaseUrls": {
+          "title": "Zhipu upstream Base URLs",
+          "anthropicMessage": "Anthropic Messages protocol",
+          "openaiChatCompletion": "OpenAI Chat Completions protocol"
+        },
+        "createdTitle": "Shown only once",
+        "createdDescription": "Save this key now and do not share it with others.",
+        "copyAll": "Copy connection info",
+        "copyPrefix": "Copy key prefix",
+        "copyFullKey": "Copy full key",
+        "fullKeyUnavailable": "This legacy key was not encrypted, so the full key cannot be recovered. Create a new key instead.",
+        "copyFailed": "Copy failed. Select the key manually and copy it.",
+        "empty": "No API keys",
+        "emptyForPackage": "No API keys for this plan",
+        "active": "Active",
+        "inactive": "Inactive",
+        "enable": "Enable",
+        "disable": "Disable",
+        "confirmDelete": "Delete this API key?",
+        "createFailed": "Failed to create API key",
+        "deleteFailed": "Failed to delete API key",
+        "actionFailed": "API key action failed",
+        "integrationGuide": {
+          "open": "Use key",
+          "title": "Use API Key",
+          "description": "Generated Anthropic / OpenAI protocol snippets for this key. Copy them to integrate.",
+          "loading": "Fetching full key...",
+          "loadFailed": "Failed to fetch the full key. Please retry later.",
+          "copy": "Copy",
+          "copied": "Copied",
+          "securityNote": "Do not commit the full key to repositories, public screenshots, or logs.",
+          "protocols": {
+            "anthropic": "Anthropic protocol",
+            "openai": "OpenAI protocol"
+          },
+          "shells": {
+            "posix": "macOS / Linux",
+            "cmd": "Windows CMD",
+            "powershell": "PowerShell"
+          },
+          "sections": {
+            "env": "Environment variables",
+            "curl": "Test request"
+          }
+        },
+        "createDialog": {
+          "title": "New API Key",
+          "description": "Create a dedicated key for the selected plan. Use the name to identify an environment, project, or owner.",
+          "packageLabel": "Selected plan",
+          "nameLabel": "Key name",
+          "namePlaceholder": "Example: Production / Cursor / Team project",
+          "nameRequired": "API key name is required",
+          "nameTooLong": "API key name must be {{limit}} characters or fewer",
+          "cancel": "Cancel",
+          "submit": "Create",
+          "creating": "Creating..."
+        },
+        "columns": {
+          "id": "API ID",
+          "name": "Name",
+          "createdAt": "Created at",
+          "key": "Key",
+          "status": "Status",
+          "actions": "Actions"
+        }
+      }
+    },
+    "billingPage": {
+      "title": "Billing",
+      "description": "Merged subscription billing for TokenPlan and vendor plans for reconciliation and invoices.",
+      "ordersTitle": "Subscription billing",
+      "empty": "No TokenPlan subscription bills",
+      "invoiceAction": "Invoice",
+      "columns": {
+        "date": "Date",
+        "product": "Product",
+        "validity": "Validity",
+        "total": "Total",
+        "paymentStatus": "Payment status",
+        "action": "Action"
+      },
+      "validity": {
+        "monthly": "1 month",
+        "quarterly": "3 months",
+        "yearly": "1 year"
+      },
+      "paymentStatus": {
+        "paid": "Paid",
+        "pending": "Pending",
+        "failed": "Payment failed",
+        "canceled": "Canceled",
+        "expired": "Expired",
+        "refunding": "Refunding",
+        "refunded": "Refunded",
+        "refundFailed": "Refund failed"
+      },
+      "invoiceDialog": {
+        "title": "Invoice information",
+        "description": "This information is used to issue and send the electronic invoice. Please review it carefully.",
+        "close": "Close",
+        "amountTitle": "Invoiceable amount",
+        "originalPrice": "Original price",
+        "discount": "Discount",
+        "totalInvoiceable": "Total invoiceable",
+        "invoiceType": "Invoice type",
+        "invoiceTypeNormal": "Standard invoice",
+        "invoiceTypeSpecial": "Special invoice",
+        "profileKind": "Profile type",
+        "invoiceTitle": "Invoice title",
+        "taxNo": "Tax ID",
+        "email": "Email",
+        "billingAddress": "Billing address",
+        "note": "Note",
+        "notePlaceholder": "Optional",
+        "cancel": "Cancel",
+        "submit": "Submit"
+      }
+    },
+    "invoicesPage": {
+      "title": "Invoices",
+      "description": "Review TokenPlan invoice request records and processing status.",
+      "recordsTitle": "Invoice records",
+      "emptyTitle": "No invoice records",
+      "emptyDescription": "Submitted invoice requests will appear here.",
+      "defaultProduct": "TokenPlan plan",
+      "tokenPlanAccountTitle": "TokenPlan account",
+      "tokenPlanAccountDescription": "TokenPlan orders and invoices belong to the TokenPlan account and are not affected by API workspace switching.",
+      "tokenPlanAccountMissing": "No TokenPlan account is available. Refresh and try again, or contact an administrator.",
+      "columns": {
+        "date": "Date",
+        "product": "Product",
+        "amount": "Invoice amount",
+        "status": "Status",
+        "action": "Action"
+      }
+    }
+  },
+  "subscription": {
+    "title": "TokenPlan",
+    "description": "Review the current account subscription, plan credits, and available plans.",
+    "loadingDescription": "Loading TokenPlan subscription status.",
+    "selfOperated": {
+      "title": "TokenPlan · Plan quota",
+      "description": "Review the current account TokenPlan subscription, plan quota, and available plans.",
+      "loadingDescription": "Loading TokenPlan quota.",
+      "productMissing": "Raytone TokenPlan is not enabled yet. We are coming soon.",
+      "planHint": "Calculated from the current account TokenPlan subscription.",
+      "plansEmpty": "Coming soon — stay tuned.",
+      "defaultPlanDescription": "TokenPlan"
+    },
+    "resale": {
+      "title": "TokenPlan · Vendor plans",
+      "description": "Review the current account vendor plan subscription, plan credits, and available plans.",
+      "loadingDescription": "Loading vendor plan subscription status.",
+      "productMissing": "Vendor plans are not enabled yet. Configure a resale product first.",
+      "planHint": "Calculated from the current account vendor plan subscription.",
+      "plansEmpty": "No vendor plans are available. Configure resale TokenPlan plans in admin first.",
+      "defaultPlanDescription": "Vendor plan"
+    },
+    "errors": {
+      "productMissing": "Raytone TokenPlan is not enabled yet. We are coming soon.",
+      "loadFailed": "Failed to load subscription status",
+      "paymentUnavailable": "Payment link is not configured. Contact support.",
+      "checkoutFailed": "Failed to create subscription checkout"
+    },
+    "status": {
+      "title": "Subscription Status",
+      "active": "Active",
+      "expired": "Expired",
+      "none": "Not subscribed",
+      "noPlan": "Not subscribed",
+      "noExpiry": "No expiry"
+    },
+    "metrics": {
+      "plan": "Current plan",
+      "planHint": "Calculated from the current account TokenPlan subscription.",
+      "credits": "Remaining credits",
+      "creditsHint": "Used this cycle {{used}}",
+      "expiry": "Expiry",
+      "expiryHint": "Refreshes after renewal."
+    },
+    "limits": {
+      "rpm": "RPM",
+      "tpm": "TPM",
+      "context": "Context"
+    },
+    "plans": {
+      "title": "Available Plans",
+      "description": "Choose a plan to open Stripe checkout.",
+      "empty": "No plans are available. Configure TokenPlan plans in admin first.",
+      "defaultDescription": "TokenPlan product plan",
+      "current": "Current",
+      "perMonth": "/ month",
+      "billedMonthly": "Billed monthly",
+      "billedQuarterly": "Billed quarterly at {{value}} / quarter",
+      "billedYearly": "Billed yearly at {{value}} / year",
+      "monthlyCredits": "Monthly credits {{value}}",
+      "rateLimit": "{{rpm}} RPM · {{tpm}} TPM",
+      "currentAction": "Current plan",
+      "redirecting": "Redirecting...",
+      "subscribe": "Subscribe",
+      "upgrade": "Upgrade",
+      "switch": "Switch",
+      "renew": "Renew",
+      "downgradeBlocked": "Downgrade unavailable",
+      "soldOut": "Sold out",
+      "downgradeBlockedHint": "Self-operated plans cannot be downgraded, otherwise the remaining offset value of your current plan would be forfeited. Use up the current period and re-purchase next month, or go through the plan-refund flow.",
+      "switchConfirm": "Switching to \"{{plan}}\" will replace your current self-operated plan and migrate your dedicated keys; the old plan's remaining value is applied as a discount toward the new plan (credits are not carried over). If the remaining value exceeds the new plan's price, direct switching is not supported. Continue?"
+    },
+    "planDetail": {
+      "title": "Plan Detail",
+      "plan": "Plan",
+      "credits": "Cycle credits",
+      "features": "Features"
+    },
+    "quota": {
+      "pageDescription": "Your current TokenPlan subscription and how much of its quota you have used this cycle.",
+      "planTagline": "Active TokenPlan subscription.",
+      "renewsOn": "Renews on",
+      "planActions": "Plan actions",
+      "viewChangePlans": "View / change plans",
+      "usageTitle": "Credits usage",
+      "usageDescription": "Cycle credits are shared by the current account.",
+      "ofTotalRemaining": "of {{total}} cycle credits remaining",
+      "usageHint": "Used this cycle {{used}} · {{percent}}% consumed",
+      "breakdownPlan": "Plan credits",
+      "breakdownBonus": "Booster credits",
+      "breakdownGrant": "Bonus / grant",
+      "limitsTitle": "Rate & context limits",
+      "limitsDescription": "Built-in limits that keep throughput stable.",
+      "rule": {
+        "window": {
+          "days": "every {{n}}d",
+          "hours": "every {{n}}h",
+          "minutes": "every {{n}}m",
+          "seconds": "every {{n}}s"
+        },
+        "metric": {
+          "REQUESTS": "requests",
+          "TOTAL_TOKENS": "tokens",
+          "INPUT_TOKENS": "input tokens",
+          "OUTPUT_TOKENS": "output tokens",
+          "CREDITS": "credits"
+        },
+        "statLabel": "{{metric}} {{window}}",
+        "sharedSuffix": " (plan-wide)",
+        "limitsTitle": "Plan quota",
+        "limitsDescription": "Enforced by quota template rules; limits are shared across all keys of this plan."
+      },
+      "keys": {
+        "title": "Dedicated API Keys",
+        "description": "Call credentials for this plan; quota is counted against the shared plan pool.",
+        "defaultName": "{{plan}} key",
+        "create": "Create key",
+        "creating": "Creating…",
+        "createdTitle": "Key created",
+        "createdDescription": "The plaintext key is shown only once — copy and store it now.",
+        "copyAll": "Copy Base URL & key",
+        "copyPrefix": "Copy prefix",
+        "empty": "No dedicated keys yet. Click \"Create key\" to start integrating.",
+        "active": "Active",
+        "inactive": "Disabled",
+        "enable": "Enable",
+        "disable": "Disable",
+        "confirmDelete": "Delete this API key? It will be revoked immediately and cannot be restored.",
+        "boundaryNote": "Use the dedicated keys on this page for plan calls. Keys created on the general API Keys page are billed from your balance and are unrelated to this plan.",
+        "loadFailed": "Failed to load dedicated keys",
+        "createFailed": "Failed to create key",
+        "actionFailed": "Action failed, please retry",
+        "deleteFailed": "Failed to delete key",
+        "copyFailed": "Copy failed, please select and copy manually",
+        "columns": {
+          "id": "ID",
+          "name": "Name",
+          "createdAt": "Created",
+          "key": "Key",
+          "status": "Status",
+          "actions": "Actions"
+        }
+      },
+      "notSubscribedTitle": "Not subscribed",
+      "notSubscribedDesc": "Subscribe to TokenPlan to get cycle credits and higher rate limits.",
+      "browsePlans": "Browse plans & benefits",
+      "cards": {
+        "weekTitle": "This week",
+        "fiveHourTitle": "5-hour usage",
+        "monthTitle": "Monthly usage",
+        "currentBenefitTitle": "Current plan",
+        "currentPlanTitle": "Current plan",
+        "expiresShort": "Ends {{date}}",
+        "memberTag": "Member",
+        "monthlyCredits": "Monthly credits {{value}}",
+        "expiresOn": "Renews {{date}}",
+        "upgradeTitle": "Upgrade",
+        "upgradeHeadline": "Unlock a higher quota",
+        "viewPlans": "View plans",
+        "usedOfBudget": "Used {{used}} / budget {{budget}}",
+        "sustainingNote": "Monthly plan credits used up; consuming add-on / granted credits",
+        "upsellDepletedTitle": "Need more quota?",
+        "upsellDepletedDesc": "Upgrade for higher monthly / weekly / 5h credits",
+        "window": {
+          "ample": "Plenty left",
+          "resetInMinutes": "Resets in {{n}}m",
+          "resetInHours": "Resets in {{n}}h",
+          "resetInDays": "Resets in {{n}}d",
+          "waitingMonthlyReset": "Awaiting monthly reset",
+          "quotaExhausted": "Quota used up",
+          "waitingWeeklyReset": "Awaiting weekly reset"
+        }
+      },
+      "freeCredits": {
+        "title": "Free trial credits",
+        "hint": "Available once you sign in — try it with free credits, then pick a plan.",
+        "unit": "credits available"
+      }
+    },
+    "benefits": {
+      "perMonthEquivalent": "/ mo",
+      "creditRows": {
+        "monthly": "Monthly credits",
+        "week": "Weekly credits",
+        "fiveHour": "Per 5 hours"
+      },
+      "creditsSuffix": "monthly credits",
+      "contextSuffix": "context",
+      "unavailable": "Not available",
+      "prorationNote": "Upgrades take effect immediately, and the unused value of your current plan is applied toward the new one. Downgrades aren't supported for now—to switch to a lower tier, simply subscribe again after your current plan expires.",
+      "promo": {
+        "badge": "Limited",
+        "note": "Promo price excludes coupons; final price shown at checkout"
+      }
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "description": "View account and UID.",
+    "information": "Information",
+    "emptyValue": "Not set",
+    "invoiceProfiles": {
+      "title": "Invoice profile",
+      "description": "Manage the billing details (name, email, billing address) used when requesting invoices."
+    },
+    "verification": {
+      "title": "Verification",
+      "verified": "Verified",
+      "verifying": "In verification",
+      "unverified": "Not verified",
+      "unverifiedHint": "Complete identity verification to purchase plans and enable services.",
+      "loading": "Loading...",
+      "goVerify": "Verify now",
+      "type": "Type",
+      "personal": "Personal",
+      "enterprise": "Enterprise",
+      "realName": "Name",
+      "idCard": "ID number",
+      "enterpriseName": "Company name",
+      "uscc": "Unified social credit code",
+      "verifiedAt": "Verified at",
+      "inheritedHint": "Enterprise verification is managed by the workspace owner. Members do not need to verify again.",
+      "managedPendingHint": "Enterprise verification and account setup are managed by the workspace owner and are not complete yet. Contact the owner.",
+      "enterprisePending": "Enterprise (under review)",
+      "enterpriseRejected": "Enterprise (rejected)"
+    },
+    "basic": {
+      "title": "Basic information",
+      "description": "These details are used for sign-in, billing records, and workspace member identity."
+    },
+    "security": {
+      "title": "Security settings",
+      "description": "Update your password regularly to protect API assets and credits.",
+      "notice": "Do not share your password or API keys. Invite collaborators through Members for team access.",
+      "loginPassword": "Login password",
+      "loginPasswordDesc": "Used for phone number + password login. A strong password is recommended.",
+      "phoneRow": "Phone number",
+      "phoneRowDesc": "Used for login, SMS codes and account security notices.",
+      "deleteAccount": "Delete account",
+      "deleteAccountDesc": "Once deleted, the account is disabled and its services, data and benefits cannot be recovered.",
+      "modify": "Edit",
+      "deleteBtn": "Delete",
+      "changePasswordTitle": "Change login password",
+      "changePhoneTitle": "Change phone number",
+      "bindPhoneTitle": "Bind phone number",
+      "verificationUnavailable": "No verification method is available. Bind an email or wait for SMS to be enabled.",
+      "smsPending": "SMS is not enabled yet. You can use email codes to change your password or delete your account.",
+      "deleteAccountTitle": "Delete account",
+      "currentPhone": "Current phone",
+      "newPhone": "New phone number",
+      "newPhonePlaceholder": "Enter new phone number",
+      "currentPhoneCodeLabel": "Current phone code",
+      "newPhoneCodeLabel": "New phone code",
+      "passwordHint": "8-64 chars, letters + digits required, special chars allowed",
+      "passwordPolicy": "Password must be 8-64 chars with letters and digits; special chars allowed",
+      "noPhone": "No phone bound to this account; this feature is unavailable",
+      "samePhone": "New phone is the same as the current one",
+      "deleteWarning": "After deletion, all services, data and benefits under this account will be removed and cannot be recovered. Proceed with caution.",
+      "deleteConfirmHint": "I understand the risks and confirm account deletion.",
+      "cancellationAgreement": "Cancellation Agreement",
+      "confirmDelete": "Confirm deletion",
+      "emailRow": "Email",
+      "emailRowDesc": "Once linked, you can sign in with email + password.",
+      "bindEmail": "Link email",
+      "bindEmailTitle": "Link email",
+      "changeEmailTitle": "Change email",
+      "currentEmail": "Current email",
+      "newEmail": "New email",
+      "newEmailPlaceholder": "Enter new email",
+      "currentEmailCodeLabel": "Current email code",
+      "newEmailCodeLabel": "New email code",
+      "bindEmailCodeLabel": "Email verification code",
+      "emailBound": "Email linked",
+      "emailChanged": "Email updated",
+      "emailUnbound": "Email unlinked",
+      "unbind": "Unlink",
+      "unbindEmailTitle": "Unlink email",
+      "unbindEmailWarning": "You will not be able to sign in with this email after unlinking. Re-link to restore.",
+      "passwordChanged": "Login password updated",
+      "phoneChanged": "Phone number updated",
+      "accountDeleted": "Account deleted"
+    },
+    "workspace": {
+      "title": "Current workspace",
+      "current": "Workspace",
+      "role": "Role",
+      "count": "Accessible workspaces"
+    },
+    "fields": {
+      "account": "Account",
+      "userId": "User ID",
+      "emailPhone": "Email/Phone",
+      "email": "Email",
+      "phone": "Phone",
+      "uid": "UID",
+      "role": "Account role",
+      "nickname": "Display name",
+      "oldPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "createdAt": "Created at",
+      "updatedAt": "Updated at",
+      "status": "Status"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "actions": {
+      "copy": "Copy",
+      "saveProfile": "Save profile",
+      "changePassword": "Change password"
+    },
+    "validation": {
+      "nicknameTooShort": "Username must be at least 2 characters",
+      "nicknameTooLong": "Username must be at most 20 characters"
+    },
+    "toast": {
+      "profileSaved": "Account profile updated",
+      "profileSaveFailed": "Account profile save failed",
+      "passwordRequired": "Enter current password and a new password",
+      "passwordMismatch": "The new passwords do not match",
+      "passwordSaved": "Password updated",
+      "passwordSaveFailed": "Password change failed",
+      "copied": "Copied"
+    }
+  },
+  "usage": {
+    "eyebrow": "API Usage",
+    "title": "Usage",
+    "description": "Aggregated by API key activity across tokens, calls, cost, models, and keys.",
+    "actions": {
+      "recharge": "Buy credits",
+      "exportCsv": "Export CSV",
+      "exporting": "Exporting..."
+    },
+    "balance": {
+      "label": "Available credits",
+      "workspaceBudgetLimited": "Limited by Workspace budget"
+    },
+    "range": {
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "90d": "Last 90 days"
+    },
+    "filters": {
+      "dateSeparator": "to",
+      "allKeys": "All API Keys",
+      "modelPlaceholder": "Model name",
+      "reset": "Reset filters"
+    },
+    "kpis": {
+      "tokens": "Token usage",
+      "tokensHint": "{{count}} calls",
+      "cost": "Cost",
+      "calls": "Calls",
+      "callsHint": "API key requests",
+      "avgTokens": "Avg tokens",
+      "avgTokensHint": "Average per call",
+      "activeKeys": "Active keys",
+      "activeKeysHint": "{{count}} enabled",
+      "models": "Models",
+      "modelsHint": "Called in period"
+    },
+    "trendMetrics": {
+      "tokens": "Usage",
+      "calls": "Calls",
+      "cost": "Cost",
+      "total": "Total"
+    },
+    "sections": {
+      "trend": {
+        "title": "Usage trend",
+        "description": "{{startDate}} to {{endDate}}, aggregated by day."
+      },
+      "tokenMix": {
+        "title": "Token mix",
+        "description": "Split by input, cache read, cache write, and output."
+      },
+      "modelRank": {
+        "title": "Model ranking",
+        "description": "Sorted by token usage."
+      },
+      "keyRank": {
+        "title": "API Key ranking",
+        "description": "Identify the highest-consumption integrations."
+      },
+      "hourly": {
+        "title": "Hourly activity",
+        "description": "Call peaks by local time."
+      },
+      "details": {
+        "title": "Aggregated details",
+        "description": "Grouped by date, API key, and model, {{count}} statistical items."
+      }
+    },
+    "tokenMix": {
+      "input": "Input",
+      "cacheRead": "Cache read",
+      "cacheWrite": "Cache write",
+      "output": "Output"
+    },
+    "empty": {
+      "trend": "No trend data",
+      "tokenMix": "No token mix",
+      "modelRank": "No model usage",
+      "keyRank": "No key usage",
+      "hourly": "No hourly distribution",
+      "details": "No usage data",
+      "filteredDetails": "No matching statistical items"
+    },
+    "details": {
+      "searchPlaceholder": "Search model or key",
+      "date": "Date",
+      "model": "Model",
+      "calls": "Calls",
+      "cost": "Cost",
+      "avgCost": "Avg cost"
+    },
+    "pagination": {
+      "summary": "Page {{page}} / {{totalPages}} · {{count}} statistical items",
+      "prev": "Previous",
+      "next": "Next"
+    },
+    "rank": {
+      "meta": "{{tokens}} tokens · {{calls}} calls"
+    },
+    "units": {
+      "calls": "calls"
+    },
+    "chart": {
+      "dateLabel": "Date {{label}}"
+    },
+    "unknown": {
+      "model": "Unknown model",
+      "key": "Unknown key"
+    },
+    "errors": {
+      "loadFailed": "Usage data failed to load"
+    }
+  },
+  "team": {
+    "currentWorkspace": "Current workspace",
+    "switchWorkspace": "Switch workspace",
+    "createWorkspace": "Create workspace",
+    "workspaceName": "Workspace name",
+    "noWorkspace": "No workspace",
+    "types": {
+      "personal": "Personal workspace",
+      "enterprise": "Enterprise workspace",
+      "department": "Department workspace",
+      "team": "Team workspace",
+      "default": "Default workspace"
+    },
+    "roles": {
+      "owner": "Administrator",
+      "member": "Member"
+    },
+    "errors": {
+      "switchFailed": "Workspace switch failed",
+      "createFailed": "Workspace creation failed"
+    }
+  },
+  "apiKeys": {
+    "title": "API Keys",
+    "description": "Create, disable, and audit API keys. Each key can limit model access and set its own spend cap.",
+    "loadingDescription": "Loading key list.",
+    "actions": {
+      "create": "New API Key",
+      "refresh": "Refresh"
+    },
+    "listTitle": "Key list",
+    "searchPlaceholder": "Search name, ID, prefix, or model",
+    "filters": {
+      "all": "All",
+      "active": "Active",
+      "inactive": "Disabled",
+      "allAccess": "All access",
+      "allModels": "All models",
+      "specificModels": "Specific models",
+      "budgeted": "Budgeted"
+    },
+    "columns": {
+      "name": "Name",
+      "key": "Key ID",
+      "models": "Model access",
+      "budget": "Spent / cap",
+      "limits": "Gateway limits",
+      "lastUsed": "Last used",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "empty": {
+      "noKeys": "No API keys yet. Create one for API calls.",
+      "noMatch": "No matching keys.",
+      "noModels": "No models available"
+    },
+    "row": {
+      "createdAt": "Created {{date}}",
+      "copyPrefix": "Copy key prefix",
+      "useKey": "Use key",
+      "fullKeyUnavailable": "This legacy key was not encrypted, so the full key cannot be recovered. Create a new key instead.",
+      "unlimited": "Unlimited",
+      "noBudgetBlock": "Spend is not blocked",
+      "exhausted": "Exhausted",
+      "defaultLimits": "Default limits",
+      "active": "Active",
+      "inactive": "Disabled",
+      "statusProvisioning": "Provisioning",
+      "statusActive": "Active",
+      "statusSuspended": "Disabled",
+      "statusFailed": "Provisioning failed",
+      "statusRevoked": "Revoked",
+      "enable": "Enable",
+      "disable": "Disable",
+      "delete": "Delete",
+      "neverUsed": "Never used",
+      "unpriced": "Price not configured",
+      "price": "Input {{input}}/M · Output {{output}}/M",
+      "gateway": {
+        "concurrency": "Concurrency {{value}}",
+        "stream": "Streaming {{value}}",
+        "tokens": "Tokens {{value}}",
+        "expires": "Expires {{date}}",
+        "ip": "IP {{count}}",
+        "disableTools": "Tools disabled",
+        "disableVision": "Vision disabled"
+      }
+    },
+    "usageGuide": {
+      "modelsUnavailable": "The current model catalog could not be loaded. Refresh the page before copying a request example.",
+      "title": "Use API Key",
+      "description": "Anthropic and OpenAI protocol configuration has been generated for this key. Copy it to connect.",
+      "loading": "Fetching full key...",
+      "loadFailed": "Failed to fetch the full key. Try again later.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "securityNote": "Do not commit the full key to repositories, public screenshots, or logs.",
+      "protocols": {
+        "anthropic": "Anthropic protocol",
+        "openai": "OpenAI protocol"
+      },
+      "shells": {
+        "posix": "macOS / Linux",
+        "cmd": "Windows CMD",
+        "powershell": "PowerShell"
+      },
+      "sections": {
+        "env": "Environment variables",
+        "curl": "Test request"
+      }
+    },
+    "createModal": {
+      "createdTitle": "API Key created",
+      "createdDescription": "Save the connection details now. The full key cannot be viewed again after closing.",
+      "connectionInfo": "Connection details",
+      "connectionDescription": "Use the Base URL and key below with OpenAI-compatible clients.",
+      "copyAll": "Copy all",
+      "copyBaseUrl": "Copy Base URL",
+      "copyApiKey": "Copy API key",
+      "saved": "I've saved it",
+      "title": "New API Key",
+      "description": "Create separate keys for each environment and app so they are easy to disable, budget, and audit.",
+      "editTitle": "Edit API Key",
+      "editDescription": "Update model access, spend cap, or gateway limits such as TPM. Changes are synced to the gateway after saving.",
+      "basicInfo": "Basic information",
+      "keyName": "Key name",
+      "keyPlaceholder": "For example: Production, internal testing",
+      "budgetLimit": "Spend cap",
+      "noBudget": "No cap",
+      "setBudget": "Set cap",
+      "budgetPlaceholder": "For example 50",
+      "budgetHelp": "Blocks cumulative API spend for this key. It does not reset monthly.",
+      "expiryDate": "Expiration date",
+      "expiryHelp": "Leave blank to never expire.",
+      "ipWhitelist": "IP allowlist",
+      "ipPlaceholder": "For example 203.0.113.10",
+      "ipHelp": "Separate multiple IPs or CIDRs with commas.",
+      "modelAccess": "Model access",
+      "allModels": "All models",
+      "specificModels": "Specific models",
+      "searchModels": "Search models",
+      "loadingModels": "Loading models...",
+      "allModelsHelp": "This key can access all currently available API models. New platform models will become available automatically.",
+      "rateLimits": "Rate limits",
+      "guardrails": "Request guardrails",
+      "rpmHelp": "RPM defaults to 60 requests per minute. Clear it to skip key-level RPM.",
+      "maxTokens": "Max tokens per call",
+      "maxMessages": "Max messages",
+      "noLimit": "Unlimited",
+      "summaryAllModels": "Model access: all models",
+      "summarySelectedModels": "Model access: {{count}} selected models",
+      "summaryBudget": "Spend cap: {{value}}",
+      "summaryNoBudget": "Spend cap: unlimited",
+      "summaryRpm": "RPM: {{value}}",
+      "summaryNoRpm": "RPM: unlimited",
+      "summaryConcurrency": "Concurrency: {{value}}",
+      "create": "Create key",
+      "creating": "Creating...",
+      "saving": "Saving..."
+    },
+    "errors": {
+      "loadFailed": "Load failed",
+      "deleteFailed": "Delete failed",
+      "actionFailed": "Action failed",
+      "createFailed": "Create failed",
+      "updateFailed": "Save failed",
+      "copyFailed": "Copy failed. Select the text manually and copy it.",
+      "productNotFound": "The specified product does not exist or is not active",
+      "selectModel": "Select at least one model",
+      "budgetRequired": "Enter a spend cap greater than 0",
+      "positiveInteger": "{{label}} must be an integer greater than 0",
+      "gatewayInvalid": "Gateway limits are not configured correctly"
+    },
+    "confirmDelete": "Delete this API key? This cannot be undone."
+  },
+  "credits": {
+    "title": "Credits",
+    "description": "Buy API usage credits for pay-as-you-go API calls. Purchased credits are valid for 1 year.",
+    "loadingDescription": "Choose an API usage credit amount.",
+    "amount": "Purchase amount",
+    "custom": "Custom",
+    "viewPricing": "View pricing",
+    "customAmount": "Custom amount",
+    "customAmountPlaceholder": "Enter amount",
+    "customAmountRange": "Minimum {{min}}, maximum {{max}}",
+    "total": "Total",
+    "paymentNote": "The actual payment amount is confirmed on the payment provider page. Credits are activated as API usage benefits after purchase; buy based on expected usage.",
+    "bonusIncluded": "This purchase includes an extra {{amount}} credit bonus.",
+    "bonusFixed": "Bonus credits {{amount}}",
+    "bonusPercent": "Bonus credits {{percent}}% ({{amount}})",
+    "noBonus": "No bonus credits",
+    "next": "Buy credits",
+    "ordering": "Creating order...",
+    "accountUnavailable": "Account confirmation unavailable",
+    "creditToAccount": "Credits will be added to account: {{account}}",
+    "agreement": {
+      "prefix": "I have read and agree to the ",
+      "linkText": "Recharge Agreement",
+      "required": "Please read and agree to the Recharge Agreement first."
+    },
+    "balance": {
+      "title": "API usage credits",
+      "current": "Available credits",
+      "monthlySpend": "Credits used this month",
+      "totalGranted": "Total purchased/granted"
+    },
+    "readOnly": {
+      "title": "Workspace credits",
+      "description": "View API usage credits for the current workspace.",
+      "message": "Your role can view workspace credits and usage, but cannot buy credits. Ask the workspace administrator to recharge."
+    },
+    "tips": {
+      "title": "Credit rules",
+      "items": [
+        "Credits can only be used for pay-as-you-go API calls on the platform.",
+        "Purchased credits are valid for 1 year from successful payment; unused expired credits are forfeited.",
+        "Credit purchases become API usage benefits once successful. Buy based on expected usage.",
+        "Successful payments usually post immediately. Contact support if credits do not arrive."
+      ]
+    },
+    "errors": {
+      "invalidAmount": "Enter a valid purchase amount",
+      "amountRange": "Recharge amount must be at least {{min}} and at most {{max}}",
+      "missingProduct": "No enabled pay-as-you-go product was found. Configure a PAY_AS_YOU_GO product in the admin console first.",
+      "tiersUnavailable": "Purchase amounts are temporarily unavailable. Try again later.",
+      "subjectUnavailable": "The billing account could not be confirmed for the current workspace. Refresh and try again.",
+      "tenantUnavailable": "No active workspace is available. Switch workspaces or refresh and try again.",
+      "paymentNotConfigured": "Payment is still being configured. Contact an administrator.",
+      "createFailed": "Credit order failed"
+    },
+    "domestic": {
+      "title": "Recharge",
+      "description": "Recharge amounts can be used for API metered calls and Raytone platform services.",
+      "loadingDescription": "Choose a recharge amount.",
+      "amount": "Recharge amount",
+      "custom": "Custom",
+      "viewPricing": "View pricing",
+      "customAmount": "Custom amount",
+      "customAmountPlaceholder": "Enter amount",
+      "customAmountRange": "Please enter the actual recharge amount",
+      "total": "Total",
+      "paymentNote": "The actual amount charged is confirmed on the payment provider's page. Once the recharge succeeds, the amount is credited to your account balance.",
+      "bonusIncluded": "An additional bonus of {{amount}} will be granted with this recharge.",
+      "bonusFixed": "Bonus {{amount}}",
+      "bonusPercent": "Bonus {{percent}}% ({{amount}})",
+      "noBonus": "No bonus",
+      "next": "Recharge now",
+      "ordering": "Placing order...",
+      "accountUnavailable": "Account confirmation unavailable",
+      "creditToAccount": "Recharge will be credited to account: {{account}}",
+      "agreement": {
+        "prefix": "I have read and agree to the ",
+        "linkText": "Recharge Agreement",
+        "required": "Please read and agree to the Recharge Agreement first."
+      },
+      "balance": {
+        "title": "Account balance",
+        "current": "Available balance",
+        "monthlySpend": "Used this month",
+        "totalGranted": "Total recharged / bonus"
+      },
+      "readOnly": {
+        "title": "Workspace balance",
+        "description": "View the API balance for the current workspace.",
+        "message": "Your current role can view workspace balance and usage but cannot recharge. Please contact the workspace administrator."
+      },
+      "tips": {
+        "title": "Recharge rules",
+        "items": [
+          "Recharged balances are prepaid service fees usable for API calls and related services on the Raytone platform.",
+          "Recharges are normally credited immediately. If your balance does not arrive within a reasonable time, please contact support."
+        ]
+      },
+      "errors": {
+        "invalidAmount": "Please enter a valid recharge amount",
+        "missingProduct": "No enabled pay-as-you-go product was found. Please configure a PAY_AS_YOU_GO product in admin product management first.",
+        "tiersUnavailable": "Recharge amounts are temporarily unavailable. Please try again later.",
+        "subjectUnavailable": "The billing account could not be confirmed for the current workspace. Refresh and try again.",
+        "tenantUnavailable": "No active workspace is available. Switch workspaces or refresh and try again.",
+        "createFailed": "Recharge order failed"
+      }
+    }
+  },
+  "creditDetails": {
+    "title": "Credits detail",
+    "description": "Purchased credit principal and voucher / bonus credits are shown separately.",
+    "sections": {
+      "credits": "Credit detail",
+      "vouchers": "Voucher detail",
+      "invoices": "Invoices"
+    },
+    "sectionDescriptions": {
+      "credits": "Credit principal purchased by the user.",
+      "vouchers": "Recharge bonuses and vouchers issued by operations.",
+      "invoices": "View your purchase records and request an invoice for any unbilled purchase."
+    },
+    "columns": {
+      "time": "Issued at",
+      "source": "Source",
+      "reference": "Reference",
+      "amount": "Issued amount",
+      "remaining": "Remaining",
+      "status": "Status",
+      "expiresAt": "Expires at",
+      "invoice": "Invoice"
+    },
+    "emptyCredits": "No purchased credit records",
+    "emptyVouchers": "No voucher records",
+    "pagination": {
+      "summary": "{{total}} items, page {{page}}/{{totalPages}}",
+      "prev": "Previous",
+      "next": "Next"
+    },
+    "types": {
+      "RECHARGE": "Credit principal",
+      "RECHARGE_BONUS": "Recharge bonus",
+      "VOUCHER": "Voucher",
+      "MIGRATION_OPENING": "Opening balance"
+    },
+    "statuses": {
+      "ACTIVE": "Active",
+      "USED_UP": "Used up",
+      "EXPIRED": "Expired"
+    },
+    "invoices": {
+      "columns": {
+        "name": "Name",
+        "amount": "Amount",
+        "date": "Date",
+        "operation": "Operation"
+      },
+      "actions": {
+        "obtainInvoice": "Obtain invoice",
+        "invoiceIssued": "Invoice issued",
+        "inReview": "In review",
+        "download": "Download"
+      },
+      "plans": {
+        "PRO": "Pro plan",
+        "BASIC": "Basic plan",
+        "TOKEN_PACK": "Token pack",
+        "RECHARGE": "Credit recharge"
+      },
+      "empty": "No invoiceable purchases.",
+      "status": {
+        "PENDING_REVIEW": "Pending review",
+        "APPROVED_ISSUING": "Approved, issuing",
+        "ISSUED": "Issued",
+        "REJECTED": "Rejected",
+        "CANCELLED": "Cancelled",
+        "FAILED": "Failed",
+        "VOIDED": "Voided",
+        "RED_OFFSET": "Red-offset"
+      },
+      "profile": {
+        "defaultLabel": "Default profile",
+        "noneTip": "No invoice profile yet. Create one before applying for an invoice.",
+        "manage": "Manage profiles",
+        "createFirst": "Create profile",
+        "dialogTitle": "Invoice profiles",
+        "addNew": "Add new profile",
+        "edit": "Edit",
+        "delete": "Delete",
+        "save": "Save",
+        "cancel": "Cancel",
+        "setDefault": "Set as default",
+        "isDefault": "Default",
+        "deleteConfirm": "Delete this profile?",
+        "empty": "No profiles yet.",
+        "kindLabel": "Profile kind",
+        "kind": {
+          "PERSONAL": "Personal",
+          "ENTERPRISE": "Enterprise"
+        },
+        "invoiceTypeLabel": "Invoice type",
+        "invoiceType": {
+          "VAT_NORMAL": "VAT normal",
+          "VAT_SPECIAL": "VAT special",
+          "COMMERCIAL_HK": "Commercial (HK)"
+        },
+        "vatSpecialDisabledTip": "VAT special invoices require enterprise verification and corporate bank transfer support, so they are not available yet.",
+        "fields": {
+          "title": "Title / Company name",
+          "taxNo": "Tax No. / VAT No.",
+          "bankName": "Bank name",
+          "bankAccount": "Bank account",
+          "registeredAddress": "Registered address",
+          "registeredPhone": "Registered phone",
+          "recipientName": "Recipient name",
+          "recipientEmail": "Recipient email",
+          "recipientPhone": "Recipient phone",
+          "recipientAddress": "Recipient address",
+          "overseasName": "Name",
+          "overseasEmail": "Email",
+          "overseasBillingAddress": "Billing address",
+          "overseasTaxId": "Tax ID / VAT (optional)",
+          "overseasTaxIdHint": "For B2B invoices, e.g. EU VAT no."
+        },
+        "required": "Required",
+        "setDefaultHint": "Use this as the default profile"
+      },
+      "obtainDialog": {
+        "title": "Apply for invoice",
+        "intro": "Amount eligible to invoice for this order:",
+        "chooseProfile": "Invoice profile",
+        "createNewProfile": "Create new profile",
+        "submit": "Submit application",
+        "cancel": "Cancel",
+        "noProfileTip": "No invoice profile is available. Please create one before requesting an invoice.",
+        "submitting": "Submitting…"
+      },
+      "history": {
+        "title": "Application history",
+        "columns": {
+          "appNo": "Application No.",
+          "amount": "Amount",
+          "submittedAt": "Submitted",
+          "status": "Status",
+          "pdfStatus": "PDF status",
+          "operation": "Operation"
+        },
+        "filters": {
+          "all": "All"
+        },
+        "actions": {
+          "cancel": "Cancel",
+          "viewDetail": "View detail",
+          "downloadPdf": "Download PDF"
+        },
+        "empty": "No invoice applications yet.",
+        "filteredEmpty": "No invoice applications match this filter.",
+        "cancelConfirm": "Cancel this pending application?"
+      },
+      "pdfStatus": {
+        "ready": "PDF ready",
+        "processing": "Processing",
+        "notAvailable": "No PDF"
+      },
+      "detailDialog": {
+        "title": "Application detail",
+        "sections": {
+          "application": "Application",
+          "profile": "Profile snapshot",
+          "items": "Items",
+          "invoice": "Invoice"
+        },
+        "fields": {
+          "applicationNo": "Application No.",
+          "status": "Status",
+          "subtotal": "Subtotal",
+          "tax": "Tax",
+          "total": "Total",
+          "submittedAt": "Submitted at",
+          "invoiceNumber": "Invoice No.",
+          "issuingEntity": "Issuing entity",
+          "issueDate": "Issue date",
+          "dueDate": "Due date",
+          "pdfUrl": "PDF",
+          "pdfStatus": "PDF status",
+          "rejectReason": "Reject reason",
+          "voidReason": "Void reason",
+          "failedReason": "Failed reason",
+          "orderId": "Order",
+          "description": "Description",
+          "principal": "Principal"
+        },
+        "close": "Close",
+        "downloadPdf": "Download PDF"
+      },
+      "toast": {
+        "profileCreated": "Profile created",
+        "profileSaved": "Profile saved",
+        "profileDeleted": "Profile deleted",
+        "submitSuccess": "Invoice application submitted",
+        "cancelSuccess": "Application cancelled"
+      },
+      "errors": {
+        "loadFailed": "Failed to load.",
+        "submitFailed": "Submission failed.",
+        "cancelFailed": "Cancel failed.",
+        "profileSaveFailed": "Profile save failed.",
+        "profileDeleteFailed": "Profile delete failed.",
+        "noProfileSelected": "Please choose an invoice profile.",
+        "titleRequired": "Please fill in the name.",
+        "taxNoRequired": "Please fill in the tax no.",
+        "emailRequired": "Please fill in the email.",
+        "addressRequired": "Please fill in the billing address."
+      },
+      "domesticPlaceholder": {
+        "intro": "Domestic (VAT) invoicing follows a different workflow.",
+        "body": "Domestic invoicing is not available in this build yet. Please contact support if you need a VAT invoice."
+      }
+    },
+    "domestic": {
+      "title": "Recharge details",
+      "description": "Recharge principal and bonus credits are shown separately with issued and remaining amounts.",
+      "sections": {
+        "credits": "Recharge details",
+        "vouchers": "Bonus credits",
+        "invoices": "Invoices"
+      },
+      "sectionDescriptions": {
+        "credits": "Credit principal actually recharged by the user.",
+        "vouchers": "Recharge bonuses and vouchers issued by operations.",
+        "invoices": "View your purchase records and request an invoice for any unbilled purchase."
+      },
+      "emptyCredits": "No recharge records"
+    }
+  },
+  "billing": {
+    "title": "Billing",
+    "description": "Review API consumption, grouped charge records, and request-level export for the current workspace.",
+    "domesticDescription": "Review monthly bills, daily bills, and request details for the current workspace. Monthly bills are used for reconciliation and invoice requests.",
+    "accountStatus": {
+      "debt": {
+        "title": "This account has an outstanding balance",
+        "owner": "The outstanding balance is {{amount}}. Recharge or contact support to resolve it.",
+        "unapproved": "{{amount}} is outside the account's approved credit terms. It is due immediately and is not part of the approved receivable.",
+        "ownerUnknown": "This account has an outstanding balance, but the amount is currently unavailable. Contact support.",
+        "member": "This account has an outstanding balance. Contact the account administrator."
+      },
+      "receivable": {
+        "title": "Enterprise credit balance is payable",
+        "reviewTitle": "Enterprise outstanding funding needs review",
+        "owner": "The approved receivable under the credit terms in effect when usage occurred is {{amount}}. It remains payable under those original terms even if the current credit line is inactive or expired.",
+        "member": "This enterprise account has an approved receivable under its agreed payment terms. An account administrator can view the amount.",
+        "classificationIncomplete": "Some legacy outstanding entries do not yet have a provable funding classification. Contact support before relying on the classified totals as complete."
+      },
+      "restricted": {
+        "title": "Pay-as-you-go API access is restricted",
+        "description": "New pay-as-you-go API requests may be rejected until the account returns to good standing."
+      }
+    },
+    "tabs": {
+      "monthly": "Monthly bill",
+      "daily": "Daily bill",
+      "requests": "Request details"
+    },
+    "filters": {
+      "year": "Year",
+      "month": "Month",
+      "startMonth": "Start month",
+      "endMonth": "End month",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "apiKey": "API key",
+      "allApiKeys": "All API keys"
+    },
+    "actions": {
+      "search": "Search",
+      "export": "Export",
+      "exporting": "Exporting..."
+    },
+    "notice": {
+      "monthly": "Monthly bills are shown by month range for reconciliation and invoice follow-up.",
+      "daily": "Daily bills are grouped from settled API usage in the selected date range.",
+      "requests": "Request logs within the past 3 months are queryable. Export contains the records matching the selected filters."
+    },
+    "empty": "No billing records",
+    "errors": {
+      "loadFailed": "Billing records failed to load",
+      "loadMonthlyFailed": "Monthly bills failed to load",
+      "exportFailed": "Request detail export failed"
+    },
+    "pagination": {
+      "page": "Page {{page}} / {{totalPages}}",
+      "prev": "Previous",
+      "next": "Next"
+    },
+    "daily": {
+      "columns": {
+        "date": "Date",
+        "requests": "Requests",
+        "tokens": "Tokens",
+        "consumption": "Consumption ({{currency}})",
+        "paymentDeduction": "Payment account deduction ({{currency}})",
+        "voucherDeduction": "Voucher account deduction ({{currency}})"
+      }
+    },
+    "monthly": {
+      "enterpriseSummary": {
+        "currentBalance": "Current balance",
+        "creditEnabled": "Enterprise credit enabled",
+        "recharge": "Recharge",
+        "rechargeDetails": "Recharge details",
+        "availableBalance": "Available balance",
+        "totalRecharge": "Total recharged",
+        "bonusAmount": "Bonus amount",
+        "creditRemaining": "Credit balance"
+      },
+      "columns": {
+        "period": "Period",
+        "requests": "Requests",
+        "tokens": "Tokens",
+        "consumption": "Consumption ({{currency}})",
+        "paymentDeduction": "Payment account deduction ({{currency}})",
+        "voucherDeduction": "Voucher account deduction ({{currency}})"
+      }
+    },
+    "requests": {
+      "columns": {
+        "date": "Date",
+        "model": "Model",
+        "apiKeyName": "API key name",
+        "apiKeyId": "API key ID",
+        "requests": "Requests",
+        "tokens": "Tokens",
+        "consumption": "Consumption ({{currency}})",
+        "paymentDeduction": "Payment account deduction ({{currency}})",
+        "voucherDeduction": "Voucher account deduction ({{currency}})"
+      }
+    }
+  },
+  "workspace": {
+    "title": "Workspace",
+    "description": "Review usage, credits, and API key counts for each workspace, then maintain names and switching status in the list.",
+    "create": "New Workspace",
+    "listTitle": "Workspace list",
+    "empty": "No workspaces",
+    "columns": {
+      "name": "Name",
+      "balance": "Available credits",
+      "allowance": "Workspace budget",
+      "accountBalance": "Account balance",
+      "tokens": "Token usage",
+      "apiKeys": "API Keys",
+      "type": "Type",
+      "role": "Role",
+      "status": "Status",
+      "createdAt": "Created at",
+      "actions": "Actions"
+    },
+    "actions": {
+      "current": "Current",
+      "switch": "Switch",
+      "editName": "Edit workspace name",
+      "setAllowance": "Set workspace budget",
+      "delete": "Delete workspace",
+      "personalCannotDelete": "Personal workspaces cannot be deleted",
+      "enterpriseCannotDelete": "The enterprise workspace cannot be deleted"
+    },
+    "dialogs": {
+      "createTitle": "New Workspace",
+      "editTitle": "Edit workspace name",
+      "name": "Name",
+      "namePlaceholder": "For example: Product team",
+      "slug": "Slug",
+      "slugPlaceholder": "Optional, for example product-team",
+      "slugHelp": "Leave blank to generate automatically.",
+      "nameEditPlaceholder": "Workspace name",
+      "allowanceTitle": "Set workspace budget",
+      "allowanceHelp": "The account balance is the funding pool. The workspace budget caps how much this workspace can spend. Choose Unlimited, or set the limit to 0 / leave it blank, to remove the workspace cap (account balance still applies).",
+      "allowanceUnlimited": "Unlimited",
+      "allowanceLimited": "Set limit",
+      "allowanceAmount": "Budget amount",
+      "allowancePlaceholder": "For example 500.00"
+    },
+    "types": {
+      "personal": "Personal workspace",
+      "enterprise": "Enterprise workspace",
+      "department": "Department workspace",
+      "team": "Team workspace",
+      "default": "Default workspace"
+    },
+    "roles": {
+      "owner": "Administrator",
+      "member": "Member"
+    },
+    "statuses": {
+      "active": "Active",
+      "suspended": "Suspended",
+      "deleted": "Deleted",
+      "unlimited": "Unlimited",
+      "unknown": "Unknown"
+    },
+    "allowanceUsed": "{{amount}} used",
+    "allowanceUsedLabel": "Budget used",
+    "confirmDelete": "Delete workspace \"{{name}}\"? The system will check whether it still has API keys or credits. Workspaces with API keys or credits cannot be deleted.",
+    "errors": {
+      "reportsFailed": "Workspace reports failed to load",
+      "nameRequired": "Enter a workspace name",
+      "nameEmpty": "Workspace name cannot be empty",
+      "nameDuplicate": "A workspace with this name already exists under the enterprise",
+      "createFailed": "Workspace creation failed",
+      "saveFailed": "Workspace save failed",
+      "allowanceInvalid": "Enter a valid budget amount (max ¥9,999,999)",
+      "allowanceSaveFailed": "Workspace budget save failed",
+      "switchFailed": "Workspace switch failed",
+      "deleteFailed": "Workspace deletion failed"
+    },
+    "toast": {
+      "updated": "Workspace updated",
+      "allowanceUpdated": "Workspace budget updated",
+      "deleted": "Workspace deleted"
+    }
+  },
+  "members": {
+    "title": "Members",
+    "description": "Manage members, roles, and access status for the current workspace.",
+    "sectionTitle": "Member management",
+    "currentWorkspace": "Current workspace: {{name}}",
+    "searchPlaceholder": "Search name or email...",
+    "searchPlaceholderDomestic": "Search name, masked phone, or email...",
+    "refresh": "Refresh",
+    "invite": "Invite member",
+    "loading": "Loading...",
+    "loadFailedTitle": "Member list failed to load",
+    "columns": {
+      "nickname": "Nickname",
+      "email": "Email",
+      "contact": "Phone / Email",
+      "role": "Role",
+      "status": "Status",
+      "joinedAt": "Joined at",
+      "actions": "Actions"
+    },
+    "roles": {
+      "owner": "Administrator",
+      "member": "Member"
+    },
+    "statuses": {
+      "active": "Active",
+      "inactive": "Disabled",
+      "pending": "Pending"
+    },
+    "empty": {
+      "title": "No members",
+      "description": "Invite the first member to this workspace",
+      "noMatchTitle": "No matching members",
+      "noMatchDescription": "Try another search keyword"
+    },
+    "dialog": {
+      "title": "Invite member",
+      "inviteChannel": "Invite by",
+      "channels": {
+        "phone": "Phone",
+        "email": "Email"
+      },
+      "phone": "Phone number",
+      "phonePlaceholder": "Enter an 11-digit mainland China phone number",
+      "phoneHint": "Existing platform accounts join immediately; otherwise the member joins automatically after registering with this phone number.",
+      "email": "Email",
+      "displayName": "Display name",
+      "displayNamePlaceholder": "Optional. Leave blank to use the email prefix.",
+      "displayNamePlaceholderPhone": "Optional. Enter the member's name or nickname.",
+      "inviting": "Inviting..."
+    },
+    "actions": {
+      "enable": "Enable",
+      "disable": "Disable",
+      "remove": "Remove member",
+      "transferOwner": "Transfer administrator role to {{name}}"
+    },
+    "transfer": {
+      "title": "Transfer enterprise administrator",
+      "description": "Confirm that \"{{name}}\" will become the administrator of this enterprise.",
+      "warning": "Administrator permissions change immediately after the transfer:",
+      "personalAccountPreserved": "The employee keeps their personal platform account, phone number, and sign-in method while taking over this enterprise workspace.",
+      "currentOwnerBecomesMember": "You become a regular enterprise member and can later be removed by the new administrator.",
+      "workspaceAssetsPreserved": "The enterprise workspace, data, balance, API keys, and related IDs remain unchanged.",
+      "verificationTitle": "Verify the current administrator",
+      "phoneHint": "A verification code will be sent to your current phone number, {{phone}}.",
+      "phoneHintWithoutNumber": "A verification code will be sent to your current phone number.",
+      "codeLabel": "SMS verification code",
+      "codePlaceholder": "Enter the 6-digit code",
+      "codeRequired": "Enter the 6-digit SMS verification code",
+      "confirm": "Confirm transfer",
+      "transferring": "Transferring..."
+    },
+    "confirmRemove": "Remove member \"{{name}}\"? This cannot be undone.",
+    "unknownDate": "Unknown",
+    "unnamed": "Unnamed member",
+    "noContact": "No contact information",
+    "toast": {
+      "loadFailed": "Member list failed to load",
+      "inviteSuccess": "Invite succeeded. The user has joined this workspace.",
+      "invitePending": "Invite saved. The user will join this workspace automatically after registering or completing a verified sign-in with that email.",
+      "invitePendingPhone": "Invite saved. The user will join this workspace automatically after registering or completing a verified sign-in with that phone number.",
+      "invitePendingExisting": "Invite saved. The account will join automatically after it becomes available and completes a verified sign-in.",
+      "inviteFailed": "Invite failed. Check the email or member status.",
+      "inviteFailedDomestic": "Invite failed. Check the phone number, email, or member status.",
+      "enabled": "Member enabled",
+      "disabled": "Member disabled",
+      "actionFailed": "Action failed",
+      "removed": "Member removed",
+      "removeFailed": "Remove failed",
+      "emailRequired": "Enter an email address",
+      "phoneRequired": "Enter a phone number",
+      "phoneInvalid": "Enter a valid 11-digit mainland China phone number",
+      "transferSuccess": "Enterprise administrator transferred",
+      "transferFailed": "Enterprise administrator transfer failed"
+    }
+  },
+  "paymentAgreement": {
+    "title": "Agree to Raytone agreements",
+    "descriptionPrefix": "By paying, you confirm that you have read and agree to the",
+    "subscriptionAgreement": "Subscription Agreement",
+    "rechargeAgreement": "Recharge Agreement",
+    "and": "and",
+    "cancel": "Cancel",
+    "confirm": "Agree and continue",
+    "continuing": "Continuing..."
+  },
+  "referral": {
+    "title": "Referral program",
+    "subtitle": "Share the link below. Anyone who signs up through it is attributed to you.",
+    "linkLabel": "Your unique referral link",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "copyFailed": "Copy failed — please select and copy manually",
+    "loading": "Loading your referral link…",
+    "retry": "Retry",
+    "noProgram": "No referral program is running right now. Please check back later or contact support.",
+    "loadFailed": "Could not load your referral link",
+    "codeLabel": "Referral code"
+  },
+  "announcements": {
+    "title": "Announcements",
+    "description": "Platform updates, service notices, and developer campaigns live here.",
+    "panel": "Announcement panel",
+    "detail": "Announcement detail",
+    "bellLabel": "Announcements, {{count}} unread",
+    "unreadCount": "{{count}} unread",
+    "unread": "Unread",
+    "markAllRead": "Mark all as read",
+    "allRead": "All announcements marked as read",
+    "viewAll": "View all announcements",
+    "viewDetail": "View details",
+    "closeDetail": "Close announcement",
+    "closePanel": "Close announcement panel",
+    "gotIt": "Got it",
+    "markedRead": "Read",
+    "readHint": "Opening a detail marks it as read",
+    "important": "Important",
+    "importantBanner": "Important announcement",
+    "dismissBanner": "Hide this banner without marking it read",
+    "bannerDismissed": "Banner hidden. The announcement stays in the inbox.",
+    "publisher": "Raytone operations",
+    "audienceAll": "All users",
+    "search": "Search announcements",
+    "filters": "Announcement filters",
+    "emptyTitle": "You're all caught up",
+    "emptyDescription": "New platform updates will show up here.",
+    "searchEmptyTitle": "No matching announcements",
+    "searchEmptyDescription": "Try another keyword, or view all announcements.",
+    "filter": {
+      "all": "All",
+      "unread": "Unread",
+      "important": "Important"
+    },
+    "types": {
+      "info": "Notice",
+      "warning": "Warning",
+      "maintenance": "Maintenance",
+      "update": "Product update"
+    }
+  }
+}

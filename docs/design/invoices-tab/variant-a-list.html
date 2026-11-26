@@ -1,0 +1,352 @@
+<!doctype html>
+<!--
+  Variant A · "Stripe-like 列表至上"
+  设计意图：极简、克制、低信息密度。顶部一行 billing entity 摘要 + 编辑入口；
+  主区 = 窄左侧 filter 抽屉 + 大留白发票表格。适合发票量少、看一眼就走的客户。
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Invoices and Documents · Variant A</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: "#0E2A47",
+              gold: "#E8B464",
+              beige: "#E7E1D7",
+              "info-bg": "#EFF7FF",
+              "info-border": "#8FC7FF",
+              "info-icon": "#1E7BFF",
+              secondary: "#6B7280",
+              "th-text": "#8B94A3",
+            },
+            fontFamily: {
+              sans: [
+                "system-ui",
+                "-apple-system",
+                "Segoe UI",
+                "Roboto",
+                "sans-serif",
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: #FAF8F4;
+      }
+    </style>
+  </head>
+  <body class="text-sm text-navy">
+    <div class="flex min-h-screen">
+      <!-- console sidebar (mock) -->
+      <aside class="w-60 shrink-0 border-r border-beige bg-white px-3 py-5">
+        <div class="mb-6 flex items-center gap-2 px-2">
+          <div class="h-7 w-7 rounded-md bg-navy text-white grid place-items-center text-xs font-semibold">R</div>
+          <span class="font-semibold tracking-tight">Raytone Console</span>
+        </div>
+        <nav class="space-y-5">
+          <div>
+            <div class="px-2 mb-1 text-[11px] uppercase tracking-wider text-th-text">Workspace</div>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Overview</a>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Projects</a>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Members</a>
+          </div>
+          <div>
+            <div class="px-2 mb-1 text-[11px] uppercase tracking-wider text-th-text">API</div>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Usage</a>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">API Keys</a>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Credits</a>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Credits detail</a>
+            <a class="block px-2 py-1.5 rounded-md bg-beige/70 font-semibold">Billing</a>
+          </div>
+          <div>
+            <div class="px-2 mb-1 text-[11px] uppercase tracking-wider text-th-text">Account</div>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Profile</a>
+            <a class="block px-2 py-1.5 rounded-md hover:bg-beige/50">Settings</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- main content -->
+      <main class="flex-1 min-w-0">
+        <!-- ConsolePage header -->
+        <div class="border-b border-beige bg-white px-8 py-6">
+          <h1 class="text-2xl font-semibold tracking-tight">Billing</h1>
+          <p class="mt-1 text-secondary">View daily usage, request-level logs, and download invoices.</p>
+        </div>
+
+        <div class="px-8 py-6">
+          <!-- SectionPanel -->
+          <div class="rounded-lg border border-beige bg-white shadow-[0_1px_2px_rgba(14,42,71,0.04)]">
+            <!-- Tabs -->
+            <div class="border-b border-beige px-5 pt-5">
+              <div class="flex flex-wrap items-center gap-6">
+                <button class="relative pb-3 text-sm font-semibold text-secondary hover:text-navy">Daily summary</button>
+                <button class="relative pb-3 text-sm font-semibold text-secondary hover:text-navy">Request logs</button>
+                <button class="relative pb-3 text-sm font-semibold text-navy">
+                  Invoices and Documents
+                  <span class="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-gold"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Billing entity strip -->
+            <div class="border-b border-beige px-5 py-4">
+              <div class="flex flex-wrap items-center gap-x-8 gap-y-2">
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-th-text">Billed to</div>
+                  <div class="font-semibold">Acme Inc.</div>
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-th-text">Tax ID / VAT</div>
+                  <div class="font-mono text-sm">GB123456789</div>
+                </div>
+                <div class="max-w-md">
+                  <div class="text-[11px] uppercase tracking-wider text-th-text">Billing address</div>
+                  <div class="truncate">123 Market Street, San Francisco, CA 94103, US</div>
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-th-text">Billing email</div>
+                  <div>billing@acme.com</div>
+                </div>
+                <div class="ml-auto">
+                  <button class="inline-flex items-center gap-1.5 rounded-md border border-beige bg-white px-3 py-1.5 text-sm font-medium hover:border-gold hover:text-navy">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    Edit billing details
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Body: filter drawer + table -->
+            <div class="flex">
+              <!-- Filter drawer -->
+              <aside class="w-56 shrink-0 border-r border-beige p-5 space-y-5">
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-th-text mb-2">Status</div>
+                  <div class="space-y-1.5 text-sm">
+                    <label class="flex items-center gap-2"><input type="checkbox" checked class="rounded border-beige text-navy"/> Paid</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" checked class="rounded border-beige text-navy"/> Open</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" checked class="rounded border-beige text-navy"/> Past due</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" class="rounded border-beige text-navy"/> Void</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-th-text mb-2">Date range</div>
+                  <select class="w-full rounded-md border border-beige bg-white px-2 py-1.5 text-sm">
+                    <option>Last 12 months</option>
+                    <option>This year</option>
+                    <option>Last 6 months</option>
+                    <option>Custom</option>
+                  </select>
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-th-text mb-2">Amount</div>
+                  <div class="flex items-center gap-1.5">
+                    <input placeholder="Min" class="w-full rounded-md border border-beige bg-white px-2 py-1.5 text-sm"/>
+                    <span class="text-secondary">–</span>
+                    <input placeholder="Max" class="w-full rounded-md border border-beige bg-white px-2 py-1.5 text-sm"/>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-th-text mb-2">Currency</div>
+                  <select class="w-full rounded-md border border-beige bg-white px-2 py-1.5 text-sm">
+                    <option>All</option>
+                    <option>USD</option>
+                    <option>EUR</option>
+                  </select>
+                </div>
+                <button class="w-full rounded-md bg-navy py-1.5 text-sm font-semibold text-white hover:bg-navy/90">Apply</button>
+                <button class="w-full text-sm text-secondary hover:text-navy">Reset filters</button>
+              </aside>
+
+              <!-- Table -->
+              <div class="flex-1 min-w-0 p-5">
+                <!-- top utility row -->
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-2">
+                    <div class="relative">
+                      <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                      <input placeholder="Search invoice number" class="w-72 rounded-md border border-beige bg-white pl-8 pr-3 py-1.5 text-sm" />
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button class="rounded-md border border-beige bg-white px-3 py-1.5 text-sm font-medium hover:border-gold">Export all (CSV)</button>
+                  </div>
+                </div>
+
+                <!-- info notice -->
+                <div class="mb-4 flex items-center gap-2 rounded-lg border border-info-border bg-info-bg px-3 py-2 text-xs font-medium text-navy">
+                  <svg class="h-3.5 w-3.5 text-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                  Invoices are auto-generated at the start of each billing period and emailed to your billing contact.
+                </div>
+
+                <!-- table -->
+                <div class="overflow-x-auto rounded-lg border border-beige">
+                  <table class="w-full text-sm">
+                    <thead class="bg-beige/30 text-th-text">
+                      <tr class="text-left">
+                        <th class="px-4 py-2.5 font-medium">Invoice</th>
+                        <th class="px-4 py-2.5 font-medium">Issued</th>
+                        <th class="px-4 py-2.5 font-medium">Period</th>
+                        <th class="px-4 py-2.5 font-medium text-right">Amount</th>
+                        <th class="px-4 py-2.5 font-medium">Status</th>
+                        <th class="px-4 py-2.5 font-medium">Payment method</th>
+                        <th class="px-4 py-2.5 font-medium"></th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-beige">
+                      <!-- Open row -->
+                      <tr class="hover:bg-beige/20">
+                        <td class="px-4 py-3 font-mono text-navy">INV-2026-000089</td>
+                        <td class="px-4 py-3">Jun 15, 2026</td>
+                        <td class="px-4 py-3 text-secondary">Jun 1 – Jun 30, 2026</td>
+                        <td class="px-4 py-3 text-right font-semibold">$245.00 USD</td>
+                        <td class="px-4 py-3">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-info-bg px-2 py-0.5 text-xs font-medium text-info-icon"><span class="h-1.5 w-1.5 rounded-full bg-info-icon"></span>Open</span>
+                        </td>
+                        <td class="px-4 py-3 text-secondary">—</td>
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                          <button class="text-navy font-medium hover:underline">View</button>
+                          <span class="mx-2 text-beige">·</span>
+                          <button class="text-navy font-medium hover:underline">Pay now</button>
+                        </td>
+                      </tr>
+                      <!-- Paid -->
+                      <tr class="hover:bg-beige/20">
+                        <td class="px-4 py-3 font-mono text-navy">INV-2026-000088</td>
+                        <td class="px-4 py-3">Jun 1, 2026</td>
+                        <td class="px-4 py-3 text-secondary">May 1 – May 31, 2026</td>
+                        <td class="px-4 py-3 text-right font-semibold">$1,240.00 USD</td>
+                        <td class="px-4 py-3">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Paid</span>
+                        </td>
+                        <td class="px-4 py-3 text-secondary">Visa •••• 4242</td>
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                          <button class="text-navy font-medium hover:underline">View</button>
+                          <span class="mx-2 text-beige">·</span>
+                          <button class="text-navy font-medium hover:underline">PDF</button>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-beige/20">
+                        <td class="px-4 py-3 font-mono text-navy">INV-2026-000087</td>
+                        <td class="px-4 py-3">May 1, 2026</td>
+                        <td class="px-4 py-3 text-secondary">Apr 1 – Apr 30, 2026</td>
+                        <td class="px-4 py-3 text-right font-semibold">$980.50 USD</td>
+                        <td class="px-4 py-3">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Paid</span>
+                        </td>
+                        <td class="px-4 py-3 text-secondary">Visa •••• 4242</td>
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                          <button class="text-navy font-medium hover:underline">View</button>
+                          <span class="mx-2 text-beige">·</span>
+                          <button class="text-navy font-medium hover:underline">PDF</button>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-beige/20">
+                        <td class="px-4 py-3 font-mono text-navy">INV-2026-000086</td>
+                        <td class="px-4 py-3">Apr 1, 2026</td>
+                        <td class="px-4 py-3 text-secondary">Mar 1 – Mar 31, 2026</td>
+                        <td class="px-4 py-3 text-right font-semibold">$1,532.75 USD</td>
+                        <td class="px-4 py-3">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Paid</span>
+                        </td>
+                        <td class="px-4 py-3 text-secondary">ACH transfer</td>
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                          <button class="text-navy font-medium hover:underline">View</button>
+                          <span class="mx-2 text-beige">·</span>
+                          <button class="text-navy font-medium hover:underline">PDF</button>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-beige/20">
+                        <td class="px-4 py-3 font-mono text-navy">INV-2026-000085</td>
+                        <td class="px-4 py-3">Mar 1, 2026</td>
+                        <td class="px-4 py-3 text-secondary">Feb 1 – Feb 28, 2026</td>
+                        <td class="px-4 py-3 text-right font-semibold">$890.00 USD</td>
+                        <td class="px-4 py-3">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Paid</span>
+                        </td>
+                        <td class="px-4 py-3 text-secondary">Visa •••• 4242</td>
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                          <button class="text-navy font-medium hover:underline">View</button>
+                          <span class="mx-2 text-beige">·</span>
+                          <button class="text-navy font-medium hover:underline">PDF</button>
+                        </td>
+                      </tr>
+                      <!-- Past due -->
+                      <tr class="hover:bg-beige/20 bg-rose-50/30">
+                        <td class="px-4 py-3 font-mono text-navy">INV-2025-000082</td>
+                        <td class="px-4 py-3">Dec 1, 2025</td>
+                        <td class="px-4 py-3 text-secondary">Nov 1 – Nov 30, 2025</td>
+                        <td class="px-4 py-3 text-right font-semibold">$1,820.00 USD</td>
+                        <td class="px-4 py-3">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-700"><span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>Past due · 14d</span>
+                        </td>
+                        <td class="px-4 py-3 text-secondary">ACH transfer</td>
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                          <button class="text-navy font-medium hover:underline">View</button>
+                          <span class="mx-2 text-beige">·</span>
+                          <button class="text-rose-700 font-medium hover:underline">Pay now</button>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-beige/20">
+                        <td class="px-4 py-3 font-mono text-navy">INV-2025-000081</td>
+                        <td class="px-4 py-3">Nov 1, 2025</td>
+                        <td class="px-4 py-3 text-secondary">Oct 1 – Oct 31, 2025</td>
+                        <td class="px-4 py-3 text-right font-semibold text-secondary line-through">$940.00 USD</td>
+                        <td class="px-4 py-3">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-beige/60 px-2 py-0.5 text-xs font-medium text-secondary"><span class="h-1.5 w-1.5 rounded-full bg-secondary"></span>Void</span>
+                        </td>
+                        <td class="px-4 py-3 text-secondary">—</td>
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                          <button class="text-secondary font-medium hover:underline">View</button>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-beige/20">
+                        <td class="px-4 py-3 font-mono text-navy">INV-2025-000080</td>
+                        <td class="px-4 py-3">Oct 1, 2025</td>
+                        <td class="px-4 py-3 text-secondary">Sep 1 – Sep 30, 2025</td>
+                        <td class="px-4 py-3 text-right font-semibold">$1,200.00 USD</td>
+                        <td class="px-4 py-3">
+                          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Paid</span>
+                        </td>
+                        <td class="px-4 py-3 text-secondary">Wire transfer</td>
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                          <button class="text-navy font-medium hover:underline">View</button>
+                          <span class="mx-2 text-beige">·</span>
+                          <button class="text-navy font-medium hover:underline">PDF</button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- pagination -->
+                <div class="mt-4 flex items-center justify-between text-sm text-secondary">
+                  <div>Showing 1–8 of 24 invoices</div>
+                  <div class="flex items-center gap-1">
+                    <button class="rounded-md border border-beige px-2 py-1 hover:border-gold disabled:opacity-50" disabled>‹ Prev</button>
+                    <button class="rounded-md border border-beige bg-navy px-2.5 py-1 text-white">1</button>
+                    <button class="rounded-md border border-beige px-2.5 py-1 hover:border-gold">2</button>
+                    <button class="rounded-md border border-beige px-2.5 py-1 hover:border-gold">3</button>
+                    <button class="rounded-md border border-beige px-2 py-1 hover:border-gold">Next ›</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

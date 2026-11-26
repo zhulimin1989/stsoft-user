@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Token Platform — API Reference</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --nav-bg:#0f1117;
+  --nav-border:rgba(255,255,255,.07);
+  --nav-text:#8b95a5;
+  --nav-active-bg:rgba(99,102,241,.12);
+  --nav-active-text:#c7d2fe;
+  --nav-active-border:#6366f1;
+  --nav-hover-bg:rgba(255,255,255,.04);
+  --content-bg:#ffffff;
+  --content-text:#111827;
+  --border:#e5e7eb;
+  --code-panel-bg:#0d0d0f;
+  --code-section-bg:#111113;
+  --code-header-bg:#18181b;
+  --nav-width:240px;
+  --right-width:36%;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif;
+}
+html,body{height:100%;overflow:hidden}
+body{display:flex;font-size:14px;line-height:1.6;color:var(--content-text);background:#fff}
+
+/* ── Left Nav ── */
+.nav{
+  width:var(--nav-width);min-width:var(--nav-width);
+  background:var(--nav-bg);
+  border-right:1px solid var(--nav-border);
+  overflow-y:auto;flex-shrink:0;
+  display:flex;flex-direction:column;
+}
+.nav-logo{
+  padding:18px 16px 14px;
+  border-bottom:1px solid var(--nav-border);
+  display:flex;align-items:center;gap:10px;flex-shrink:0;
+}
+.nav-logo-icon{
+  width:28px;height:28px;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  border-radius:7px;display:flex;align-items:center;
+  justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0;
+}
+.nav-logo-text{color:#f1f5f9;font-weight:700;font-size:13.5px}
+.nav-logo-sub{color:rgba(255,255,255,.3);font-size:11px;margin-top:1px}
+.nav-scroll{flex:1;overflow-y:auto;padding:8px 0 32px}
+.nav-group{padding:16px 0 4px}
+.nav-group-label{
+  padding:0 14px 5px;
+  font-size:10.5px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:rgba(255,255,255,.25);
+}
+.nav-item{
+  display:flex;align-items:center;gap:7px;
+  padding:5px 14px;cursor:pointer;
+  color:var(--nav-text);font-size:13px;
+  text-decoration:none;
+  border-left:2px solid transparent;
+  transition:all .12s;
+}
+.nav-item:hover{background:var(--nav-hover-bg);color:#d1d5db}
+.nav-item.active{
+  background:var(--nav-active-bg);
+  color:var(--nav-active-text);
+  border-left-color:var(--nav-active-border);
+}
+.nav-sub .nav-item{
+  padding:4px 14px 4px 28px;
+  font-size:12.5px;color:rgba(139,149,165,.8);
+}
+.nav-sub .nav-item:hover,.nav-sub .nav-item.active{color:var(--nav-active-text)}
+.nav-method{
+  font-size:9.5px;font-weight:700;padding:1px 5px;
+  border-radius:3px;letter-spacing:.04em;flex-shrink:0;
+}
+.nm-get{background:rgba(16,185,129,.15);color:#34d399}
+.nm-post{background:rgba(99,102,241,.2);color:#a5b4fc}
+.nm-del{background:rgba(239,68,68,.15);color:#f87171}
+
+/* ── Middle Content ── */
+.content{
+  flex:1;overflow-y:auto;
+  background:#fff;min-width:0;
+}
+.section{
+  display:none;
+  padding:40px 44px 56px;
+}
+.section.active{display:block}
+
+/* Bottom prev/next navigation */
+.section-footer{
+  display:none;
+  justify-content:space-between;align-items:center;
+  padding:24px 44px 40px;
+  border-top:1px solid var(--border);
+}
+.section-footer.visible{display:flex}
+.sec-nav-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 18px;border-radius:8px;
+  font-size:13px;font-weight:500;color:#6366f1;
+  border:1px solid #e5e7eb;background:#fff;
+  cursor:pointer;text-decoration:none;
+  transition:all .12s;
+}
+.sec-nav-btn:hover{background:#f5f3ff;border-color:#c4b5fd}
+.sec-nav-btn.hidden{visibility:hidden;pointer-events:none}
+
+/* Breadcrumb */
+.breadcrumb{
+  font-size:12px;color:#9ca3af;font-weight:500;
+  letter-spacing:.03em;margin-bottom:10px;
+}
+
+/* Title */
+.endpoint-title{
+  font-size:28px;font-weight:700;color:#0f172a;
+  margin-bottom:6px;letter-spacing:-.3px;
+}
+.endpoint-subtitle{
+  font-size:14px;color:#6b7280;margin-bottom:20px;line-height:1.7;
+}
+
+/* Section overview block (after method-path) */
+.section-overview{margin:24px 0 28px;padding:20px 24px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px}
+.section-overview p{font-size:13.5px;color:#374151;line-height:1.85;margin:0 0 12px}
+.section-overview p:last-of-type{margin-bottom:0}
+.section-overview .ov-note{font-size:13px;color:#64748b;margin-top:12px;padding:10px 14px;background:#fff;border-left:3px solid #6366f1;border-radius:0 6px 6px 0}
+.feature-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.feature-tag{font-size:12px;font-weight:500;padding:3px 11px;border-radius:20px;line-height:1.6;white-space:nowrap;letter-spacing:.01em}
+.ft-compat{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.ft-stream{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.ft-tools{background:#fdf4ff;color:#7e22ce;border:1px solid #e9d5ff}
+.ft-vision{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+.ft-reason{background:#fefce8;color:#a16207;border:1px solid #fef08a}
+.ft-struct{background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4}
+.ft-embed{background:#f5f3ff;color:#5b21b6;border:1px solid #ddd6fe}
+.ft-state{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+
+/* Method + path row */
+.method-path{
+  display:inline-flex;align-items:center;gap:0;
+  border:1px solid #e5e7eb;border-radius:7px;
+  overflow:hidden;margin-bottom:28px;
+}
+.method-badge{
+  font-size:11px;font-weight:700;
+  padding:5px 10px;letter-spacing:.06em;font-family:monospace;
+}
+.mb-get{background:#ecfdf5;color:#059669}
+.mb-post{background:#eef2ff;color:#4f46e5}
+.mb-delete{background:#fef2f2;color:#dc2626}
+.endpoint-url{
+  font-family:'SFMono-Regular',Consolas,monospace;
+  font-size:13px;color:#374151;
+  padding:5px 14px;background:#f9fafb;
+}
+
+/* Info boxes */
+.info-box{
+  background:#eff6ff;border:1px solid #bfdbfe;
+  border-radius:8px;padding:12px 16px;
+  margin:16px 0;font-size:13px;color:#1e40af;line-height:1.65;
+}
+.info-box.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+
+/* Section divider with label */
+.body-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0 10px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin:24px 0 0;
+}
+.body-label{font-size:14px;font-weight:600;color:#111827}
+.body-type{font-size:12px;color:#9ca3af;font-family:monospace}
+
+/* Sub-tabs (LLM | VLM style) */
+.param-tabs{
+  display:flex;gap:0;border-bottom:1px solid var(--border);
+  margin-bottom:0;
+}
+.param-tab{
+  padding:10px 16px;font-size:13px;font-weight:500;
+  color:#6b7280;cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:all .12s;background:none;border-top:none;border-left:none;border-right:none;
+}
+.param-tab:hover{color:#374151}
+.param-tab.active{color:#4f46e5;border-bottom-color:#4f46e5}
+
+/* Parameter list */
+.param-list{border-bottom:1px solid var(--border)}
+.param-item{
+  padding:16px 0;
+  border-top:1px solid #f3f4f6;
+}
+.param-item:first-child{border-top:none}
+.param-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.param-name{
+  font-family:'SFMono-Regular',Consolas,monospace;
+  font-size:13px;font-weight:500;color:#e5484d;
+}
+.param-type{
+  font-family:'SFMono-Regular',Consolas,monospace;
+  font-size:12px;color:#6b7280;
+}
+.badge-required{
+  font-size:10.5px;font-weight:600;
+  padding:1px 7px;border-radius:4px;
+  background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;
+}
+.badge-optional{
+  font-size:10.5px;font-weight:500;
+  padding:1px 7px;border-radius:4px;
+  background:#f9fafb;color:#9ca3af;border:1px solid #e5e7eb;
+}
+.badge-default{
+  font-size:10.5px;font-weight:500;
+  padding:1px 7px;border-radius:4px;
+  background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;
+}
+.param-desc{font-size:13px;color:#4b5563;line-height:1.7}
+.param-desc a{color:#6366f1;text-decoration:none}
+.param-desc a:hover{text-decoration:underline}
+.param-example{
+  margin-top:6px;font-size:12px;color:#9ca3af;
+}
+.param-example code{
+  font-family:monospace;background:#f3f4f6;
+  padding:1px 6px;border-radius:3px;color:#374151;font-size:12px;
+}
+.param-note{
+  margin-top:5px;font-size:12px;color:#9ca3af;font-style:italic;
+}
+.child-toggle{
+  display:inline-flex;align-items:center;gap:4px;
+  margin-top:8px;font-size:12px;color:#6366f1;
+  cursor:pointer;background:none;border:none;padding:0;font-family:inherit;
+}
+.child-toggle:hover{text-decoration:underline}
+.child-toggle svg{transition:transform .15s}
+.child-toggle.open svg{transform:rotate(180deg)}
+.child-params{
+  margin-top:10px;padding-left:16px;
+  border-left:2px solid #e5e7eb;display:none;
+}
+.child-params.open{display:block}
+.child-params .param-item{padding:10px 0}
+
+/* Response section */
+.response-section-title{
+  font-size:13px;font-weight:600;color:#374151;
+  margin:32px 0 12px;
+}
+.response-fields .param-item{padding:10px 0}
+
+/* Error table */
+.error-table{width:100%;border-collapse:collapse;font-size:13px}
+.error-table th{
+  background:#f9fafb;padding:9px 12px;
+  text-align:left;font-weight:600;color:#374151;
+  border-bottom:2px solid var(--border);font-size:12px;
+}
+.error-table td{
+  padding:9px 12px;border-bottom:1px solid #f3f4f6;
+  vertical-align:top;
+}
+.error-table tr:hover td{background:#fafafa}
+.error-table code{
+  font-family:monospace;font-size:12px;
+  background:#f3f4f6;padding:1px 5px;border-radius:3px;color:#e5484d;
+}
+.http-badge{
+  display:inline-block;font-size:11px;font-weight:700;
+  padding:2px 7px;border-radius:4px;font-family:monospace;
+}
+.http-2xx{background:#ecfdf5;color:#059669}
+.http-4xx{background:#fffbeb;color:#d97706}
+.http-5xx{background:#fef2f2;color:#dc2626}
+
+/* Hero / intro */
+.hero-title{
+  font-size:30px;font-weight:800;color:#0f172a;
+  margin-bottom:10px;letter-spacing:-.4px;
+}
+.hero-desc{font-size:15px;color:#6b7280;line-height:1.8;margin-bottom:24px}
+.base-url{
+  display:inline-flex;align-items:center;gap:10px;
+  background:#0f172a;color:#67e8f9;
+  padding:10px 18px;border-radius:8px;
+  font-family:monospace;font-size:13.5px;margin:8px 0 24px;
+}
+.protocol-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px}
+.protocol-table th{
+  background:#f8fafc;padding:9px 12px;
+  text-align:left;font-size:12px;font-weight:600;
+  color:#64748b;border-bottom:1px solid var(--border);
+}
+.protocol-table td{padding:9px 12px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+.protocol-table code{
+  font-family:monospace;font-size:12px;
+  background:#f1f5f9;padding:1px 6px;border-radius:3px;color:#475569;
+}
+
+/* ── Right Code Panel ── */
+.code-panel{
+  width:var(--right-width);min-width:var(--right-width);
+  background:var(--code-panel-bg);
+  border-left:1px solid rgba(255,255,255,.06);
+  display:flex;flex-direction:column;
+  flex-shrink:0;overflow:hidden;
+}
+
+/* Request block */
+.cp-request{
+  flex:0 0 auto;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  display:flex;flex-direction:column;
+  min-height:0;
+}
+.cp-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px 0;flex-shrink:0;background:var(--code-header-bg);
+}
+.cp-lang-tabs{display:flex;gap:2px}
+.cp-lang-btn{
+  display:flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:6px 6px 0 0;
+  font-size:12px;font-weight:500;color:rgba(255,255,255,.4);
+  background:transparent;border:none;cursor:pointer;font-family:inherit;
+  transition:all .12s;border-bottom:2px solid transparent;
+}
+.cp-lang-btn:hover{color:rgba(255,255,255,.75)}
+.cp-lang-btn.active{color:#fff;background:rgba(255,255,255,.07);border-bottom-color:#6366f1}
+.cp-mode-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 14px;flex-shrink:0;
+  background:var(--code-header-bg);
+  border-top:1px solid rgba(255,255,255,.05);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.cp-mode-bar.hidden{display:none}
+.cp-mode-label{font-size:11px;color:rgba(255,255,255,.35);font-weight:500;letter-spacing:.3px}
+.cp-mode-tabs{display:flex;background:rgba(255,255,255,.06);border-radius:6px;padding:2px;gap:1px}
+.cp-mode-btn{
+  display:flex;align-items:center;gap:4px;
+  padding:3px 11px;border-radius:4px;
+  font-size:11px;font-weight:500;color:rgba(255,255,255,.4);
+  background:transparent;border:none;cursor:pointer;font-family:inherit;transition:all .15s;
+}
+.cp-mode-btn:hover{color:rgba(255,255,255,.8)}
+.cp-mode-btn.active{color:#e2e8f0;background:rgba(255,255,255,.1)}
+.cp-mode-btn.stream-btn.active{color:#38bdf8;background:rgba(56,189,248,.12)}
+.cp-actions{display:flex;align-items:center;gap:6px}
+.cp-copy{
+  display:flex;align-items:center;gap:4px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.55);padding:3px 9px;border-radius:5px;
+  font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s;
+}
+.cp-copy:hover{background:rgba(255,255,255,.12);color:#fff}
+.cp-code-body{flex:1;overflow-y:auto;background:var(--code-section-bg)}
+.cp-code-block{display:none;padding:0}
+.cp-code-block.active{display:block}
+.cp-code-block pre{margin:0}
+.cp-code-block code{
+  font-size:12px!important;line-height:1.6!important;
+  padding:16px!important;border-radius:0!important;
+  background:transparent!important;
+}
+
+/* Response block */
+.cp-response{
+  flex:1;display:flex;flex-direction:column;min-height:0;
+  overflow:hidden;
+}
+.cp-res-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px 0;flex-shrink:0;background:var(--code-header-bg);
+}
+.cp-status-select{
+  appearance:none;-webkit-appearance:none;
+  background:rgba(255,255,255,.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(255,255,255,.35)'/%3E%3C/svg%3E") no-repeat right 8px center;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:6px;
+  color:#4ade80;
+  font-family:'SFMono-Regular',Consolas,monospace;
+  font-size:12px;font-weight:600;
+  padding:4px 26px 4px 10px;
+  cursor:pointer;outline:none;
+  transition:border-color .12s,background .12s;
+  min-width:120px;
+}
+.cp-status-select:hover{border-color:rgba(255,255,255,.25);background-color:rgba(255,255,255,.1)}
+.cp-status-select:focus{border-color:rgba(99,102,241,.6);box-shadow:0 0 0 2px rgba(99,102,241,.15)}
+.cp-status-select option{background:#1e1e24;color:#e2e8f0;font-weight:500}
+.cp-status-select.c2xx{color:#4ade80}
+.cp-status-select.c4xx{color:#fbbf24}
+.cp-status-select.c5xx{color:#f87171}
+.cp-res-body{flex:1;overflow-y:auto;background:var(--code-section-bg)}
+.cp-res-block{display:none;padding:0}
+.cp-res-block.active{display:block}
+.cp-res-block pre{margin:0}
+.cp-res-block code{
+  font-size:12px!important;line-height:1.6!important;
+  padding:16px!important;border-radius:0!important;
+  background:transparent!important;
+}
+.cp-divider{
+  height:1px;background:rgba(255,255,255,.06);flex-shrink:0;
+}
+
+/* Provider tags */
+.provider-tag{
+  display:inline-block;font-size:11px;padding:2px 7px;
+  border-radius:4px;background:#f0fdf4;color:#166534;
+  border:1px solid #bbf7d0;margin:2px 2px 2px 0;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(0,0,0,.12);border-radius:3px}
+.nav::-webkit-scrollbar-thumb,.code-panel::-webkit-scrollbar-thumb,
+.cp-code-body::-webkit-scrollbar-thumb,.cp-res-body::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,.1)
+}
+
+/* Responsive */
+@media(max-width:1100px){:root{--right-width:34%}}
+@media(max-width:900px){
+  .code-panel{display:none}
+  :root{--right-width:0}
+}
+@media(max-width:680px){.nav{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ═══ Left Nav ═══ -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">T</div>
+    <div>
+      <div class="nav-logo-text">Token Platform</div>
+      <div class="nav-logo-sub">API Reference v1</div>
+    </div>
+  </div>
+  <div class="nav-scroll">
+    <div class="nav-group">
+      <div class="nav-group-label">Overview</div>
+      <a class="nav-item active" href="#intro" onclick="navTo(this,'intro')">Introduction</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Text APIs</div>
+      <a class="nav-item" href="#models" onclick="navTo(this,'models')"><span class="nav-method nm-get">GET</span>List Models</a>
+      <a class="nav-item" href="#chat-completions" onclick="navTo(this,'chat-completions')"><span class="nav-method nm-post">POST</span>Create Chat Completion (OpenAI)</a>
+      <a class="nav-item" href="#messages" onclick="navTo(this,'messages')"><span class="nav-method nm-post">POST</span>Create Message (Anthropic)</a>
+      <a class="nav-item" href="#responses" onclick="navTo(this,'responses')"><span class="nav-method nm-post">POST</span>Responses API</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Reference</div>
+      <a class="nav-item" href="#errors" onclick="navTo(this,'errors')">Error Codes</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ Middle Content ═══ -->
+<main class="content" id="mainContent">
+
+<!-- Introduction -->
+<section class="section" id="intro" data-section="intro">
+  <div class="breadcrumb">Token Platform</div>
+  <h1 class="hero-title">raytone.ai API</h1>
+  <p class="hero-desc">
+    Fully compatible with OpenAI / Anthropic / Gemini API formats. Simply change the Base URL to connect — no modifications to your existing code required. We recommend using OpenAI Chat Completions.
+  </p>
+  <div class="base-url">Base URL: https://api.raytone.ai/v1</div>
+  <p style="font-size:13px;font-weight:600;color:#374151;margin:20px 0 10px">Supported Protocols</p>
+  <table class="protocol-table">
+    <tr><th>Protocol</th><th>Endpoint</th><th>Compatible With</th></tr>
+    <tr><td>OpenAI Chat Completions</td><td><code>POST /v1/chat/completions</code></td><td>OpenAI SDK, LangChain, and most AI frameworks</td></tr>
+    <tr><td>OpenAI Responses API</td><td><code>POST /v1/responses</code></td><td>OpenAI stateful API (new)</td></tr>
+    <tr><td>Anthropic Messages</td><td><code>POST /v1/messages</code></td><td>Anthropic SDK, native Claude calls</td></tr>
+  </table>
+</section>
+
+<!-- Chat Completions -->
+<section class="section" id="chat-completions" data-section="chat-completions">
+  <div class="breadcrumb">Text APIs</div>
+  <h1 class="endpoint-title">Create Chat Completion (OpenAI)</h1>
+  <p class="endpoint-subtitle">OpenAI Chat Completions-compatible endpoint. Accepts an array of messages and returns model-generated replies, supporting both streaming and non-streaming delivery modes.</p>
+  <div class="method-path">
+    <span class="method-badge mb-post">POST</span>
+    <span class="endpoint-url">/chat/completions</span>
+  </div>
+
+  <div class="body-header">
+    <span class="body-label">Body</span>
+    <span class="body-type">application/json</span>
+  </div>
+
+  <div class="param-list">
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">model</span>
+        <span class="param-type">string</span>
+        <span class="badge-required">required</span>
+      </div>
+      <div class="param-desc">Model ID in bare-name format, e.g. <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">claude-sonnet-4-6</code>. Also accepts <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">provider/model-name</code> format; both are recognized. We continuously update the available model list to improve service quality; additions, removals, or capability changes will be announced. <strong>For the full model list see <a href="#models">List Models</a>.</strong></div>
+      <div class="param-example">Example: <code>"claude-sonnet-4-6"</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">messages</span>
+        <span class="param-type">object[]</span>
+        <span class="badge-required">required</span>
+      </div>
+      <div class="param-desc">The list of messages comprising the conversation.</div>
+      <div class="param-note">Array length: 1 – 10 items</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">role</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+          <div class="param-desc">Message role: <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">system</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">user</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">assistant</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool</code></div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">content</span><span class="param-type">string / array</span><span class="badge-required">required</span></div>
+          <div class="param-desc">Message content. Pass a string for plain text; pass a content block array for multimodal input (images), where each element is <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{type, text}</code> or <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{type, image_url}</code>.</div>
+          <button class="child-toggle" onclick="toggleChild(this)" style="margin-top:8px">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Expand Vision / multimodal content block details
+          </button>
+          <div class="child-params">
+
+            <!-- text block -->
+            <div class="param-item">
+              <div class="param-row">
+                <span class="param-name">type = "text"</span>
+                <span class="param-type">object</span>
+              </div>
+              <div class="param-desc">Plain text content block.</div>
+              <div class="param-example">Example: <code>{"type": "text", "text": "What is in this image?"}</code></div>
+              <div class="child-params open" style="margin-top:8px">
+                <div class="param-item">
+                  <div class="param-row"><span class="param-name">type</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+                  <div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"text"</code>.</div>
+                </div>
+                <div class="param-item">
+                  <div class="param-row"><span class="param-name">text</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+                  <div class="param-desc">The text content string.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- image_url block -->
+            <div class="param-item">
+              <div class="param-row">
+                <span class="param-name">type = "image_url"</span>
+                <span class="param-type">object</span>
+              </div>
+              <div class="param-desc">Image content block for passing images to the model. Supports HTTP(S) URLs and Base64 Data URIs. The gateway automatically converts between OpenAI / Anthropic / Gemini protocol formats — clients always use this single format.</div>
+              <div class="param-example">Example (URL): <code>{"type": "image_url", "image_url": {"url": "https://example.com/cat.jpg", "detail": "auto"}}</code></div>
+              <div class="param-example" style="margin-top:4px">Example (Base64): <code>{"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,/9j/4AAQ...", "detail": "low"}}</code></div>
+              <div class="child-params open" style="margin-top:8px">
+                <div class="param-item">
+                  <div class="param-row"><span class="param-name">type</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+                  <div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"image_url"</code>.</div>
+                </div>
+                <div class="param-item">
+                  <div class="param-row"><span class="param-name">image_url</span><span class="param-type">object</span><span class="badge-required">required</span></div>
+                  <div class="param-desc">Image descriptor object containing the following fields:</div>
+                  <div class="child-params open" style="margin-top:8px">
+                    <div class="param-item">
+                      <div class="param-row"><span class="param-name">url</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+                      <div class="param-desc">Image source. Two formats are supported:
+                        <ul style="margin:6px 0 0 16px;font-size:12px;color:#4b5563;line-height:1.8">
+                          <li><strong>HTTP(S) URL</strong>: A publicly accessible image link, e.g. <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">https://example.com/image.png</code>. The gateway passes the URL directly to the upstream provider, which fetches it.</li>
+                          <li><strong>Base64 Data URI</strong>: Format <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">data:&lt;media_type&gt;;base64,&lt;base64_data&gt;</code>, for private images or images without a public URL. Supported media types: <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/jpeg</code>, <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/png</code>, <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/gif</code>, <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/webp</code>.</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="param-item">
+                      <div class="param-row"><span class="param-name">detail</span><span class="param-type">string</span><span class="badge-optional">optional</span><span class="badge-default">default: "auto"</span></div>
+                      <div class="param-desc">Image fidelity level controlling resolution and token cost when the model processes the image:
+                        <ul style="margin:6px 0 0 16px;font-size:12px;color:#4b5563;line-height:1.8">
+                          <li><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">auto</code> (default): The model automatically selects fidelity based on image dimensions, balancing quality and cost.</li>
+                          <li><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">low</code>: Low-fidelity mode; uses a fixed 512×512 thumbnail, fewer tokens, suitable for tasks that do not require fine detail (e.g. overall classification).</li>
+                          <li><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">high</code>: High-fidelity mode; tiles large images for high-resolution processing, more tokens, suitable for fine text or detailed chart recognition.</li>
+                        </ul>
+                      </div>
+                      <div class="param-note">Note: <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">detail</code> is forwarded to the upstream provider as-is; actual behavior depends on whether the target provider supports this parameter. Unsupported providers will ignore the field.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- routing note -->
+            <div class="info-box" style="margin-top:12px;font-size:12px">
+              <strong>Routing note:</strong> During decoding the gateway automatically detects whether messages contain image blocks and sets <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">HasVision = true</code> in the routing context. The scheduler only dispatches vision-containing requests to providers that declare the <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">vision</code> capability; providers without vision support are automatically filtered out — no manual specification is needed from the client.
+            </div>
+
+            <!-- multimodal request example -->
+            <div style="margin-top:12px">
+              <div style="font-size:12px;font-weight:600;color:#374151;margin-bottom:6px">Multimodal Request Example</div>
+              <pre style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:12px;font-size:12px;line-height:1.6;overflow-x:auto;color:#374151"><code>{
+  "model": "gpt-5.5",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Please describe the contents of this image"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "https://example.com/photo.jpg",
+            "detail": "auto"
+          }
+        }
+      ]
+    }
+  ]
+}</code></pre>
+            </div>
+
+          </div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">reasoning_content</span><span class="param-type">string</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">Reasoning process content (chain-of-thought). Pass back in multi-turn conversations to maintain continuity.</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">tool_calls</span><span class="param-type">array</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">List of tool calls initiated by the model in an assistant message.</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">tool_call_id</span><span class="param-type">string</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">In a tool-role message, the ID of the corresponding tool call.</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">name</span><span class="param-type">string</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">Name of the message sender, used to distinguish multiple participants with the same role (e.g. multi-agent scenarios).</div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">stream</span>
+        <span class="param-type">boolean</span>
+        <span class="badge-optional">optional</span>
+        <span class="badge-default">default: false</span>
+      </div>
+      <div class="param-desc">When enabled, returns tokens incrementally via Server-Sent Events (SSE). Each event is formatted as <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">data: {chunk JSON}</code> and the stream ends with <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">data: [DONE]</code>. Each chunk carries <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">choices[].delta.content</code> (incremental text); reasoning models also include <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">delta.reasoning_content</code> (incremental chain-of-thought).</div>
+      <div class="param-example">Example: <code>false</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">stream_options</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Additional streaming options; takes effect only when <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">stream: true</code>.</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">include_usage</span><span class="param-type">boolean</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">When <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">true</code>, an additional empty chunk containing a complete <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">usage</code> field is sent just before <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">[DONE]</code>, enabling accurate token metering. Strongly recommended for production.</div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">max_tokens</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Maximum number of tokens to generate. Ensure that input tokens + max_tokens does not exceed the model's context window limit. We recommend reserving approximately 10k tokens as a buffer.</div>
+      <div class="param-example">Example: <code>4096</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">max_completion_tokens</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Newer field name for output token limit (equivalent to <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">max_tokens</code>; the gateway normalizes them). Required for OpenAI o1/o3 series models; either field works for regular models.</div>
+      <div class="param-example">Example: <code>4096</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">enable_thinking</span>
+        <span class="param-type">boolean</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Toggle thinking mode. When enabled, the model outputs its reasoning process (chain-of-thought). Supported by GLM-4.7, GLM-5, DeepSeek-V3.2, Qwen3 series, and others.</div>
+      <div class="param-example">Example: <code>false</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">thinking_budget</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Maximum token budget for chain-of-thought output, applicable to most reasoning models.</div>
+      <div class="param-note">Range: 128 ≤ x ≤ 32768</div>
+      <div class="param-example">Example: <code>4096</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">reasoning_effort</span>
+        <span class="param-type">enum&lt;string&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Reasoning intensity control for models that support variable reasoning depth. The gateway maps values to upstream budget token parameters: <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">low</code> = 4096 tokens, <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">medium</code> = 8192 tokens, <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">high</code> = 16384 tokens.</div>
+      <div class="param-example">Example: <code>"medium"</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">temperature</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Controls the randomness of generated output. Range [0, 2]; higher values produce more random output, 0 is deterministic.</div>
+      <div class="param-example">Example: <code>0.7</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">top_p</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+        <span class="badge-default">default: 0.7</span>
+      </div>
+      <div class="param-desc">Nucleus sampling parameter. Dynamically adjusts the candidate token set at each prediction position based on cumulative probability. Use either temperature or top_p, not both.</div>
+      <div class="param-example">Example: <code>0.7</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">top_k</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Top-K sampling; samples from the K highest-probability tokens. Supported by Anthropic and Gemini upstreams; ignored automatically when routing to OpenAI.</div>
+      <div class="param-example">Example: <code>50</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">min_p</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Dynamic filtering threshold that adaptively adjusts the candidate set based on token probability. Currently only supported by the Qwen3 series.</div>
+      <div class="param-note">Range: 0 ≤ x ≤ 1</div>
+      <div class="param-example">Example: <code>0.05</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">frequency_penalty</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Reduces the sampling probability of repeated tokens. Positive values decrease repetition. Range [-2, 2].</div>
+      <div class="param-example">Example: <code>0.5</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">presence_penalty</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Discourages the model from repeating topics that have already appeared, encouraging the introduction of new content. Range [-2, 2].</div>
+      <div class="param-example">Example: <code>0.0</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">stop</span>
+        <span class="param-type">string / string[]</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Up to 4 stop sequences. The model stops generating upon encountering any of these sequences. The returned text does not include the stop sequence itself.</div>
+      <div class="param-example">Example: <code>null</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">n</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Number of candidate completions to return. Token cost scales proportionally with n.</div>
+      <div class="param-example">Example: <code>1</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">seed</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Random seed for deterministic generation. The same seed with the same temperature should reproduce the same output (best-effort, not strictly guaranteed).</div>
+      <div class="param-example">Example: <code>42</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">logprobs</span>
+        <span class="param-type">boolean</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Whether to return log probabilities for each output token. When <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">true</code>, the response includes detailed probability information under <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">choices[].logprobs</code>.</div>
+      <div class="param-example">Example: <code>false</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">top_logprobs</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Number of highest-probability tokens to return at each position (0–20). Requires <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">logprobs: true</code>.</div>
+      <div class="param-example">Example: <code>5</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">logit_bias</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Adjust the sampling probability of specific tokens. Format: <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"token_id": bias}</code>, bias range [-100, 100]. Only supported for OpenAI-series upstreams.</div>
+      <div class="param-example">Example: <code>{"50256": -100}</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">response_format</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Specifies the required output format. <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"json_object"}</code> enables JSON mode, ensuring the output is valid JSON.</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">type</span><span class="param-type">enum&lt;string&gt;</span><span class="badge-required">required</span></div>
+          <div class="param-desc">Possible values: <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">text</code> (default), <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">json_object</code> (JSON mode), <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">json_schema</code> (structured output)</div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tools</span>
+        <span class="param-type">object[]</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">List of tools the model may call. Currently only the function type is supported. Maximum 128 tools.</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">type</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+          <div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"function"</code></div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">function.name</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+          <div class="param-desc">Function name. Only letters, digits, and underscores allowed. Maximum 64 characters.</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">function.description</span><span class="param-type">string</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">Description of the function's purpose, helping the model decide when to call it.</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">function.parameters</span><span class="param-type">object</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">Parameter definition in JSON Schema format.</div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tool_choice</span>
+        <span class="param-type">string / object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Controls whether the model calls a tool. <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"auto"</code> (default) lets the model decide; <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"required"</code> forces a tool call; <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"none"</code> disables tool calls; object format <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"function","function":{"name":"fn"}}</code> calls a specific function.</div>
+      <div class="param-example">Example: <code>"auto"</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">metadata</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">User-defined key-value pairs forwarded to observability events for cost-center and business-dimension analysis.</div>
+      <div class="param-example">Example: <code>{"env":"prod","feature":"chat"}</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tags</span>
+        <span class="param-type">string[]</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">User-defined tag list forwarded to observability events. Complements metadata for aggregated cost analysis.</div>
+      <div class="param-example">Example: <code>["prod","rag","v2"]</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">user</span>
+        <span class="param-type">string</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">End-user unique identifier for abuse detection and usage attribution.</div>
+    </div>
+
+  <!-- Response fields -->
+  <p class="response-section-title">Response</p>
+  <div class="body-header"><span class="body-label">200</span><span class="body-type">application/json</span></div>
+  <div class="param-list response-fields">
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">id</span><span class="param-type">string</span></div>
+      <div class="param-desc">Unique request ID.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">object</span><span class="param-type">enum&lt;string&gt;</span></div>
+      <div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">chat.completion</code>.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">created</span><span class="param-type">integer</span></div>
+      <div class="param-desc">Unix timestamp (seconds).</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">model</span><span class="param-type">string</span></div>
+      <div class="param-desc">The model ID actually routed to, returned in bare-name format (e.g. <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">claude-sonnet-4-6</code>), without a provider prefix.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">choices</span><span class="param-type">object[]</span></div>
+      <div class="param-desc">List of generated results (count equals the <code>n</code> parameter).</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item"><div class="param-row"><span class="param-name">index</span><span class="param-type">integer</span></div><div class="param-desc">Candidate index, starting from 0.</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">message.role</span><span class="param-type">string</span></div><div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">assistant</code>.</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">message.content</span><span class="param-type">string | null</span></div><div class="param-desc">Model-generated text content. Most models return <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">null</code> when making a tool call; some models (e.g. DeepSeek) may return accompanying text alongside the tool call.</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">message.reasoning_content</span><span class="param-type">string</span></div><div class="param-desc">Reasoning model's chain-of-thought (returned when <code>enable_thinking</code> / <code>reasoning</code> is enabled).</div></div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">message.tool_calls</span><span class="param-type">object[]</span></div>
+          <div class="param-desc">List of tool calls requested by the model; present when <code>finish_reason</code> is <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool_calls</code>. Pass this array back verbatim in the next assistant message, followed by a tool message (role=tool) for each tool call result.</div>
+          <button class="child-toggle" onclick="toggleChild(this)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Show child attributes</button>
+          <div class="child-params">
+            <div class="param-item"><div class="param-row"><span class="param-name">index</span><span class="param-type">integer</span></div><div class="param-desc">Position index of this tool call in the list, starting from 0.</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">id</span><span class="param-type">string</span></div><div class="param-desc">Unique tool call ID in <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">call_xxx</code> format. Must be echoed back in the tool message's <code>tool_call_id</code>.</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">type</span><span class="param-type">string</span></div><div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">function</code>.</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">function.name</span><span class="param-type">string</span></div><div class="param-desc">The name of the function being called.</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">function.arguments</span><span class="param-type">string</span></div><div class="param-desc">Function arguments as a JSON string (note: this is a string — deserialize before use).</div></div>
+          </div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">logprobs</span><span class="param-type">object | null</span></div>
+          <div class="param-desc">Log probability information; only returned when <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">logprobs: true</code> was set in the request.</div>
+          <button class="child-toggle" onclick="toggleChild(this)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Show child attributes</button>
+          <div class="child-params">
+            <div class="param-item"><div class="param-row"><span class="param-name">content[].token</span><span class="param-type">string</span></div><div class="param-desc">The token string at this position.</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">content[].logprob</span><span class="param-type">number</span></div><div class="param-desc">Log probability of this token.</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">content[].top_logprobs</span><span class="param-type">array</span></div><div class="param-desc">Top-N candidate tokens and their logprobs at this position (count controlled by the <code>top_logprobs</code> request parameter).</div></div>
+          </div>
+        </div>
+        <div class="param-item"><div class="param-row"><span class="param-name">finish_reason</span><span class="param-type">string</span></div><div class="param-desc"><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">stop</code> (normal completion) / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">length</code> (reached max_tokens) / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool_calls</code> (model requested a tool call) / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">content_filter</code> (content filtered by safety policy).</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">native_finish_reason</span><span class="param-type">string</span></div><div class="param-desc">Raw stop reason returned by the upstream model, before normalization. Useful for debugging and auditing.</div></div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">usage</span><span class="param-type">object</span></div>
+      <div class="param-desc">Token usage statistics.</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item"><div class="param-row"><span class="param-name">prompt_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Number of input tokens.</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">completion_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Number of output tokens (including reasoning tokens).</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">total_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Total token count.</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">completion_tokens_details.reasoning_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Tokens used by the chain-of-thought in the output (reasoning models).</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">prompt_tokens_details.cached_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Number of input tokens that hit the cache.</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">prompt_cache_hit_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Cache-hit token count. Returned only by DeepSeek series models; absent for all other models.</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">prompt_cache_miss_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Cache-miss token count. Returned only by DeepSeek series models; absent for all other models.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Anthropic Messages -->
+<section class="section" id="messages" data-section="messages">
+  <div class="breadcrumb">Text APIs</div>
+  <h1 class="endpoint-title">Create Message (Anthropic)</h1>
+  <p class="endpoint-subtitle">Anthropic Messages API-compatible endpoint. Supports connecting via the native Anthropic SDK without any format adaptation.</p>
+  <div class="method-path">
+    <span class="method-badge mb-post">POST</span>
+    <span class="endpoint-url">/messages</span>
+  </div>
+
+  <div class="body-header">
+    <span class="body-label">Body</span>
+    <span class="body-type">application/json</span>
+  </div>
+
+  <div class="param-list">
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">model</span>
+        <span class="param-type">string</span>
+        <span class="badge-required">required</span>
+      </div>
+      <div class="param-desc">Model ID in bare-name format, e.g. <code style="font-family:monospace;background:#dbeafe;padding:1px 5px;border-radius:3px;font-size:12px">claude-sonnet-4-6</code>. Also accepts <code style="font-family:monospace;background:#dbeafe;padding:1px 5px;border-radius:3px;font-size:12px">provider/model-name</code> format; both are recognized.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">messages</span>
+        <span class="param-type">object[]</span>
+        <span class="badge-required">required</span>
+      </div>
+      <div class="param-desc">Conversation history. At least one message is required and the first message must have the user role.</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">role</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+          <div class="param-desc"><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">user</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">assistant</code>. Roles must alternate between user and assistant.</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">content</span><span class="param-type">string / object[]</span><span class="badge-required">required</span></div>
+          <div class="param-desc">Message content. Can be a plain text string or an array of content blocks. Supported block types:</div>
+          <button class="child-toggle" onclick="toggleChild(this)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Show content block types</button>
+          <div class="child-params">
+            <div class="param-item"><div class="param-row"><span class="param-name" style="color:#7c3aed">text block</span><span class="param-type">object</span></div><div class="param-desc"><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"text","text":"..."}</code> — plain text block.</div></div>
+            <!-- image block (Vision) -->
+            <div class="param-item">
+              <div class="param-row">
+                <span class="param-name" style="color:#7c3aed">image block</span>
+                <span class="param-type">object</span>
+              </div>
+              <div class="param-desc">Image content block (Vision / multimodal). The Anthropic protocol uses a <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">source</code> nested object to describe the image source, unlike the OpenAI protocol's <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image_url</code> format. The gateway normalizes both into an internal standard format and re-serializes to the target provider's protocol.</div>
+              <div class="param-example">Example (Base64): <code>{"type":"image","source":{"type":"base64","media_type":"image/jpeg","data":"/9j/4AAQ..."}}</code></div>
+              <button class="child-toggle" onclick="toggleChild(this)" style="margin-top:8px">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Expand Vision / multimodal field details
+              </button>
+              <div class="child-params">
+                <div class="param-item">
+                  <div class="param-row"><span class="param-name">type</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+                  <div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"image"</code>.</div>
+                </div>
+                <div class="param-item">
+                  <div class="param-row"><span class="param-name">source</span><span class="param-type">object</span><span class="badge-required">required</span></div>
+                  <div class="param-desc">Image source descriptor containing the following fields:</div>
+                  <div class="child-params open" style="margin-top:8px">
+                    <div class="param-item">
+                      <div class="param-row"><span class="param-name">type</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+                      <div class="param-desc">Source type:
+                        <ul style="margin:6px 0 0 16px;font-size:12px;color:#4b5563;line-height:1.8">
+                          <li><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"base64"</code> (currently supported): Inline Base64 image. Requires <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">media_type</code> and <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">data</code> fields. The gateway converts this to an internal Data URI format for routing.</li>
+                          <li><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"url"</code> (inbound not yet supported): Public URL form (supported by the official Anthropic API; inbound decoding not yet implemented in the gateway). To pass an image URL, use the OpenAI protocol <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">POST /v1/chat/completions</code> with <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image_url.url</code> instead.</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="param-item">
+                      <div class="param-row"><span class="param-name">media_type</span><span class="param-type">string</span><span class="badge-required">required for base64</span></div>
+                      <div class="param-desc">Image MIME type. Supported: <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/jpeg</code>, <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/png</code>, <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/gif</code>, <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">image/webp</code>.</div>
+                    </div>
+                    <div class="param-item">
+                      <div class="param-row"><span class="param-name">data</span><span class="param-type">string</span><span class="badge-required">required for base64</span></div>
+                      <div class="param-desc">Base64-encoded image string (without the Data URI prefix).</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- routing note -->
+                <div class="info-box" style="margin-top:12px;font-size:12px">
+                  <strong>Routing note:</strong> During decoding the gateway automatically detects whether messages contain image blocks (by looking for <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"image"</code>-type blocks) and sets <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">HasVision = true</code> in the routing context. The scheduler only dispatches vision-containing requests to providers that declare the <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">vision</code> capability — no manual specification is needed from the client.
+                </div>
+
+                <!-- multimodal request example -->
+                <div style="margin-top:12px">
+                  <div style="font-size:12px;font-weight:600;color:#374151;margin-bottom:6px">Multimodal Request Example (Anthropic Protocol)</div>
+                  <pre style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:12px;font-size:12px;line-height:1.6;overflow-x:auto;color:#374151"><code>{
+  "model": "claude-sonnet-4-6",
+  "max_tokens": 1024,
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Please describe the contents of this image"
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "/9j/4AAQSkZJRgABAQEA..."
+          }
+        }
+      ]
+    }
+  ]
+}</code></pre>
+                </div>
+
+              </div>
+            </div>
+            <div class="param-item">
+              <div class="param-row"><span class="param-name" style="color:#7c3aed">tool_use block</span><span class="param-type">object</span></div>
+              <div class="param-desc">Tool call block placed in the assistant message content, corresponding to the model's request to invoke a tool.</div>
+              <button class="child-toggle" onclick="toggleChild(this)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Show child attributes</button>
+              <div class="child-params">
+                <div class="param-item"><div class="param-row"><span class="param-name">type</span><span class="param-type">string</span></div><div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool_use</code>.</div></div>
+                <div class="param-item"><div class="param-row"><span class="param-name">id</span><span class="param-type">string</span></div><div class="param-desc">Unique tool call ID in <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">toulu_xxx</code> format. Must be echoed back in the tool_result block's <code>tool_use_id</code>.</div></div>
+                <div class="param-item"><div class="param-row"><span class="param-name">name</span><span class="param-type">string</span></div><div class="param-desc">The name of the function being called.</div></div>
+                <div class="param-item"><div class="param-row"><span class="param-name">input</span><span class="param-type">object</span></div><div class="param-desc">Tool call input arguments as a parsed JSON object (unlike OpenAI's JSON string).</div></div>
+              </div>
+            </div>
+            <div class="param-item">
+              <div class="param-row"><span class="param-name" style="color:#7c3aed">tool_result block</span><span class="param-type">object</span></div>
+              <div class="param-desc">Tool execution result block placed in a user message content array, immediately following the assistant message that contained the tool_use block.</div>
+              <button class="child-toggle" onclick="toggleChild(this)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Show child attributes</button>
+              <div class="child-params">
+                <div class="param-item"><div class="param-row"><span class="param-name">type</span><span class="param-type">string</span></div><div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool_result</code>.</div></div>
+                <div class="param-item"><div class="param-row"><span class="param-name">tool_use_id</span><span class="param-type">string</span></div><div class="param-desc">The ID of the corresponding tool_use block.</div></div>
+                <div class="param-item"><div class="param-row"><span class="param-name">content</span><span class="param-type">string / object[]</span></div><div class="param-desc">Tool execution result — a string or an array of text/image blocks.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">max_tokens</span>
+        <span class="param-type">integer</span>
+        <span class="badge-required">required</span>
+      </div>
+      <div class="param-desc">Maximum number of output tokens. <strong>Required field</strong>, consistent with the native Anthropic API. If missing, the gateway returns 400 <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">missing_param</code>. We recommend specifying this explicitly in production to avoid unexpectedly long (and costly) model outputs.</div>
+      <div class="param-example">Example: <code>1024</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">system</span>
+        <span class="param-type">string / array</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">System prompt. A string or content block array (supports <code>cache_control</code> for granular prompt caching).</div>
+      <div class="param-example">Example: <code>"You are a helpful assistant"</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">stream</span>
+        <span class="param-type">boolean</span>
+        <span class="badge-optional">optional</span>
+        <span class="badge-default">default: false</span>
+      </div>
+      <div class="param-desc">Enable SSE streaming output in Anthropic SSE event format.</div>
+      <div class="param-example">Example: <code>false</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">temperature</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Randomness control. Range [0, 1] (Anthropic range, different from OpenAI's [0, 2]).</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">top_p</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Nucleus sampling parameter. We recommend setting only one of temperature or top_p.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">top_k</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Top-K sampling; samples only from the K highest-probability tokens at each step. Natively supported by Anthropic.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">stop_sequences</span>
+        <span class="param-type">string[]</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">List of stop sequences. The model stops generating upon encountering any sequence; the returned content does not include the stop sequence.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tools</span>
+        <span class="param-type">object[]</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Tool list. Accepts either native Anthropic format (<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">name + description + input_schema</code>) or OpenAI function format (<code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">type + function</code>); the gateway normalizes automatically.</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">name</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+          <div class="param-desc">Tool name.</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">description</span><span class="param-type">string</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">Description of the tool's purpose.</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">input_schema</span><span class="param-type">object</span><span class="badge-optional">optional</span></div>
+          <div class="param-desc">Input parameter definition in JSON Schema format (Anthropic native format).</div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tool_choice</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Tool call control. Anthropic format: <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"auto"}</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"any"}</code> (must call a tool) / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"tool","name":"fn"}</code> (call a specific function).</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">thinking</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Extended Thinking configuration for models that advertise compatible reasoning support in the live catalog.</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">type</span><span class="param-type">string</span><span class="badge-required">required</span></div>
+          <div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"enabled"</code>.</div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">budget_tokens</span><span class="param-type">integer</span><span class="badge-required">required</span></div>
+          <div class="param-desc">Reasoning token limit. Range: 1024 ≤ x ≤ 100000 (and must be less than max_tokens).</div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">output_config</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Structured output control requiring the model to strictly follow a specified JSON Schema. Accepts both native Anthropic format and OpenAI <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">response_format</code> format; the gateway converts automatically before forwarding to the upstream.</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name" style="color:#7c3aed">Anthropic native format</span><span class="param-type">object</span></div>
+          <div class="param-desc">Use Anthropic's <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">output_config</code> format directly; forwarded as-is:</div>
+          <div class="param-example">Example: <code>{"format": {"type": "json_schema", "schema": {"type": "object", "properties": {"name": {"type": "string"}}}}}</code></div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name" style="color:#7c3aed">OpenAI json_schema format</span><span class="param-type">object</span></div>
+          <div class="param-desc">Compatible with OpenAI <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">response_format</code> syntax; the gateway converts to Anthropic format automatically:</div>
+          <div class="param-example">Example: <code>{"type": "json_schema", "json_schema": {"name": "result", "schema": {"type": "object", "properties": {"answer": {"type": "string"}}}}}</code></div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name" style="color:#7c3aed">OpenAI json_object format</span><span class="param-type">object</span></div>
+          <div class="param-desc">Relaxed JSON mode — does not constrain specific fields. The gateway converts to a json_schema allowing any additional properties:</div>
+          <div class="param-example">Example: <code>{"type": "json_object"}</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Response fields -->
+  <p class="response-section-title">Response</p>
+  <div class="body-header"><span class="body-label">200</span><span class="body-type">application/json</span></div>
+  <div class="param-list response-fields">
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">id</span><span class="param-type">string</span></div>
+      <div class="param-desc">Unique message ID in <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">msg_xxx</code> format.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">type</span><span class="param-type">string</span></div>
+      <div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">message</code>.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">role</span><span class="param-type">string</span></div>
+      <div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">assistant</code>.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">model</span><span class="param-type">string</span></div>
+      <div class="param-desc">The model ID actually routed to, returned in bare-name format (e.g. <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">claude-sonnet-4-6</code>), without a provider prefix.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">content</span><span class="param-type">object[]</span></div>
+      <div class="param-desc">List of response content blocks. Includes three block types: text, tool_use (tool call), and thinking (extended reasoning).</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item"><div class="param-row"><span class="param-name" style="color:#7c3aed">text block</span></div><div class="param-desc"><code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"text","text":"..."}</code> — model-generated text content; always returned for normal conversations.</div></div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name" style="color:#7c3aed">tool_use block</span></div>
+          <div class="param-desc">Tool call block; present when <code>stop_reason</code> is <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool_use</code>.</div>
+          <button class="child-toggle" onclick="toggleChild(this)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Show child attributes</button>
+          <div class="child-params">
+            <div class="param-item"><div class="param-row"><span class="param-name">type</span><span class="param-type">string</span></div><div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool_use</code>.</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">id</span><span class="param-type">string</span></div><div class="param-desc">Unique tool call ID in <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">toulu_xxx</code> format. Must be echoed back in the next request's tool_result block <code>tool_use_id</code>.</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">name</span><span class="param-type">string</span></div><div class="param-desc">The name of the function being called.</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">input</span><span class="param-type">object</span></div><div class="param-desc">Tool call input arguments as a parsed JSON object.</div></div>
+          </div>
+        </div>
+        <div class="param-item">
+          <div class="param-row"><span class="param-name" style="color:#7c3aed">thinking block</span></div>
+          <div class="param-desc">Extended thinking block; only returned when the request sets <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">thinking.type: "enabled"</code>.</div>
+          <button class="child-toggle" onclick="toggleChild(this)"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Show child attributes</button>
+          <div class="child-params">
+            <div class="param-item"><div class="param-row"><span class="param-name">type</span><span class="param-type">string</span></div><div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">thinking</code>.</div></div>
+            <div class="param-item"><div class="param-row"><span class="param-name">thinking</span><span class="param-type">string</span></div><div class="param-desc">The model's chain-of-thought text.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">stop_reason</span><span class="param-type">enum&lt;string&gt;</span></div>
+      <div class="param-desc">Stop reason: <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">end_turn</code> (normal completion) / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">max_tokens</code> (reached max_tokens) / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">tool_use</code> (model requested a tool call) / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">stop_sequence</code> (stop sequence matched).</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">stop_sequence</span><span class="param-type">string</span><span class="badge-optional">conditional</span></div>
+      <div class="param-desc">The sequence string that triggered the stop. Set when <code>stop_reason</code> is <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">stop_sequence</code>; returns <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">null</code> otherwise.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">usage</span><span class="param-type">object</span></div>
+      <div class="param-desc">Token usage statistics.</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item"><div class="param-row"><span class="param-name">input_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Number of input tokens.</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">output_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Number of output tokens (including thinking tokens).</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">cache_creation_input_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Tokens consumed writing to the prompt cache (cache writes incur an additional rate).</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">cache_read_input_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Tokens saved by reading from the prompt cache; used for billing reconciliation.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Responses API -->
+<section class="section" id="responses" data-section="responses">
+  <div class="breadcrumb">Text APIs</div>
+  <h1 class="endpoint-title">Responses API</h1>
+  <p class="endpoint-subtitle">OpenAI Responses API-compatible endpoint. Supports stateful multi-turn conversations and built-in tools. An evolution of Chat Completions.</p>
+  <div class="method-path">
+    <span class="method-badge mb-post">POST</span>
+    <span class="endpoint-url">/responses</span>
+  </div>
+
+  <div class="body-header">
+    <span class="body-label">Body</span>
+    <span class="body-type">application/json</span>
+  </div>
+
+  <div class="param-list">
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">model</span>
+        <span class="param-type">string</span>
+        <span class="badge-required">required</span>
+      </div>
+      <div class="param-desc">Model ID in bare-name format, e.g. <code style="font-family:monospace;background:#dbeafe;padding:1px 5px;border-radius:3px;font-size:12px">gpt-5.5</code>. Also accepts <code style="font-family:monospace;background:#dbeafe;padding:1px 5px;border-radius:3px;font-size:12px">provider/model-name</code> format; both are recognized.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">input</span>
+        <span class="param-type">string / array</span>
+        <span class="badge-required">required</span>
+      </div>
+      <div class="param-desc">Conversation input. A string for single-turn or a messages array for multi-turn. The array format is identical to Chat Completions messages.</div>
+      <div class="param-example">Example: <code>"Explain quantum entanglement"</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">max_output_tokens</span>
+        <span class="param-type">integer</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Maximum output token count, equivalent to Chat Completions <code>max_tokens</code>.</div>
+      <div class="param-example">Example: <code>2048</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">reasoning</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Reasoning control for o1/o3 and other reasoning models.</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item">
+          <div class="param-row"><span class="param-name">effort</span><span class="param-type">enum&lt;string&gt;</span><span class="badge-required">required</span></div>
+          <div class="param-desc">Reasoning intensity: <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">low</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">medium</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">high</code>. Higher values improve reasoning quality but increase latency.</div>
+        </div>
+      </div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">stream</span>
+        <span class="param-type">boolean</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Enable SSE streaming output in Responses API SSE event format.</div>
+      <div class="param-example">Example: <code>false</code></div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">previous_response_id</span>
+        <span class="param-type">string</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">The ID of the previous response, used for stateful multi-turn conversation tracking. In gateway compatible mode this field is forwarded as-is; state is maintained by the upstream model.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">temperature</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Randomness control. Range [0, 2].</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">top_p</span>
+        <span class="param-type">number&lt;float&gt;</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Nucleus sampling parameter. We recommend setting only one of temperature or top_p.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tools</span>
+        <span class="param-type">object[]</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Tool list in the same format as Chat Completions tools (function + parameters).</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tool_choice</span>
+        <span class="param-type">string / object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">Tool call control: <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"auto"</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"required"</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">{"type":"function","name":"fn"}</code>.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">metadata</span>
+        <span class="param-type">object</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">User-defined key-value pairs forwarded to observability events for cost-center and business-dimension analysis.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row">
+        <span class="param-name">tags</span>
+        <span class="param-type">string[]</span>
+        <span class="badge-optional">optional</span>
+      </div>
+      <div class="param-desc">User-defined tag list forwarded to observability events. Complements metadata for aggregated analysis.</div>
+    </div>
+  </div>
+
+  <!-- Response fields -->
+  <p class="response-section-title">Response</p>
+  <div class="body-header"><span class="body-label">200</span><span class="body-type">application/json</span></div>
+  <div class="param-list response-fields">
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">id</span><span class="param-type">string</span></div>
+      <div class="param-desc">Unique response ID in <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">resp_xxx</code> format. Can be used as <code>previous_response_id</code> in the next request.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">object</span><span class="param-type">string</span></div>
+      <div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">response</code>.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">created_at</span><span class="param-type">integer</span></div>
+      <div class="param-desc">Unix timestamp (seconds) when the response was created.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">status</span><span class="param-type">enum&lt;string&gt;</span></div>
+      <div class="param-desc">Response status: <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">completed</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">failed</code> / <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">cancelled</code>.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">model</span><span class="param-type">string</span></div>
+      <div class="param-desc">The model ID actually routed to.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">output</span><span class="param-type">object[]</span></div>
+      <div class="param-desc">List of output items. Each message-type output item contains a <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">content</code> array, where <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">output_text</code>-type blocks carry the generated text.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">output_text</span><span class="param-type">string</span></div>
+      <div class="param-desc">Convenience accessor for plain text output, equivalent to <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">output[0].content[0].text</code>.</div>
+    </div>
+    <div class="param-item">
+      <div class="param-row"><span class="param-name">usage</span><span class="param-type">object</span></div>
+      <div class="param-desc">Token usage statistics.</div>
+      <button class="child-toggle" onclick="toggleChild(this)">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Show child attributes
+      </button>
+      <div class="child-params">
+        <div class="param-item"><div class="param-row"><span class="param-name">input_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Number of input tokens.</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">output_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Number of output tokens.</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">total_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Total token count (input + output).</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">input_tokens_details.cached_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Number of input tokens that hit the prompt cache; used for cache savings reconciliation.</div></div>
+        <div class="param-item"><div class="param-row"><span class="param-name">output_tokens_details.reasoning_tokens</span><span class="param-type">integer</span></div><div class="param-desc">Tokens consumed by the chain-of-thought in the output (reasoning models only; 0 for non-reasoning models).</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Models -->
+<section class="section" id="models" data-section="models">
+  <div class="breadcrumb">Text APIs</div>
+  <h1 class="endpoint-title">List Models</h1>
+  <p class="endpoint-subtitle">Retrieve all models currently available on the platform, including routing metadata and capability tags.</p>
+  <div class="method-path">
+    <span class="method-badge mb-get">GET</span>
+    <span class="endpoint-url">/models</span>
+  </div>
+  <p class="response-section-title">Response</p>
+  <div class="body-header"><span class="body-label">200</span><span class="body-type">application/json</span></div>
+  <div class="param-list response-fields">
+    <div class="param-item"><div class="param-row"><span class="param-name">object</span><span class="param-type">string</span></div><div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"list"</code>.</div></div>
+    <div class="param-item"><div class="param-row"><span class="param-name">data[].id</span><span class="param-type">string</span></div><div class="param-desc">Model ID in bare model-name format (e.g. <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">gpt-5.5</code>, <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">claude-sonnet-4-6</code>), without provider prefix.</div></div>
+    <div class="param-item"><div class="param-row"><span class="param-name">data[].object</span><span class="param-type">string</span></div><div class="param-desc">Fixed value <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">"model"</code>.</div></div>
+    <div class="param-item"><div class="param-row"><span class="param-name">data[].created</span><span class="param-type">integer</span></div><div class="param-desc">Creation timestamp; currently always returns <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">0</code>.</div></div>
+    <div class="param-item"><div class="param-row"><span class="param-name">data[].owned_by</span><span class="param-type">string</span></div><div class="param-desc">Owning provider ID.</div></div>
+    <div class="param-item"><div class="param-row"><span class="param-name">data[].capabilities</span><span class="param-type">string[]</span></div><div class="param-desc">Capability tags, e.g. <code style="font-family:monospace;background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:12px">["chat","tools","reasoning","caching","vision"]</code>.</div></div>
+    <div class="param-item"><div class="param-row"><span class="param-name">data[].context_window</span><span class="param-type">integer</span><span class="badge-optional">optional</span></div><div class="param-desc">Model context window size in tokens. Not returned for all models.</div></div>
+    <div class="param-item"><div class="param-row"><span class="param-name">data[].max_output_tokens</span><span class="param-type">integer</span><span class="badge-optional">optional</span></div><div class="param-desc">Maximum output tokens per request. Not returned for all models.</div></div>
+  </div>
+</section>
+
+<!-- Errors -->
+<section class="section" id="errors" data-section="errors">
+  <div class="breadcrumb">Reference</div>
+  <h1 class="endpoint-title">Error Codes</h1>
+  <p class="endpoint-subtitle">All error responses use a unified JSON format: <code style="font-family:monospace;background:#f3f4f6;padding:2px 6px;border-radius:3px;font-size:12px">{"error":{"message":"...","type":"...","code":"...","request_id":"..."}}</code>. Some 4xx/5xx errors (such as upstream timeouts and unsupported capabilities) include an additional <code style="font-family:monospace;background:#f3f4f6;padding:2px 6px;border-radius:3px;font-size:12px">metadata</code> object containing diagnostic fields such as <code style="font-family:monospace;background:#f3f4f6;padding:2px 6px;border-radius:3px;font-size:12px">request_id</code>. <code style="font-family:monospace;background:#f3f4f6;padding:2px 6px;border-radius:3px;font-size:12px">missing_param</code> and <code style="font-family:monospace;background:#f3f4f6;padding:2px 6px;border-radius:3px;font-size:12px">model_not_found</code> errors also include a <code style="font-family:monospace;background:#f3f4f6;padding:2px 6px;border-radius:3px;font-size:12px">param</code> field identifying the specific field name.</p>
+  <table class="error-table">
+    <tr><th>HTTP</th><th>code</th><th>type</th><th>Meaning &amp; Resolution</th></tr>
+    <tr><td><span class="http-badge http-4xx">400</span></td><td><code>invalid_request</code></td><td>invalid_request_error</td><td>Request body JSON is malformed. Check Content-Type and JSON syntax.</td></tr>
+    <tr><td><span class="http-badge http-4xx">400</span></td><td><code>missing_param</code></td><td>invalid_request_error</td><td>A required field is missing (model / messages / max_tokens / input). The <code>param</code> field identifies the missing item.</td></tr>
+    <tr><td><span class="http-badge http-4xx">400</span></td><td><code>invalid_param</code></td><td>invalid_request_error</td><td>A parameter value is invalid, e.g. messages is an empty array or input has an incorrect type.</td></tr>
+    <tr><td><span class="http-badge http-4xx">400</span></td><td><code>model_not_found</code></td><td>invalid_request_error</td><td>The model ID does not exist. Call GET /models to confirm available models. Response includes <code>param: "model"</code>.</td></tr>
+    <tr><td><span class="http-badge http-4xx">400</span></td><td><code>upstream_client_error</code></td><td>upstream_error</td><td>The forwarded request was rejected by the upstream provider with a 4xx (e.g. parameter format issue). Check your request parameters and retry. Response includes a <code>metadata</code> object.</td></tr>
+    <tr><td><span class="http-badge http-4xx">401</span></td><td><code>missing_api_key</code></td><td>authentication_error</td><td>No Authorization header provided. Format: <code>Bearer tk-xxx</code>.</td></tr>
+    <tr><td><span class="http-badge http-4xx">401</span></td><td><code>invalid_api_key</code></td><td>authentication_error</td><td>API Key is invalid or does not exist. Check the <code>tk-</code> prefix and the key status in the console.</td></tr>
+    <tr><td><span class="http-badge http-4xx">401</span></td><td><code>api_key_expired</code></td><td>authentication_error</td><td>The key has expired. Extend the validity period or create a new key in the console.</td></tr>
+    <tr><td><span class="http-badge http-4xx">401</span></td><td><code>api_key_revoked</code></td><td>authentication_error</td><td>The key has been revoked. Create a new key in the console.</td></tr>
+    <tr><td><span class="http-badge http-4xx">402</span></td><td><code>insufficient_balance</code></td><td>billing_error</td><td>Account balance is exhausted. Top up in the console to continue.</td></tr>
+    <tr><td><span class="http-badge http-4xx">403</span></td><td><code>key_suspended</code></td><td>permission_denied</td><td>The API Key has been suspended. Contact your administrator or check the key status in the console.</td></tr>
+    <tr><td><span class="http-badge http-4xx">403</span></td><td><code>model_not_allowed</code></td><td>permission_denied</td><td>This key does not have permission to access the specified model. Adjust the <code>allowed_models</code> configuration.</td></tr>
+    <tr><td><span class="http-badge http-4xx">403</span></td><td><code>ip_blocked</code></td><td>permission_denied</td><td>The request IP is on the blocklist or not on the allowlist. Check the key's IP configuration.</td></tr>
+    <tr><td><span class="http-badge http-4xx">404</span></td><td><code>not_found</code></td><td>invalid_request_error</td><td>The request path does not exist. Verify the URL and refer to the supported endpoint list.</td></tr>
+    <tr><td><span class="http-badge http-4xx">405</span></td><td><code>method_not_allowed</code></td><td>invalid_request_error</td><td>Incorrect HTTP method (e.g. using GET to call a POST endpoint). Check the request method.</td></tr>
+    <tr><td><span class="http-badge http-4xx">409</span></td><td><code>idempotency_conflict</code></td><td>conflict_error</td><td>The same Idempotency-Key was used with a different request body. Retry with a new idempotency key.</td></tr>
+    <tr><td><span class="http-badge http-4xx">413</span></td><td><code>payload_too_large</code></td><td>invalid_request_error</td><td>Request body exceeds the maximum size limit. Reduce message content or image size.</td></tr>
+    <tr><td><span class="http-badge http-4xx">422</span></td><td><code>context_length_exceeded</code></td><td>invalid_request_error</td><td>Input + output exceeds the model's context window. Shorten the message history.</td></tr>
+    <tr><td><span class="http-badge http-4xx">422</span></td><td><code>unsupported_param</code></td><td>invalid_request_error</td><td>A parameter is not supported by the target provider. Remove the field or switch to a compatible model.</td></tr>
+    <tr><td><span class="http-badge http-4xx">422</span></td><td><code>capability_not_supported</code></td><td>invalid_request_error</td><td>The requested capability (e.g. vision, tool use) is not supported by the target model. Switch to a model that declares the required capability. Response includes a <code>metadata</code> object.</td></tr>
+    <tr><td><span class="http-badge http-4xx">429</span></td><td><code>rpm_exceeded</code></td><td>rate_limit_error</td><td>Requests per minute limit exceeded. Check the Retry-After header and retry with exponential backoff.</td></tr>
+    <tr><td><span class="http-badge http-4xx">429</span></td><td><code>tpm_exceeded</code></td><td>rate_limit_error</td><td>Tokens per minute limit exceeded. Reduce request frequency or token usage per request.</td></tr>
+    <tr><td><span class="http-badge http-4xx">429</span></td><td><code>concurrency_exceeded</code></td><td>rate_limit_error</td><td>Concurrent connection limit exceeded. Reduce the number of simultaneous requests.</td></tr>
+    <tr><td><span class="http-badge http-4xx">429</span></td><td><code>quota_exceeded</code></td><td>rate_limit_error</td><td>Token quota is exhausted. Top up in the console or wait for quota reset.</td></tr>
+    <tr><td><span class="http-badge http-4xx">429</span></td><td><code>tenant_rate_limit_exceeded</code></td><td>rate_limit_error</td><td>Tenant-level request rate limit exceeded. Reduce call frequency.</td></tr>
+    <tr><td><span class="http-badge http-5xx">500</span></td><td><code>internal_error</code></td><td>gateway_error</td><td>Internal gateway error. Retry and provide the request_id when contacting technical support.</td></tr>
+    <tr><td><span class="http-badge http-5xx">502</span></td><td><code>upstream_unavailable</code></td><td>server_error</td><td>Upstream provider is unavailable. The gateway has attempted automatic fallback; if still failing, retry later. Response includes a <code>metadata</code> object.</td></tr>
+    <tr><td><span class="http-badge http-5xx">502</span></td><td><code>response_transform_failed</code></td><td>server_error</td><td>Upstream response format is unexpected and could not be parsed. Retry later or contact support.</td></tr>
+    <tr><td><span class="http-badge http-5xx">503</span></td><td><code>overloaded</code></td><td>gateway_error</td><td>Gateway is overloaded. Retry later with exponential backoff.</td></tr>
+    <tr><td><span class="http-badge http-5xx">503</span></td><td><code>upstream_error</code></td><td>upstream_error</td><td>Upstream returned a generic error that the gateway could not classify more specifically. Retry later. Response includes a <code>metadata</code> object.</td></tr>
+    <tr><td><span class="http-badge http-5xx">503</span></td><td><code>provider_circuit_open</code></td><td>upstream_error</td><td>Provider circuit breaker is open (sustained recent failures). The request is fast-rejected. Retry later or switch to a different model.</td></tr>
+    <tr><td><span class="http-badge http-5xx">504</span></td><td><code>upstream_timeout</code></td><td>upstream_error</td><td>Upstream request timed out. Retry or reduce max_tokens to shorten generation.</td></tr>
+    <tr><td><span class="http-badge http-5xx">504</span></td><td><code>upstream_ttfb_timeout</code></td><td>upstream_error</td><td>Streaming first-token timeout. Retry or switch to a faster provider.</td></tr>
+    <tr><td><span class="http-badge http-5xx">504</span></td><td><code>upstream_stream_timeout</code></td><td>upstream_error</td><td>Mid-stream timeout. Retry or reduce the output length.</td></tr>
+  </table>
+</section>
+
+<!-- Bottom prev/next navigation -->
+<div class="section-footer" id="sectionFooter">
+  <button class="sec-nav-btn hidden" id="secNavPrev"></button>
+  <button class="sec-nav-btn hidden" id="secNavNext"></button>
+</div>
+
+</main>
+
+<!-- ═══ Right Code Panel ═══ -->
+<aside class="code-panel" id="codePanel">
+
+  <!-- Request block -->
+  <div class="cp-request" id="cpRequest">
+    <div class="cp-header">
+      <div class="cp-lang-tabs" id="langTabs">
+        <button class="cp-lang-btn active" onclick="switchLang('curl',this)">cURL</button>
+        <button class="cp-lang-btn" onclick="switchLang('js',this)">JavaScript</button>
+        <button class="cp-lang-btn" onclick="switchLang('python',this)">Python</button>
+      </div>
+      <div class="cp-actions">
+        <button class="cp-copy" onclick="copyRequest()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+    <!-- Stream mode toggle bar (shown only for sections that support streaming) -->
+    <div class="cp-mode-bar hidden" id="cpModeBar">
+      <span class="cp-mode-label">Output Mode</span>
+      <div class="cp-mode-tabs">
+        <button class="cp-mode-btn active" id="modeDefault" onclick="switchStreamMode('default',this)">Default</button>
+        <button class="cp-mode-btn stream-btn" id="modeStream" onclick="switchStreamMode('stream',this)">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Streaming
+        </button>
+      </div>
+    </div>
+    <div class="cp-code-body" id="cpCodeBody">
+      <!-- injected by JS -->
+    </div>
+  </div>
+
+  <div class="cp-divider"></div>
+
+  <!-- Response block -->
+  <div class="cp-response" id="cpResponse">
+    <div class="cp-res-header">
+      <select id="statusSelect" class="cp-status-select c2xx" onchange="switchStatus(this.value)">
+        <option value="200">● 200</option>
+        <option value="400">● 400</option>
+        <option value="401">● 401</option>
+        <option value="402">● 402</option>
+        <option value="403">● 403</option>
+        <option value="404">● 404</option>
+        <option value="405">● 405</option>
+        <option value="409">● 409</option>
+        <option value="413">● 413</option>
+        <option value="422">● 422</option>
+        <option value="429">● 429</option>
+        <option value="500">● 500</option>
+        <option value="502">● 502</option>
+        <option value="503">● 503</option>
+        <option value="504">● 504</option>
+      </select>
+      <div class="cp-actions">
+        <button class="cp-copy" onclick="copyResponse()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+    <div class="cp-res-body" id="cpResBody">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</aside>
+
+<script>
+// ─── Standard error responses shared across all sections ─────────────────────
+const STD = {
+  r400: `{
+  "error": {
+    "message": "model is required",
+    "type": "invalid_request_error",
+    "code": "missing_param",
+    "param": "model",
+    "request_id": "req-abc123"
+  }
+}`,
+  r401: `{
+  "error": {
+    "message": "invalid api key",
+    "type": "authentication_error",
+    "code": "invalid_api_key",
+    "request_id": "req-abc123"
+  }
+}`,
+  r402: `{
+  "error": {
+    "message": "Insufficient balance — please top up to continue",
+    "type": "billing_error",
+    "code": "insufficient_balance",
+    "request_id": "req-abc123"
+  }
+}`,
+  r403: `{
+  "error": {
+    "message": "API key is suspended",
+    "type": "permission_denied",
+    "code": "key_suspended",
+    "request_id": "req-abc123"
+  }
+}`,
+  r404: `{
+  "error": {
+    "message": "Endpoint not found",
+    "type": "invalid_request_error",
+    "code": "not_found",
+    "request_id": "req-abc123"
+  }
+}`,
+  r405: `{
+  "error": {
+    "message": "Method not allowed",
+    "type": "invalid_request_error",
+    "code": "method_not_allowed",
+    "request_id": "req-abc123"
+  }
+}`,
+  r409: `{
+  "error": {
+    "message": "Idempotency key reused with different request body",
+    "type": "conflict_error",
+    "code": "idempotency_conflict",
+    "request_id": "req-abc123"
+  }
+}`,
+  r413: `{
+  "error": {
+    "message": "Request body exceeds maximum allowed size",
+    "type": "invalid_request_error",
+    "code": "payload_too_large",
+    "request_id": "req-abc123"
+  }
+}`,
+  r422: `{
+  "error": {
+    "message": "this model's maximum context length is 128000 tokens. your request uses 130000 tokens",
+    "type": "invalid_request_error",
+    "code": "context_length_exceeded",
+    "request_id": "req-abc123"
+  }
+}`,
+  r429: `{
+  "error": {
+    "message": "rate limit exceeded: 60 RPM. retry after 1s",
+    "type": "rate_limit_error",
+    "code": "rpm_exceeded",
+    "retry_after": 1,
+    "request_id": "req-abc123"
+  }
+}`,
+  r500: `{
+  "error": {
+    "message": "An internal error occurred",
+    "type": "gateway_error",
+    "code": "internal_error",
+    "request_id": "req-xyz789"
+  }
+}`,
+  r502: `{
+  "error": {
+    "message": "Upstream provider is unavailable",
+    "type": "server_error",
+    "code": "upstream_unavailable",
+    "request_id": "req-xyz789",
+    "metadata": {
+      "request_id": "req-xyz789"
+    }
+  }
+}`,
+  r503: `{
+  "error": {
+    "message": "Server is overloaded, please retry later",
+    "type": "gateway_error",
+    "code": "overloaded",
+    "request_id": "req-xyz789"
+  }
+}`,
+  r504: `{
+  "error": {
+    "message": "Request to upstream timed out",
+    "type": "upstream_error",
+    "code": "upstream_timeout",
+    "request_id": "req-xyz789"
+  }
+}`
+};
+
+// ─── Data ───────────────────────────────────────────────────────────────────
+const DATA = {
+  intro: {
+    curl: `curl https://api.raytone.ai/v1/models \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY"`,
+    js: `import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: 'tk-YOUR_API_KEY',
+  baseURL: 'https://api.raytone.ai/v1',
+});
+
+const models = await client.models.list();
+console.log(models.data);`,
+    python: `import openai
+
+client = openai.OpenAI(
+    api_key="tk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai/v1"
+)
+models = client.models.list()
+for m in models.data:
+    print(m.id)`,
+    r200: `{
+  "object": "list",
+  "data": [
+    {
+      "id": "deepseek-v4-pro",
+      "object": "model",
+      "owned_by": "deepseek",
+      "capabilities": ["streaming", "function_calling"],
+      "context_window": 65536,
+      "max_output_tokens": 8192
+    }
+  ]
+}`,
+    ...STD
+  },
+  'chat-completions': {
+    curl: `curl --request POST \\
+  --url https://api.raytone.ai/v1/chat/completions \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY" \\
+  -d '{
+    "model": "glm-5",
+    "messages": [
+      {"role": "system", "content": "You are a helpful assistant"},
+      {"role": "user", "content": "Hello, please introduce yourself"}
+    ]
+  }'`,
+    stream_curl: `curl --request POST \\
+  --url https://api.raytone.ai/v1/chat/completions \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY" \\
+  -d '{
+    "model": "glm-5",
+    "messages": [
+      {"role": "system", "content": "You are a helpful assistant"},
+      {"role": "user", "content": "Write a poem about autumn"}
+    ],
+    "stream": true,
+    "stream_options": {"include_usage": true}
+  }'`,
+    js: `import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: 'tk-YOUR_API_KEY',
+  baseURL: 'https://api.raytone.ai/v1',
+});
+
+const response = await client.chat.completions.create({
+  model: 'glm-5',
+  messages: [
+    { role: 'system', content: 'You are a helpful assistant' },
+    { role: 'user', content: 'Hello, please introduce yourself' },
+  ],
+});
+console.log(response.choices[0].message.content);`,
+    stream_js: `import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: 'tk-YOUR_API_KEY',
+  baseURL: 'https://api.raytone.ai/v1',
+});
+
+const stream = await client.chat.completions.create({
+  model: 'glm-5',
+  messages: [
+    { role: 'system', content: 'You are a helpful assistant' },
+    { role: 'user', content: 'Write a poem about autumn' },
+  ],
+  stream: true,
+  stream_options: { include_usage: true },
+});
+
+for await (const chunk of stream) {
+  const delta = chunk.choices[0]?.delta?.content;
+  if (delta) process.stdout.write(delta);
+  // Last chunk contains usage
+  if (chunk.usage) console.log('\\nUsage:', chunk.usage);
+}`,
+    python: `import openai
+
+client = openai.OpenAI(
+    api_key="tk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai/v1"
+)
+
+response = client.chat.completions.create(
+    model="glm-5",
+    messages=[
+        {"role": "system", "content": "You are a helpful assistant"},
+        {"role": "user", "content": "Hello, please introduce yourself"},
+    ]
+)
+print(response.choices[0].message.content)`,
+    stream_python: `import openai
+
+client = openai.OpenAI(
+    api_key="tk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai/v1"
+)
+
+with client.chat.completions.create(
+    model="glm-5",
+    messages=[
+        {"role": "system", "content": "You are a helpful assistant"},
+        {"role": "user", "content": "Write a poem about autumn"},
+    ],
+    stream=True,
+    stream_options={"include_usage": True}
+) as stream:
+    for chunk in stream:
+        delta = chunk.choices[0].delta.content or ""
+        print(delta, end="", flush=True)
+        if chunk.usage:
+            print(f"\\nUsage: {chunk.usage}")`,
+    r200: `{
+  "id": "019bdaa55225ef854b320e9b838f77ce",
+  "object": "chat.completion",
+  "created": 1768899826,
+  "model": "glm-5",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Hello! I'm GLM-5, a large language model developed by Zhipu AI...",
+        "reasoning_content": "..."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 15,
+    "completion_tokens": 1540,
+    "total_tokens": 1555,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1190
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}`,
+    stream_r200: `data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","model":"glm-5","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","model":"glm-5","choices":[{"index":0,"delta":{"content":"Autumn"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","model":"glm-5","choices":[{"index":0,"delta":{"content":" wind"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","model":"glm-5","choices":[{"index":0,"delta":{"content":" brings golden leaves drifting down..."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","model":"glm-5","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":20,"completion_tokens":48,"total_tokens":68,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":0}}}
+
+data: [DONE]`,
+    ...STD
+  },
+  responses: {
+    curl: `curl --request POST \\
+  --url https://api.raytone.ai/v1/responses \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY" \\
+  -d '{
+    "model": "gpt-5.5",
+    "input": "Explain quantum entanglement",
+    "reasoning": {"effort": "high"},
+    "max_output_tokens": 2048
+  }'`,
+    stream_curl: `curl --request POST \\
+  --url https://api.raytone.ai/v1/responses \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY" \\
+  -d '{
+    "model": "gpt-5.5",
+    "input": "Explain quantum entanglement",
+    "stream": true,
+    "max_output_tokens": 2048
+  }'`,
+    js: `const response = await client.responses.create({
+  model: 'gpt-5.5',
+  input: 'Explain quantum entanglement',
+  max_output_tokens: 2048,
+});
+console.log(response.output_text);`,
+    stream_js: `const stream = await client.responses.create({
+  model: 'gpt-5.5',
+  input: 'Explain quantum entanglement',
+  stream: true,
+  max_output_tokens: 2048,
+});
+for await (const event of stream) {
+  if (event.type === 'response.output_text.delta') {
+    process.stdout.write(event.delta);
+  }
+}`,
+    python: `from openai import OpenAI
+
+client = OpenAI(
+    api_key="tk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai/v1"
+)
+
+response = client.responses.create(
+    model="gpt-5.5",
+    input="Explain quantum entanglement",
+    max_output_tokens=2048
+)
+print(response.output_text)`,
+    stream_python: `from openai import OpenAI
+
+client = OpenAI(
+    api_key="tk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai/v1"
+)
+
+with client.responses.create(
+    model="gpt-5.5",
+    input="Explain quantum entanglement",
+    stream=True,
+    max_output_tokens=2048
+) as stream:
+    for event in stream:
+        if event.type == "response.output_text.delta":
+            print(event.delta, end="", flush=True)`,
+    r200: `{
+  "id": "resp_abc123",
+  "object": "response",
+  "created_at": 1699000000,
+  "status": "completed",
+  "model": "gpt-5.5",
+  "output": [{
+    "type": "message",
+    "id": "msg_001",
+    "status": "completed",
+    "role": "assistant",
+    "content": [{
+      "type": "output_text",
+      "text": "Quantum entanglement is a phenomenon in quantum mechanics..."
+    }]
+  }],
+  "output_text": "Quantum entanglement is a phenomenon in quantum mechanics...",
+  "usage": {
+    "input_tokens": 10,
+    "output_tokens": 256,
+    "total_tokens": 266,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens_details": {
+      "reasoning_tokens": 83
+    }
+  }
+}`,
+    stream_r200: `event: response.created
+data: {"type":"response.created","response":{"id":"resp_abc123","object":"response","status":"in_progress"}}
+
+event: response.output_item.added
+data: {"type":"response.output_item.added","item":{"type":"message","id":"msg_001","status":"in_progress","role":"assistant","content":[]}}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"output_index":0,"item_id":"msg_001","delta":"Quantum entanglement","logprobs":[],"sequence_number":4}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"output_index":0,"item_id":"msg_001","delta":" is a phenomenon in quantum mechanics...","logprobs":[],"sequence_number":5}
+
+event: response.output_text.done
+data: {"type":"response.output_text.done","content_index":0,"output_index":0,"item_id":"msg_001","text":"Quantum entanglement is a phenomenon in quantum mechanics...","logprobs":[],"sequence_number":6}
+
+event: response.completed
+data: {"type":"response.completed","response":{"id":"resp_abc123","object":"response","created_at":1699000000,"status":"completed","model":"gpt-5.5","output":[{"id":"msg_001","type":"message","status":"completed","role":"assistant","content":[{"type":"output_text","text":"Quantum entanglement is a phenomenon in quantum mechanics...","annotations":[]}]}],"usage":{"input_tokens":10,"output_tokens":256,"total_tokens":266,"input_tokens_details":{"cached_tokens":0},"output_tokens_details":{"reasoning_tokens":83}}}}
+
+data: [DONE]`,
+    ...STD
+  },
+  messages: {
+    curl: `curl --request POST \\
+  --url https://api.raytone.ai/v1/messages \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY" \\
+  -H "anthropic-version: 2023-06-01" \\
+  -d '{
+    "model": "claude-sonnet-4-6",
+    "max_tokens": 1024,
+    "system": "You are a helpful assistant",
+    "messages": [
+      {"role": "user", "content": "Hello"}
+    ]
+  }'`,
+    stream_curl: `curl --request POST \\
+  --url https://api.raytone.ai/v1/messages \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY" \\
+  -H "anthropic-version: 2023-06-01" \\
+  -d '{
+    "model": "claude-sonnet-4-6",
+    "max_tokens": 1024,
+    "stream": true,
+    "system": "You are a helpful assistant",
+    "messages": [
+      {"role": "user", "content": "Hello"}
+    ]
+  }'`,
+    js: `import Anthropic from '@anthropic-ai/sdk';
+
+const client = new Anthropic({
+  apiKey: 'tk-YOUR_API_KEY',
+  baseURL: 'https://api.raytone.ai',
+});
+
+const msg = await client.messages.create({
+  model: 'claude-sonnet-4-6',
+  max_tokens: 1024,
+  messages: [{ role: 'user', content: 'Hello' }],
+});
+console.log(msg.content[0].text);`,
+    stream_js: `import Anthropic from '@anthropic-ai/sdk';
+
+const client = new Anthropic({
+  apiKey: 'tk-YOUR_API_KEY',
+  baseURL: 'https://api.raytone.ai',
+});
+
+const stream = await client.messages.stream({
+  model: 'claude-sonnet-4-6',
+  max_tokens: 1024,
+  messages: [{ role: 'user', content: 'Hello' }],
+});
+
+for await (const event of stream) {
+  if (event.type === 'content_block_delta') {
+    process.stdout.write(event.delta.text || '');
+  }
+}
+const msg = await stream.finalMessage();
+console.log('\\nUsage:', msg.usage);`,
+    python: `import anthropic
+
+client = anthropic.Anthropic(
+    api_key="tk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai"
+)
+
+message = client.messages.create(
+    model="claude-sonnet-4-6",
+    max_tokens=1024,
+    system="You are a helpful assistant",
+    messages=[{"role": "user", "content": "Hello"}]
+)
+print(message.content[0].text)`,
+    stream_python: `import anthropic
+
+client = anthropic.Anthropic(
+    api_key="tk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai"
+)
+
+with client.messages.stream(
+    model="claude-sonnet-4-6",
+    max_tokens=1024,
+    system="You are a helpful assistant",
+    messages=[{"role": "user", "content": "Hello"}]
+) as stream:
+    for text in stream.text_stream:
+        print(text, end="", flush=True)
+    msg = stream.get_final_message()
+    print(f"\\nUsage: {msg.usage}")`,
+    r200: `{
+  "id": "msg_01XFDUDYJgAACzvnptvVoYEL",
+  "type": "message",
+  "role": "assistant",
+  "content": [{
+    "type": "text",
+    "text": "Hello! Nice to meet you. How can I help you today?"
+  }],
+  "model": "claude-sonnet-4-6",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 12,
+    "output_tokens": 24,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  }
+}`,
+    stream_r200: `event: message_start
+data: {"type":"message_start","message":{"id":"msg_01XFDUDY","type":"message","role":"assistant","content":[],"model":"claude-sonnet-4-6","stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":0,"output_tokens":0,"cache_creation_input_tokens":0,"cache_read_input_tokens":0}}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Hello!"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":" Nice to meet you. How can I help you today?"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"end_turn"},"usage":{"input_tokens":12,"output_tokens":24,"cache_creation_input_tokens":0,"cache_read_input_tokens":0}}
+
+event: message_stop
+data: {"type":"message_stop"}`,
+    ...STD
+  },
+  models: {
+    curl: `curl https://api.raytone.ai/v1/models \\
+  -H "Authorization: Bearer tk-YOUR_API_KEY"`,
+    js: `const models = await client.models.list();
+models.data.forEach(m => {
+  console.log(\`\${m.id} [\${m.owned_by}]\`);
+});`,
+    python: `models = client.models.list()
+for m in models.data:
+    print(f"{m.id} [{m.owned_by}]")`,
+    r200: `{
+  "object": "list",
+  "data": [
+    {
+      "id": "deepseek-v4-pro",
+      "object": "model",
+      "owned_by": "deepseek",
+      "capabilities": ["streaming", "function_calling"],
+      "context_window": 65536,
+      "max_output_tokens": 8192
+    },
+    {
+      "id": "gpt-5.5",
+      "object": "model",
+      "owned_by": "openai",
+      "capabilities": ["streaming", "function_calling", "vision"],
+      "context_window": 128000,
+      "max_output_tokens": 16384
+    }
+  ]
+}`,
+    ...STD
+  },
+  errors: {
+    curl: `# View full error response
+curl -i https://api.raytone.ai/v1/chat/completions \\
+  -H "Authorization: Bearer tk-INVALID" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "model": "deepseek-v4-pro",
+    "messages": [{"role": "user", "content": "Hello"}]
+  }'
+
+# Check Retry-After header (on 429)
+# HTTP/1.1 429 Too Many Requests
+# Retry-After: 30`,
+    js: `try {
+  const response = await client.chat.completions.create({
+    model: 'deepseek-v4-pro',
+    messages: [{ role: 'user', content: 'Hello' }],
+  });
+} catch (err) {
+  if (err.status === 429) {
+    const retryAfter = err.headers?.['retry-after'];
+    console.log(\`Rate limited, retry after \${retryAfter}s\`);
+  }
+  console.log('Error code:', err.error?.code);
+  console.log('Request ID:', err.error?.request_id);
+}`,
+    python: `from openai import APIStatusError
+
+try:
+    response = client.chat.completions.create(
+        model="deepseek-v4-pro",
+        messages=[{"role":"user","content":"Hello"}]
+    )
+except APIStatusError as e:
+    print(f"HTTP {e.status_code}")
+    print(f"Code: {e.body['error']['code']}")
+    print(f"Request ID: {e.body['error']['request_id']}")`,
+    r200: `// Error format (all 4xx/5xx responses)
+{
+  "error": {
+    "message": "human-readable error description",
+    "type": "error_type",
+    "code": "error_code",
+    "param": "field_name_if_applicable",
+    "request_id": "req-abc123"
+  }
+}`,
+    ...STD
+  }
+};
+
+// ─── Section order (matches nav top-to-bottom) ───────────────────────────────
+const SECTION_ORDER = ['intro','models','chat-completions','messages','responses','errors'];
+
+// ─── State ───────────────────────────────────────────────────────────────────
+let currentSection = 'intro';
+let currentLang = 'curl';
+let currentStatus = '200';
+let currentStreamMode = 'default';
+
+// Sections where the stream toggle is shown
+const STREAM_SECTIONS = new Set(['chat-completions','responses','messages']);
+
+// ─── Render ──────────────────────────────────────────────────────────────────
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function getLang(sec){ return currentLang === 'js' ? 'javascript' : currentLang; }
+
+function renderPanel(sec){
+  const d = DATA[sec] || DATA['intro'];
+  const isStream = currentStreamMode === 'stream' && STREAM_SECTIONS.has(sec);
+
+  // Request — use stream_ variant when available
+  const reqBody = document.getElementById('cpCodeBody');
+  reqBody.innerHTML = ['curl','js','python'].map(lang => {
+    const key = isStream ? ('stream_'+lang) : lang;
+    const code = d[key] || d[lang] || '';
+    const hlLang = lang === 'js' ? 'javascript' : lang === 'curl' ? 'bash' : 'python';
+    return `<div class="cp-code-block${lang===currentLang?' active':''}" id="req-${lang}">
+      <pre><code class="language-${hlLang}">${esc(code)}</code></pre>
+    </div>`;
+  }).join('');
+
+  // Response — for stream mode show SSE format (plain text, not json)
+  const resBody = document.getElementById('cpResBody');
+  const STATUS_KEYS = ['200','400','401','402','403','404','405','409','413','422','429','500','502','503','504'];
+  resBody.innerHTML = STATUS_KEYS.map(st => {
+    let code, hlLang;
+    if (st === '200' && isStream) {
+      code = d['stream_r200'] || d['r200'] || '';
+      hlLang = 'plaintext';
+    } else {
+      code = d['r'+st] || STD['r'+st] || '';
+      hlLang = 'json';
+    }
+    const active = st === currentStatus;
+    return `<div class="cp-res-block${active?' active':''}" id="res-${st}">
+      <pre><code class="language-${hlLang}">${esc(code)}</code></pre>
+    </div>`;
+  }).join('');
+
+  // Highlight
+  reqBody.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el));
+  resBody.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el));
+}
+
+// ─── Nav ─────────────────────────────────────────────────────────────────────
+function navTo(el, id){
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  setSection(id);
+}
+
+function setSection(id){
+  // Show only the target section
+  const target = document.getElementById(id);
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  if(target){
+    target.classList.add('active');
+    document.getElementById('mainContent').scrollTop = 0;
+    updateSectionFooter(id);
+  }
+  currentSection = id;
+
+  // Show / hide stream mode toggle
+  const modeBar = document.getElementById('cpModeBar');
+  if(STREAM_SECTIONS.has(id)){
+    modeBar.classList.remove('hidden');
+  } else {
+    modeBar.classList.add('hidden');
+    // Reset to default when leaving a stream section
+    if(currentStreamMode === 'stream'){
+      currentStreamMode = 'default';
+      document.getElementById('modeDefault').classList.add('active');
+      document.getElementById('modeStream').classList.remove('active');
+    }
+  }
+
+  renderPanel(id);
+}
+
+// ─── Bottom prev / next ──────────────────────────────────────────────────────
+function navLabelFor(id){
+  const item = document.querySelector(`.nav-item[href="#${id}"]`);
+  if(!item) return id;
+  const clone = item.cloneNode(true);
+  const badge = clone.querySelector('.nav-method');
+  if(badge) badge.remove();
+  return clone.textContent.trim();
+}
+
+function updateSectionFooter(id){
+  // Only consider sections that have actual HTML elements
+  const existing = SECTION_ORDER.filter(s => document.getElementById(s));
+  const idx = existing.indexOf(id);
+
+  const footer = document.getElementById('sectionFooter');
+  const prevBtn = document.getElementById('secNavPrev');
+  const nextBtn = document.getElementById('secNavNext');
+
+  if(idx < 0){ footer.classList.remove('visible'); return; }
+  footer.classList.add('visible');
+
+  const prevId = idx > 0 ? existing[idx-1] : null;
+  const nextId = idx < existing.length-1 ? existing[idx+1] : null;
+
+  if(prevId){
+    prevBtn.textContent = '← ' + navLabelFor(prevId);
+    prevBtn.onclick = () => navToId(prevId);
+    prevBtn.classList.remove('hidden');
+  } else {
+    prevBtn.classList.add('hidden');
+  }
+
+  if(nextId){
+    nextBtn.textContent = navLabelFor(nextId) + ' →';
+    nextBtn.onclick = () => navToId(nextId);
+    nextBtn.classList.remove('hidden');
+  } else {
+    nextBtn.classList.add('hidden');
+  }
+}
+
+function navToId(id){
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  const navItem = document.querySelector(`.nav-item[href="#${id}"]`);
+  if(navItem) navItem.classList.add('active');
+  setSection(id);
+}
+
+// ─── Stream mode switch ──────────────────────────────────────────────────────
+function switchStreamMode(mode, btn){
+  currentStreamMode = mode;
+  document.querySelectorAll('.cp-mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPanel(currentSection);
+}
+
+// ─── Language switch ─────────────────────────────────────────────────────────
+function switchLang(lang, btn){
+  currentLang = lang;
+  document.querySelectorAll('.cp-lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.cp-code-block').forEach(b => b.classList.remove('active'));
+  const block = document.getElementById('req-' + lang);
+  if(block) block.classList.add('active');
+}
+
+// ─── Status switch ───────────────────────────────────────────────────────────
+function switchStatus(st){
+  currentStatus = st;
+  document.querySelectorAll('.cp-res-block').forEach(b => b.classList.remove('active'));
+  const block = document.getElementById('res-' + st);
+  if(block) block.classList.add('active');
+  const sel = document.getElementById('statusSelect');
+  if(sel){
+    sel.value = st;
+    sel.className = 'cp-status-select ' + (st.startsWith('2') ? 'c2xx' : st.startsWith('5') ? 'c5xx' : 'c4xx');
+  }
+}
+
+// ─── Copy ────────────────────────────────────────────────────────────────────
+function copyRequest(){
+  const block = document.querySelector('.cp-code-block.active code');
+  if(!block) return;
+  navigator.clipboard.writeText(block.innerText).then(()=>flash('.cp-request .cp-copy'));
+}
+function copyResponse(){
+  const block = document.querySelector('.cp-res-block.active code');
+  if(!block) return;
+  navigator.clipboard.writeText(block.innerText).then(()=>flash('.cp-response .cp-copy'));
+}
+function flash(sel){
+  const btn = document.querySelector(sel);
+  if(!btn) return;
+  const prev = btn.innerHTML;
+  btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Copied`;
+  setTimeout(()=>{ btn.innerHTML = prev; }, 1500);
+}
+
+// ─── Collapsible child attrs ─────────────────────────────────────────────────
+function toggleChild(btn){
+  btn.classList.toggle('open');
+  const panel = btn.nextElementSibling;
+  if(panel) panel.classList.toggle('open');
+  const svg = btn.querySelector('svg');
+  if(svg) svg.style.transform = btn.classList.contains('open') ? 'rotate(180deg)' : '';
+  btn.childNodes[1].textContent = btn.classList.contains('open') ? ' Hide child attributes' : ' Show child attributes';
+}
+
+// ─── Param sub-tabs ──────────────────────────────────────────────────────────
+function switchParamTab(btn, id){
+  const tabs = btn.closest('.param-tabs').querySelectorAll('.param-tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  // hide all sibling param lists that share prefix
+  const prefix = id.replace(/-llm$|-vlm$/,'');
+  document.querySelectorAll(`[id^="${prefix}-"]`).forEach(el => el.style.display='none');
+  const target = document.getElementById(id);
+  if(target) target.style.display='block';
+}
+
+// ─── Init ────────────────────────────────────────────────────────────────────
+setSection('intro');
+</script>
+</body>
+</html>

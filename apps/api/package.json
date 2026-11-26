@@ -1,0 +1,159 @@
+{
+  "name": "@ruidong/api",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "nest build --path tsconfig.build.json && node scripts/check-build-artifacts.mjs",
+    "dev": "nest start --watch",
+    "dev:admin": "sh -c 'echo \"codesphere-user does not run the admin API; use codesphere-admin.\" >&2; exit 1'",
+    "start": "node dist/main",
+    "start:admin": "sh -c 'echo \"codesphere-user does not run the admin API; use codesphere-admin.\" >&2; exit 1'",
+    "start:debug": "nest start --debug --watch",
+    "start:prod": "node dist/main",
+    "lint": "eslint \"{src,apps,libs,test}/**/*.ts\"",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:cov": "jest --coverage",
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:migrate:deploy": "node ../../scripts/deploy-user-migrations.mjs",
+    "prisma:migrate:prod": "node ../../scripts/deploy-user-migrations.mjs",
+    "prisma:seed": "ts-node prisma/seed.ts",
+    "prisma:backfill-phone-lookup": "ts-node prisma/backfill-phone-lookup.ts",
+    "prisma:reindex-phone-lookup": "ts-node prisma/reindex-phone-lookup.ts",
+    "enterprise-subjects:prepare:prod": "node scripts/prepare-prod-enterprise-subjects.cjs",
+    "prisma:bootstrap:prod": "ts-node prisma/prod-bootstrap.ts",
+    "prisma:studio": "prisma studio",
+    "prisma:generate": "prisma generate",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@alicloud/openapi-client": "^0.4.15",
+    "@alicloud/tea-util": "^1.4.11",
+    "@aws-sdk/client-s3": "^3.1075.0",
+    "@aws-sdk/s3-request-presigner": "^3.1075.0",
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/helmet": "^13.0.2",
+    "@fastify/rate-limit": "^10.3.0",
+    "@nestjs/bullmq": "^11.0.4",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/config": "^4.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/event-emitter": "^3.0.1",
+    "@nestjs/jwt": "^11.0.2",
+    "@nestjs/passport": "^11.0.5",
+    "@nestjs/platform-fastify": "^11.0.0",
+    "@nestjs/swagger": "^11.2.6",
+    "@prisma/client": "^6.0.0",
+    "@ruidong/shared": "workspace:*",
+    "@sentry/nestjs": "^10.49.0",
+    "@sentry/profiling-node": "^10.49.0",
+    "ali-oss": "^6.23.0",
+    "bcrypt": "^6.0.0",
+    "bullmq": "^5.74.1",
+    "fastify": "^5.0.0",
+    "ioredis": "^5.10.1",
+    "jsonwebtoken": "^9.0.3",
+    "jwks-rsa": "^4.0.1",
+    "nestjs-pino": "^4.6.1",
+    "passport": "^0.7.0",
+    "passport-jwt": "^4.0.1",
+    "pino-http": "^11.0.0",
+    "prom-client": "^15.1.3",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.8.0",
+    "zod": "^3.24.0"
+  },
+  "jest": {
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "ts"
+    ],
+    "rootDir": "src",
+    "testRegex": ".*\\.spec\\.ts$",
+    "transform": {
+      "^.+\\.(t|j)s$": [
+        "ts-jest",
+        {
+          "tsconfig": {
+            "module": "commonjs",
+            "moduleResolution": "node",
+            "allowJs": true,
+            "esModuleInterop": true,
+            "emitDecoratorMetadata": true,
+            "experimentalDecorators": true
+          }
+        }
+      ]
+    },
+    "collectCoverageFrom": [
+      "**/*.(t|j)s",
+      "!**/*.spec.ts",
+      "!**/*.dto.ts",
+      "!**/main.ts",
+      "!**/*.module.ts",
+      "!**/index.ts"
+    ],
+    "coverageDirectory": "../coverage",
+    "coverageReporters": [
+      "text",
+      "text-summary",
+      "json-summary",
+      "lcov"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 45,
+        "functions": 30,
+        "lines": 48,
+        "statements": 48
+      },
+      "src/integration/webhook/webhook.service.ts": {
+        "branches": 100,
+        "functions": 100,
+        "lines": 100,
+        "statements": 100
+      },
+      "src/common/utils/hmac.util.ts": {
+        "branches": 100,
+        "functions": 100,
+        "lines": 95,
+        "statements": 95
+      },
+      "src/common/utils/url-guard.util.ts": {
+        "branches": 95,
+        "functions": 100,
+        "lines": 95,
+        "statements": 95
+      }
+    },
+    "testEnvironment": "node",
+    "moduleNameMapper": {
+      "^@ruidong/shared$": "<rootDir>/../../../packages/shared/src/index.ts"
+    }
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.0",
+    "@nestjs/schematics": "^11.0.0",
+    "@nestjs/testing": "^11.0.0",
+    "@types/bcrypt": "^6.0.0",
+    "@types/ali-oss": "^6.23.3",
+    "@types/ioredis": "^5.0.0",
+    "@types/jest": "^29.5.0",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^22.0.0",
+    "@types/passport-jwt": "^4.0.1",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "jest": "^29.7.0",
+    "pino-pretty": "^13.1.3",
+    "prisma": "^6.0.0",
+    "source-map-support": "^0.5.21",
+    "ts-jest": "^29.2.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.7.0"
+  }
+}

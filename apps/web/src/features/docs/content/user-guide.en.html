@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Token Platform — User Guide</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#3b5bdb;
+  --accent-light:rgba(59,91,219,.08);
+  --accent-dark:#2f4ac0;
+  --bg:#ffffff;
+  --bg-secondary:#f9fafb;
+  --bg-code:#f6f8fa;
+  --text:#2a2a2a;
+  --text-muted:rgba(4,0,17,.6);
+  --border:#e5e7eb;
+  --info-bg:rgba(0,140,255,.04);
+  --info-border:rgba(0,136,246,.28);
+  --info-text:rgba(0,109,203,.92);
+  --tip-bg:rgba(22,163,74,.05);
+  --tip-border:rgba(22,163,74,.25);
+  --tip-text:#166534;
+  --warn-bg:rgba(245,158,11,.06);
+  --warn-border:rgba(245,158,11,.3);
+  --warn-text:#92400e;
+  --sidebar-w:288px;
+  --otp-w:216px;
+  --header-h:64px;
+  --subnav-h:44px;
+  --top:108px;
+  font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+body{color:var(--text);background:var(--bg);font-size:15px;line-height:1.7}
+
+/* === Topbar === */
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--header-h);background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;z-index:100;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);flex-shrink:0}
+.logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#3b5bdb,#7c3aed);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px}
+.logo-text{font-weight:700;font-size:16px}
+.topbar-spacer{flex:1}
+.topbar-link{color:var(--text-muted);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:6px;transition:color .15s,background .15s}
+.topbar-link:hover{color:var(--text);background:var(--bg-secondary)}
+.topbar-btn{background:var(--accent);color:#fff;font-size:13px;font-weight:500;padding:6px 14px;border-radius:7px;text-decoration:none;transition:background .15s}
+.topbar-btn:hover{background:var(--accent-dark);color:#fff}
+
+/* === Subnav === */
+.subnav{position:fixed;top:var(--header-h);left:0;right:0;height:var(--subnav-h);background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:stretch;padding:0 24px;z-index:99;gap:0}
+.subnav-item{display:flex;align-items:center;padding:0 14px;font-size:14px;color:var(--text-muted);text-decoration:none;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap}
+.subnav-item:hover{color:var(--text)}
+.subnav-item.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+
+/* === Three-column layout === */
+.layout{display:flex;margin-top:var(--top);min-height:calc(100vh - var(--top))}
+
+/* === Left Sidebar === */
+.sidebar{width:var(--sidebar-w);flex-shrink:0;position:sticky;top:var(--top);height:calc(100vh - var(--top));overflow-y:auto;border-right:1px solid var(--border);padding:12px 0 40px}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(0,0,0,.1);border-radius:2px}
+.nav-group-label{padding:16px 16px 5px;font-size:11.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:14px;color:var(--text-muted);text-decoration:none;cursor:pointer;border-radius:6px;margin:1px 8px;transition:color .15s,background .15s;user-select:none}
+.nav-item:hover{color:var(--text);background:var(--bg-secondary)}
+.nav-item.active{color:var(--accent);background:var(--accent-light);font-weight:500}
+.nav-icon{font-size:13px;opacity:.6;flex-shrink:0;width:14px;text-align:center}
+.nav-item.active .nav-icon{opacity:1}
+
+/* === Main Content === */
+.content-area{flex:1;min-width:0;padding:0 40px}
+.content-inner{max-width:640px;padding:40px 0 100px;margin:0 auto}
+
+/* === On This Page === */
+.on-this-page{width:var(--otp-w);flex-shrink:0;position:sticky;top:var(--top);height:calc(100vh - var(--top));overflow-y:auto;padding:32px 16px}
+.otp-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:12px}
+.otp-link{display:block;color:var(--text-muted);text-decoration:none;padding:5px 0 5px 12px;border-left:2px solid transparent;font-size:13px;line-height:1.5;transition:color .15s,border-color .15s}
+.otp-link:hover{color:var(--text)}
+.otp-link.active{color:var(--accent);border-left-color:var(--accent)}
+
+/* === Sections === */
+section{display:none}
+section.active{display:block}
+
+/* === Page Header === */
+.page-breadcrumb{font-size:14px;color:var(--accent);margin-bottom:8px;font-weight:500}
+h1.page-title{font-size:36px;font-weight:800;color:var(--text);line-height:1.2;margin-bottom:8px}
+.page-subtitle{font-size:16px;color:var(--text-muted);margin-bottom:32px}
+.copy-page-btn{float:right;background:var(--bg-secondary);border:1px solid var(--border);color:var(--text-muted);padding:5px 12px;border-radius:7px;font-size:13px;cursor:pointer;font-family:inherit;transition:border-color .15s,color .15s;display:flex;align-items:center;gap:5px;margin-top:4px}
+.copy-page-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* === Typography === */
+h2{font-size:24px;font-weight:700;color:var(--text);margin:48px 0 14px;scroll-margin-top:calc(var(--top) + 24px)}
+h2:first-of-type{margin-top:32px}
+h3{font-size:18px;font-weight:600;color:var(--text);margin:28px 0 10px;scroll-margin-top:calc(var(--top) + 24px)}
+h4{font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin:20px 0 8px}
+p{color:var(--text-muted);margin-bottom:14px;font-size:15px;line-height:1.7}
+ul,ol{padding-left:20px;margin-bottom:14px;color:var(--text-muted)}
+li{margin-bottom:5px;font-size:15px}
+strong{color:var(--text)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:13px;color:var(--accent);background:rgba(59,91,219,.07);padding:2px 6px;border-radius:4px}
+pre code{color:inherit;background:none;padding:0;border-radius:0;font-size:13px}
+
+/* === Tables === */
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0 24px;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+th{background:var(--bg-secondary);text-align:left;padding:10px 14px;font-weight:600;color:var(--text);border-bottom:1px solid var(--border);font-size:13px}
+td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--text-muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td code{font-size:12px}
+
+/* === Callout Boxes === */
+.callout{border-radius:8px;padding:13px 16px;margin:16px 0;font-size:14px;display:flex;gap:12px;align-items:flex-start;line-height:1.65}
+.callout-icon{font-size:15px;flex-shrink:0;margin-top:1px}
+.callout-body{flex:1}
+.callout.info{background:var(--info-bg);border:1px solid var(--info-border);color:var(--info-text)}
+.callout.tip{background:var(--tip-bg);border:1px solid var(--tip-border);color:var(--tip-text)}
+.callout.warn{background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text)}
+.callout a{color:inherit;text-decoration:underline}
+.callout code{background:rgba(0,0,0,.07);color:inherit;border-radius:3px}
+.callout strong{color:inherit}
+
+/* === Tab Groups (code) === */
+.tab-group{margin:16px 0 24px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.tab-bar{display:flex;background:var(--bg-secondary);border-bottom:1px solid var(--border);padding:0 6px;gap:0}
+.tab-btn{padding:9px 14px;font-size:13px;cursor:pointer;color:var(--text-muted);background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s;font-family:inherit;font-weight:400}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+
+/* === Code Blocks === */
+.code-wrap{position:relative;background:var(--bg-code)}
+.code-wrap pre,.standalone-code pre{margin:0;overflow-x:auto}
+.code-wrap pre code,.standalone-code pre code{padding:18px 20px!important;font-size:13px!important;display:block;background:var(--bg-code)!important;border-radius:0!important}
+.standalone-code{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:10px 0 20px;position:relative;background:var(--bg-code)}
+.standalone-code pre code{padding:16px 20px!important}
+.copy-btn{position:absolute;top:9px;right:9px;background:#fff;border:1px solid var(--border);color:var(--text-muted);padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer;z-index:2;transition:border-color .15s,color .15s;font-family:inherit}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* === Feature Cards === */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;margin:16px 0}
+.feature-card{background:var(--bg-secondary);border:1px solid var(--border);border-radius:10px;padding:16px;transition:border-color .15s}
+.feature-card:hover{border-color:var(--accent)}
+.fc-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px}
+.fc-desc{font-size:12.5px;color:var(--text-muted);line-height:1.5}
+
+/* === Provider Tags === */
+.provider-grid{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
+.provider-tag{background:var(--bg-secondary);border:1px solid var(--border);border-radius:6px;padding:4px 12px;font-size:13px;color:var(--text-muted)}
+
+/* === Steps === */
+.steps{margin:16px 0}
+.step{display:flex;gap:16px;margin-bottom:24px}
+.step-num{width:28px;height:28px;min-width:28px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:2px}
+.step-body{flex:1}
+.step-title{font-weight:600;color:var(--text);margin-bottom:5px;font-size:15px}
+.step-desc{font-size:14px;color:var(--text-muted);line-height:1.65}
+.step-img{display:block;margin-top:14px;max-width:100%;border-radius:8px;border:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+
+/* === FAQ === */
+.faq-item{border:1px solid var(--border);border-radius:9px;margin-bottom:8px;overflow:hidden}
+.faq-q{padding:14px 18px;cursor:pointer;font-weight:500;color:var(--text);display:flex;justify-content:space-between;align-items:center;transition:background .15s;font-size:14px;gap:12px}
+.faq-q:hover{background:var(--bg-secondary)}
+.faq-q::after{content:'＋';font-size:16px;color:var(--text-muted);flex-shrink:0}
+.faq-item.open .faq-q::after{content:'－'}
+.faq-a{display:none;padding:12px 18px 16px;color:var(--text-muted);font-size:14px;border-top:1px solid var(--border);line-height:1.7}
+.faq-item.open .faq-a{display:block}
+
+/* === Chapter Nav === */
+.chapter-nav{display:flex;justify-content:space-between;margin-top:60px;padding-top:24px;border-top:1px solid var(--border);gap:12px}
+.chapter-btn{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:8px;border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:13px;font-family:inherit;background:var(--bg);transition:border-color .15s,background .15s;text-align:left;flex:1;max-width:280px}
+.chapter-btn:hover{border-color:var(--accent);background:var(--accent-light)}
+.chapter-label{font-size:11px;color:var(--text-muted);margin-bottom:2px}
+.chapter-title{font-weight:500}
+.chapter-arrow{font-size:18px;color:var(--text-muted);flex-shrink:0}
+.chapter-spacer{flex:1}
+
+/* Badge */
+.badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:4px;font-weight:500;margin-left:6px}
+.badge-new{background:#dcfce7;color:#166534}
+.badge-soon{background:#fef3c7;color:#92400e}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:rgba(0,0,0,.1);border-radius:3px}
+
+/* Responsive */
+@media(max-width:1200px){.on-this-page{display:none}}
+@media(max-width:768px){.sidebar{display:none}.content-area{padding:0 16px}h1.page-title{font-size:26px}h2{font-size:20px}}
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<header class="topbar">
+  <a class="logo" href="#">
+    <div class="logo-icon">T</div>
+    <span class="logo-text">Token Platform</span>
+  </a>
+  <div class="topbar-spacer"></div>
+  <a class="topbar-link" href="#">Models</a>
+  <a class="topbar-link" href="#">Console</a>
+  <a class="topbar-btn" href="API手册.html">API Reference →</a>
+</header>
+
+<!-- Subnav -->
+<nav class="subnav">
+  <a class="subnav-item active" href="#">User Guide</a>
+  <a class="subnav-item" href="API手册.html">API Reference</a>
+</nav>
+
+<!-- Layout -->
+<div class="layout">
+
+<!-- Left Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <div class="nav-group-label">Quick Start</div>
+  <a class="nav-item active" href="#intro" onclick="navTo('intro',this)"><span class="nav-icon">🏠</span>Overview</a>
+  <a class="nav-item" href="#apikey-prog" onclick="navTo('apikey-prog',this)"><span class="nav-icon">🔑</span>API Key Management</a>
+
+  <div class="nav-group-label">Features</div>
+  <a class="nav-item" href="#workspaces" onclick="navTo('workspaces',this)"><span class="nav-icon">◫</span>Workspaces</a>
+  <a class="nav-item" href="#models-api" onclick="navTo('models-api',this)"><span class="nav-icon">◈</span>Models</a>
+  <a class="nav-item" href="#credits-billing" onclick="navTo('credits-billing',this)">Credits &amp; Billing</a>
+  <a class="nav-item" href="#streaming" onclick="navTo('streaming',this)"><span class="nav-icon">〜</span>Streaming</a>
+  <a class="nav-item" href="#routing" onclick="navTo('routing',this)"><span class="nav-icon">⇄</span>Model Routing</a>
+  <a class="nav-item" href="#fallbacks" onclick="navTo('fallbacks',this)"><span class="nav-icon">↺</span>Model Fallbacks</a>
+  <a class="nav-item" href="#usage-stats" onclick="navTo('usage-stats',this)">Usage Analytics</a>
+
+  <div class="nav-group-label">Integrations</div>
+  <a class="nav-item" href="#tool-claude-code" onclick="navTo('tool-claude-code',this)"><span class="nav-icon">◆</span>Claude Code</a>
+  <a class="nav-item" href="#tool-codex" onclick="navTo('tool-codex',this)"><span class="nav-icon">◆</span>Codex</a>
+  <a class="nav-item" href="#tool-openclaw" onclick="navTo('tool-openclaw',this)"><span class="nav-icon">◆</span>OpenClaw</a>
+  <a class="nav-item" href="#tool-gemini" onclick="navTo('tool-gemini',this)"><span class="nav-icon">◆</span>Gemini CLI</a>
+  <a class="nav-item" href="#tool-cursor" onclick="navTo('tool-cursor',this)"><span class="nav-icon">◆</span>Cursor</a>
+  <a class="nav-item" href="#tool-cline" onclick="navTo('tool-cline',this)"><span class="nav-icon">◆</span>Cline</a>
+  <a class="nav-item" href="#tool-cherrystudio" onclick="navTo('tool-cherrystudio',this)"><span class="nav-icon">◆</span>CherryStudio</a>
+  <a class="nav-item" href="#tool-dify" onclick="navTo('tool-dify',this)"><span class="nav-icon">◆</span>Dify</a>
+
+  <div class="nav-group-label">Help</div>
+  <a class="nav-item" href="#faq" onclick="navTo('faq',this)"><span class="nav-icon">?</span>FAQ</a>
+</nav>
+
+<!-- Main Content -->
+<main class="content-area" id="mainContent">
+<div class="content-inner">
+
+<!-- ========== Overview ========== -->
+<section id="intro" class="active">
+  <div class="page-breadcrumb">Quick Start</div>
+  <h1 class="page-title">Overview</h1>
+
+  <p>Token Platform gives enterprises and developers a unified, OpenAI-compatible AI model gateway. The public catalog currently lists models from Z.ai and Moonshot; model availability, context limits, and prices can change, so the <a href="/models">Models page</a> is the source of truth. The platform handles routing, upstream failover, and usage controls while abstracting provider protocol differences.</p>
+
+  <p>Here are three typical integration patterns. Choose based on how much control you need:</p>
+
+  <table>
+    <thead><tr><th>Method</th><th>Best for</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Direct HTTP API</strong></td><td>Any language or framework; full control over request details</td></tr>
+      <tr><td><strong>OpenAI SDK compatible</strong></td><td>Usually only replace base_url and API Key</td></tr>
+      <tr><td><strong>Third-party tool</strong></td><td>Cursor, Cline, Dify, etc. — configure and go</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Why Token Platform</h2>
+  <div class="feature-grid">
+    <div class="feature-card"><div class="fc-title">Unified Interface</div><div class="fc-desc">Compatible with the OpenAI API format. Whether you use Python, Node.js, or cURL, you usually only switch <code style="font-size:11px;background:rgba(0,0,0,.06);padding:1px 4px;border-radius:3px">base_url</code> to the platform address and replace the API Key to access models published on the platform.</div></div>
+    <div class="feature-card"><div class="fc-title">Performance &amp; Cost</div><div class="fc-desc">Weighted routing across multiple providers uses latency, throughput, price, and health signals to select an upstream. Compared with a single-vendor integration, it reduces the impact of isolated outages, rate limits, or pricing changes.</div></div>
+    <div class="feature-card"><div class="fc-title">High Availability</div><div class="fc-desc">When any provider fails, is rate-limited, or times out, the gateway attempts to switch to a backup route, so applications usually do not need special handling. Cooldown and retry logic reduces the business impact of unstable upstreams.</div></div>
+    <div class="feature-card"><div class="fc-title">Fine-Grained Control</div><div class="fc-desc">Each API Key can independently configure spend budgets, model allowlists, and RPM/TPM rate limits. In enterprise settings, issue separate keys per project, team, or use case for full resource isolation and cost attribution.</div></div>
+    <div class="feature-card"><div class="fc-title">Unified Billing</div><div class="fc-desc">API usage credit model supporting Alipay, credit cards, and more. No matter how many providers you call, all consumption rolls up to a single bill. Token usage is visible in real time — no more reconciling invoices from multiple vendors.</div></div>
+    <div class="feature-card"><div class="fc-title">Full Observability</div><div class="fc-desc">Every request generates a structured call log covering model, key, latency, token consumption, and cost. The console provides multi-dimensional usage charts — filterable by model, key, and time range — with CSV export for external reconciliation or reporting.</div></div>
+  </div>
+
+  <h2>Direct API Call</h2>
+  <p>The most straightforward approach. Send a standard HTTP request to the model gateway's <code>/v1/chat/completions</code> endpoint, compatible with any language or framework. The examples below use <code>glm-5.1</code>, which was available when this guide was published; use a current <code>modelName</code> from the console model catalog if the catalog changes. Use the gateway Base URL shown on the API Keys page or provided by your team; the examples below use <code>https://api.raytone.ai/v1</code>.</p>
+
+  <div class="callout tip"><span class="callout-icon">☆</span><div class="callout-body">Replace <code>rk-YOUR_API_KEY</code> with a real API Key created in the console. A successful request usually returns <code>choices</code> and <code>usage</code>; if you receive 401, first verify that the Key is complete, active, and paired with the correct Base URL.</div></div>
+
+  <div class="tab-group" id="tg-quickguide">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('quickguide','curl',this)">cURL</button>
+      <button class="tab-btn" onclick="switchTab('quickguide','python',this)">Python</button>
+      <button class="tab-btn" onclick="switchTab('quickguide','nodejs',this)">Node.js</button>
+    </div>
+    <div class="tab-pane active" data-lang="curl">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-bash">curl https://api.raytone.ai/v1/chat/completions \
+  -H "Authorization: Bearer rk-YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "glm-5.1",
+    "messages": [
+      {"role": "system", "content": "You are a helpful AI assistant"},
+      {"role": "user",   "content": "Introduce yourself in one sentence"}
+    ]
+  }'</code></pre>
+      </div>
+    </div>
+    <div class="tab-pane" data-lang="python">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-python">import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["RAYTONE_API_KEY"],
+    base_url="https://api.raytone.ai/v1"
+)
+
+response = client.chat.completions.create(
+    model="glm-5.1",
+    messages=[
+        {"role": "system", "content": "You are a helpful AI assistant"},
+        {"role": "user",   "content": "Introduce yourself in one sentence"}
+    ]
+)
+
+print(response.choices[0].message.content)
+print(f"Tokens used: {response.usage.total_tokens}")</code></pre>
+      </div>
+    </div>
+    <div class="tab-pane" data-lang="nodejs">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-javascript">import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: process.env.RAYTONE_API_KEY,
+  baseURL: 'https://api.raytone.ai/v1',
+});
+
+const response = await client.chat.completions.create({
+  model: 'glm-5.1',
+  messages: [
+    { role: 'system', content: 'You are a helpful AI assistant' },
+    { role: 'user',   content: 'Introduce yourself in one sentence' },
+  ],
+});
+
+console.log(response.choices[0].message.content);
+console.log('Tokens used:', response.usage.total_tokens);</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <h2>Using the OpenAI SDK</h2>
+  <p>Already using the OpenAI SDK? Migration usually requires only two changes: replace <code>api_key</code> with your Token Platform API Key (new Keys use the <code>rk-</code> prefix), and set <code>base_url</code> to the model gateway address shown on the API Keys page.</p>
+
+  <div class="tab-group" id="tg-openai-sdk">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('openai-sdk','python',this)">Python</button>
+      <button class="tab-btn" onclick="switchTab('openai-sdk','nodejs',this)">Node.js</button>
+    </div>
+    <div class="tab-pane active" data-lang="python">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-python">from openai import OpenAI
+
+# Only change these two lines
+client = OpenAI(
+    api_key="rk-YOUR_API_KEY",           # Replace with your Token Platform API Key
+    base_url="https://api.raytone.ai/v1" # Replace with Token Platform base URL
+)
+
+# Business call code usually stays the same
+response = client.chat.completions.create(
+    model="glm-5.1",
+    messages=[{"role": "user", "content": "Hello!"}]
+)
+print(response.choices[0].message.content)</code></pre>
+      </div>
+    </div>
+    <div class="tab-pane" data-lang="nodejs">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-javascript">import OpenAI from 'openai';
+
+// Only change these two lines
+const client = new OpenAI({
+  apiKey: 'rk-YOUR_API_KEY',             // Replace with your Token Platform API Key
+  baseURL: 'https://api.raytone.ai/v1',  // Replace with Token Platform base URL
+});
+
+// Business call code usually stays the same
+const resp = await client.chat.completions.create({
+  model: 'glm-5.1',
+  messages: [{ role: 'user', content: 'Hello!' }],
+});
+console.log(resp.choices[0].message.content);</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <h2>Third-Party Tool Integration</h2>
+  <p>Most AI coding assistants and workflow tools support custom model endpoints. Just enter the Token Platform address and API Key in settings to switch.</p>
+
+  <table>
+    <thead><tr><th>Tool</th><th>How to connect</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Claude Code</strong></td><td>Set <code>ANTHROPIC_BASE_URL</code> and <code>ANTHROPIC_AUTH_TOKEN</code> environment variables</td></tr>
+      <tr><td><strong>Cursor / Cline</strong></td><td>Enter a custom Base URL and API Key in the model settings</td></tr>
+      <tr><td><strong>CherryStudio</strong></td><td>Add a custom provider with the endpoint address and Key</td></tr>
+      <tr><td><strong>Dify</strong></td><td>Add an OpenAI-compatible provider under Model Providers with the platform URL</td></tr>
+      <tr><td><strong>Gemini CLI / Codex</strong></td><td>Specify the provider endpoint and credentials in the config file</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout tip"><span class="callout-icon">☆</span><div class="callout-body">See the <strong>Integrations</strong> section in the left sidebar for step-by-step instructions for each tool.</div></div>
+</section>
+
+<!-- ========== Workspaces ========== -->
+<section id="workspaces">
+  <div class="page-breadcrumb">Features</div>
+  <h1 class="page-title">Workspaces</h1>
+
+  <p>Workspaces let you isolate platform resources by project, team, or deployment stage. Each workspace has its own API Keys, routing policies, usage quotas, and observability integrations — all resources are fully isolated within workspace boundaries. Your account starts with a <strong>default workspace</strong>; any existing API Keys, routing configs, and observability integrations already belong to it.</p>
+
+  <h2>Resources in Each Workspace</h2>
+  <ul>
+    <li><strong>API Keys</strong>: Every API Key belongs to exactly one workspace. Members can create and manage their own Keys in any workspace they belong to. Consumption and rate-limiting constraints for a Key are governed by the policies of its workspace.</li>
+    <li><strong>Routing Policies</strong>: Configure model routing preferences per workspace — optimize for cost, latency, reliability, or throughput. Different projects can use completely different routing strategies.</li>
+    <li><strong>Usage Observability</strong>: Connect different observability platforms to different workspaces, or funnel all workspace call logs into one platform. Token consumption, latency, and errors are tracked independently per workspace.</li>
+    <li><strong>Security Policies</strong>: Workspaces inherit the account-level model access policy and can only tighten it further — restricting accessible models, per-Key spend limits, or concurrency. Account policy is the ceiling; workspaces can only be stricter, never more permissive.</li>
+  </ul>
+
+  <h2>Teams &amp; Members</h2>
+  <p>Enterprise accounts can invite members into one or more workspaces for cross-team collaboration with centralized control:</p>
+  <ul>
+    <li><strong>Member permissions</strong>: Regular members can create API Keys and view usage within their assigned workspaces. They cannot access resources in other workspaces.</li>
+    <li><strong>Admin permissions</strong>: Organization admins have full management rights across all workspaces — viewing and operating all Keys, routing configs, quotas, and members. Only admins can create or delete workspaces.</li>
+    <li><strong>Removing members</strong>: Removing a member from a workspace immediately revokes their access to that workspace. Before removing, all API Keys that member created in the workspace must be deleted first. Other workspace access is unaffected.</li>
+  </ul>
+
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">A member can belong to multiple workspaces simultaneously. Keys and usage in different workspaces are accounted for independently — ideal for splitting by business unit, environment (dev / staging / prod), or customer project.</div></div>
+
+  <h2>Create a Workspace</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Open Workspace Management</div><div class="step-desc">Log in to the console, click the organization name in the top navigation, and select "Workspaces".</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Create a New Workspace</div><div class="step-desc">Click "+ New Workspace", enter a name and description, and confirm to create it.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Configure Policies &amp; Members</div><div class="step-desc">Set routing preferences and security policies in the new workspace, then invite members or use the Management API to complete bulk configuration programmatically.</div></div></div>
+  </div>
+
+  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body">Only <strong>organization admins</strong> can create and delete workspaces. Before deleting a workspace, all API Keys within it must be transferred or deleted, otherwise the operation will be rejected.</div></div>
+</section>
+
+<!-- ========== Models ========== -->
+<section id="models-api">
+  <div class="page-breadcrumb">Features</div>
+  <h1 class="page-title">Models</h1>
+
+  <p>The Token Platform model catalog is published by platform operations and covers text generation, code completion, image understanding, embeddings, and other capability types. When making model calls, clients only need to change the request body's <code>model</code> field; that value should be the <code>modelName</code> shown in the console catalog.</p>
+  <p>Browse the full catalog on the <strong>Models</strong> page in the console to inspect context window size, itemized pricing (input / cache read / output), and supported capability tags. If you need to read the catalog from an authenticated console context, use the user-side catalog API.</p>
+
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">The catalog API belongs to the console user API and requires a logged-in Cookie. It is not the model gateway endpoint and it does not authenticate with an <code>rk-</code> API Key. Model calls still go through the gateway's <code>/v1/chat/completions</code> endpoint.</div></div>
+  <div class="callout info"><span class="callout-icon">🔑</span><div class="callout-body">The OpenAI-compatible gateway endpoint <code>GET /v1/models</code> returns the callable <code>modelName</code> as each model's <code>id</code>; <code>displayName</code> never replaces the call ID.</div></div>
+
+  <h2>Catalog API</h2>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <pre><code class="language-bash">GET https://&lt;your-console-domain&gt;/api/v1/models/catalog
+GET https://&lt;your-console-domain&gt;/api/v1/models/catalog/:id-or-modelName
+
+# Optional filters
+GET https://&lt;your-console-domain&gt;/api/v1/models/catalog?provider=zhipu
+GET https://&lt;your-console-domain&gt;/api/v1/models/catalog?tag=vision</code></pre>
+  </div>
+
+  <h2>Response Structure</h2>
+  <p>The endpoint returns the platform's standard response wrapper. Each element in <code>data.items</code> represents one published and active model. Use <code>displayName</code> for presentation and put <code>modelName</code> in the <code>model</code> field of model call requests.</p>
+
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <pre><code class="language-javascript">{
+  "code": 0,
+  "message": "ok",
+  "data": {
+    "items": [
+      {
+        "id": "cm_01H...",
+        "modelName": "glm-5.1",
+        "displayName": "GLM 5.1",
+        "provider": "zhipu",
+        "modelId": "GLM 5.1",
+        "description": "Catalog description supplied by platform operations",
+        "inputModalities": ["text"],
+        "outputModalities": ["text"],
+        "contextLength": null,
+        "maxOutputTokens": null,
+        "tags": [],
+        "supportedFeatures": ["streaming"],
+        "inputPricePerMToken": 1,
+        "outputPricePerMToken": 1,
+        "cachedInputPrice": null,
+        "cacheWritePrice": null
+      }
+    ]
+  }
+}</code></pre>
+  </div>
+
+  <h3>Root Object Fields</h3>
+  <table>
+    <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>code</code></td><td>number</td><td><code>0</code> means the request succeeded. Non-zero values should be diagnosed through <code>message</code>, usually around login state, permissions, or query parameters.</td></tr>
+      <tr><td><code>message</code></td><td>string</td><td>Status message. Successful responses usually return <code>"ok"</code>.</td></tr>
+      <tr><td><code>data.items</code></td><td>object[]</td><td>Array of model objects; each element describes one currently available model.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Model Object Fields</h3>
+  <table>
+    <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>string</td><td>Catalog record ID. It can be used for detail lookup through <code>/api/v1/models/catalog/:id</code>, but should not be confused with the model call ID.</td></tr>
+      <tr><td><code>modelName</code></td><td>string</td><td>Model call ID. Put this exact value in the <code>model</code> field when calling <code>/v1/chat/completions</code>. Current examples include <code>glm-5.1</code> and <code>kimi-k2.6</code>; always copy the live value.</td></tr>
+      <tr><td><code>displayName</code></td><td>string</td><td>User-facing presentation name for interfaces and option labels. Operators may change it; API requests must continue to use <code>modelName</code> in the <code>model</code> field.</td></tr>
+      <tr><td><code>provider</code></td><td>string | null</td><td>Provider identifier such as <code>zhipu</code> or <code>moonshot</code>. Values can change with the catalog and are useful for filtering and cost analysis.</td></tr>
+      <tr><td><code>modelId</code></td><td>string | null</td><td>Compatibility field backed by the same catalog setting as the user-facing name. New clients should read <code>displayName</code>; model calls must always use <code>modelName</code>.</td></tr>
+      <tr><td><code>inputModalities</code> / <code>outputModalities</code></td><td>string[]</td><td>Input and output modalities such as <code>text</code>, <code>image</code>, or <code>embedding</code>. Use them to determine whether a model fits vision, embedding, or multimodal tasks.</td></tr>
+      <tr><td><code>contextLength</code></td><td>integer | null</td><td>Maximum context window size in tokens. The total tokens across input and conversation history should stay within this value.</td></tr>
+      <tr><td><code>maxOutputTokens</code></td><td>integer | null</td><td>Maximum output tokens the model can generate in one request. The actual output length is also constrained by request-level <code>max_tokens</code>.</td></tr>
+      <tr><td><code>tags</code> / <code>supportedFeatures</code></td><td>string[]</td><td>Catalog labels and capabilities such as <code>vision</code>, <code>streaming</code>, or <code>function_calling</code>. Use them to filter out models that do not support tool calling or vision input.</td></tr>
+      <tr><td><code>inputPricePerMToken</code> / <code>outputPricePerMToken</code></td><td>number</td><td>Input and output price per one million tokens, in __RAYTONE_PLATFORM_CURRENCY_CODE__. Cache pricing and batch discounts follow the returned fields.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body">The response above illustrates the wire shape; availability, metadata, limits, and prices must be read from the live response. Use bare <code>modelName</code> values for calls and do not prepend a provider prefix. A provider name requested by a third-party tool is tool-local routing metadata, not the platform model ID.</div></div>
+</section>
+
+
+
+<!-- ========== API Key Management ========== -->
+<section id="apikey-prog">
+  <div class="page-breadcrumb">Quick Start</div>
+  <h1 class="page-title">API Key Management</h1>
+
+  <p>An API Key is the credential for accessing the model gateway. Every model request must carry a valid Key via the <code>Authorization: Bearer</code> header. The platform uses the Key for authentication, model allowlist checks, rate limits, budget controls, and attribution of token usage and cost.</p>
+
+  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body"><strong>Security Notice:</strong> The full Key is shown only once at creation time — the platform does not store it in plaintext. Never hard-code a Key in your source code or commit it to a repository. Inject it via environment variables (e.g., <code>RAYTONE_API_KEY</code>). If a Key is compromised, delete it in the console immediately and create a new one.</div></div>
+
+  <h2>Create an API Key</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Open API Keys</div><div class="step-desc">Log in to the console and click "API Keys" in the left menu. Confirm the current workspace first, because the Key belongs to that workspace.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Fill in Key Details</div><div class="step-desc">Click "+ New API Key", enter a name, and configure model allowlists, spend budget, expiration, IP whitelist, and gateway rate limits as needed.<img class="step-img" src="images/apikey-create-screenshot.png" alt="Create API Key dialog"/></div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Save the Full Key</div><div class="step-desc">After creation, the page displays the full Key once. New Keys use the <code>rk-xxxxxxxx...</code> format. Copy and store it securely immediately — <strong>plaintext cannot be viewed again after closing the dialog</strong>.<img class="step-img" src="images/apikey-save-screenshot.png" alt="API Key created successfully"/></div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Use in Requests</div><div class="step-desc">For model calls, add <code>Authorization: Bearer rk-xxxx</code> and set <code>base_url</code> to the model gateway address shown in the console.</div></div></div>
+  </div>
+
+  <h2>Key Constraints</h2>
+  <table>
+    <thead><tr><th>Constraint</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>Model allowlist</td><td>Use <code>modelName</code> values from the model catalog. Once configured, the Key can only call allowlisted models.</td></tr>
+      <tr><td>Spend budget</td><td>Set a separate budget ceiling for this Key. After the budget is reached, the gateway rejects further model requests.</td></tr>
+      <tr><td>RPM / TPM</td><td>Limit requests per minute and tokens per minute. If RPM is not set explicitly, the platform applies the default per-Key limit.</td></tr>
+      <tr><td>Concurrency / SSE concurrency</td><td>Limit normal request concurrency and streaming request concurrency to prevent one Key from exhausting gateway capacity.</td></tr>
+      <tr><td>Max tokens / messages</td><td>Limit per-request token count and message count to control cost and prevent unexpectedly long-context requests.</td></tr>
+      <tr><td>Expiration / IP whitelist</td><td>Useful for temporary authorization, environment separation, and backend services with fixed egress IPs.</td></tr>
+      <tr><td>Tool use / vision</td><td>Disable tool calling or vision input per Key when you need tighter control over Agent or multimodal permissions.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Key Operations</h2>
+  <table>
+    <thead><tr><th>Operation</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>View list</td><td>Shows each Key's name, prefix, creation time, last-used time, current usage, budget, and gateway limits.</td></tr>
+      <tr><td>Enable / Disable</td><td>Toggles whether the Key is active. Disabled Keys reject all model requests, but the record remains and can be re-enabled.</td></tr>
+      <tr><td>Delete</td><td>Permanently deletes the Key. This cannot be undone. Historical call records remain for billing, audit, and reconciliation.</td></tr>
+      <tr><td>Rotate</td><td>Create a new Key, switch application config, then disable or delete the old Key. Do not delete a production Key before traffic has moved.</td></tr>
+    </tbody>
+  </table>
+
+</section>
+
+
+<!-- ========== Credits & Billing ========== -->
+<section id="credits-billing">
+  <div class="page-breadcrumb">Features</div>
+  <h1 class="page-title">Credits &amp; Billing</h1>
+
+  <p>The platform uses an API usage credit billing model: buy credits in advance, and each API call deducts the actual tokens consumed in real time. Alipay and credit/debit cards are both supported. Credits usually post immediately after payment and are available for model calls right away.</p>
+
+  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body">When available credits or the Key budget is exhausted, new model calls are rejected by the gateway. Check the response error message, account credits, Key budget, and whether the Key is active. Buy credits in advance or set a low-credit alert to avoid production impact.</div></div>
+
+  <h2>Credit Purchase Process</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Go to the Credits page</div><div class="step-desc">Log in to the console and click "Credits" in the left menu. The page shows your available credits and order history.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Choose an amount</div><div class="step-desc">Select a preset tier or enter a custom amount (minimum __RAYTONE_PLATFORM_CURRENCY_SYMBOL__5.00, maximum __RAYTONE_PLATFORM_CURRENCY_SYMBOL__25,000). Some tiers include bonus credits, which are added to your account simultaneously upon successful payment.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Select a payment method and pay</div><div class="step-desc">Choose Alipay (scan the QR code) or Card (redirected to the payment page to enter credit/debit card details), then confirm to complete payment.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Credits posted</div><div class="step-desc">After successful payment, the platform receives a real-time callback notification, credits are added automatically, and the page updates instantly. You can start making API calls immediately.</div></div></div>
+  </div>
+
+  <h2>Credit Rules</h2>
+  <ul>
+    <li>Purchased credits can only be used for pay-as-you-go API calls on the platform.</li>
+    <li>Credits are valid for 1 year from successful payment; unused expired credits are forfeited.</li>
+    <li>Credit purchases become API usage benefits once successful. Buy based on expected usage.</li>
+  </ul>
+
+  <h2>Payment Methods</h2>
+  <ul>
+    <li><strong>Alipay</strong>: Ideal for users in mainland China. Scan the QR code on the page to complete payment. Credits post instantly.</li>
+    <li><strong>Card (credit / debit card)</strong>: Ideal for international users. You're redirected to a payment page to enter card details. Credits post instantly.</li>
+  </ul>
+
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">All amounts are in __RAYTONE_PLATFORM_CURRENCY_CODE__. Order history is available at the bottom of the Credits page, including amount, payment method, status, and posting time.</div></div>
+</section>
+
+<!-- ========== Streaming ========== -->
+<section id="streaming">
+  <div class="page-breadcrumb">Features</div>
+  <h1 class="page-title">Streaming</h1>
+
+  <p>Streaming is based on the Server-Sent Events (SSE) protocol. As the model generates content, chunks are pushed to the client so the output can be displayed progressively. Compared to waiting for the full response, streaming reduces perceived latency, especially for long-text generation, conversational interaction, and real-time code completion.</p>
+
+  <h2>Enable Streaming</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Set stream in the request body</div><div class="step-desc">Add <code>"stream": true</code> to the request JSON. Keep all other parameters unchanged — the platform will switch to SSE response mode.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Read the response chunk by chunk</div><div class="step-desc">Each SSE event starts with <code>data: </code> and contains a JSON chunk. Read <code>choices[0].delta.content</code> from each chunk and concatenate to get the full output.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Detect the end signal</div><div class="step-desc">Receiving <code>data: [DONE]</code> means generation is complete. Close the connection and proceed with post-processing (e.g., token counting, saving history).</div></div></div>
+  </div>
+
+  <h2>Code Examples</h2>
+  <div class="tab-group" id="tg-stream">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('stream','python',this)">Python</button>
+      <button class="tab-btn" onclick="switchTab('stream','nodejs',this)">Node.js</button>
+      <button class="tab-btn" onclick="switchTab('stream','curl',this)">cURL</button>
+    </div>
+    <div class="tab-pane active" data-lang="python">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-python">from openai import OpenAI
+
+client = OpenAI(
+    api_key="rk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai/v1"
+)
+
+with client.chat.completions.stream(
+    model="glm-5.1",
+    messages=[{"role": "user", "content": "Write a poem about autumn"}],
+    timeout=60
+) as stream:
+    for chunk in stream:
+        delta = chunk.choices[0].delta
+        if delta.content:
+            print(delta.content, end="", flush=True)
+    print()</code></pre>
+      </div>
+    </div>
+    <div class="tab-pane" data-lang="nodejs">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-javascript">import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: 'rk-YOUR_API_KEY',
+  baseURL: 'https://api.raytone.ai/v1',
+  timeout: 60000,
+});
+
+const stream = await client.chat.completions.stream({
+  model: 'glm-5.1',
+  messages: [{ role: 'user', content: 'Write a poem about autumn' }],
+});
+
+for await (const chunk of stream) {
+  const content = chunk.choices[0]?.delta?.content ?? '';
+  process.stdout.write(content);
+}
+console.log();</code></pre>
+      </div>
+    </div>
+    <div class="tab-pane" data-lang="curl">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-bash">curl https://api.raytone.ai/v1/chat/completions \
+  -H "Authorization: Bearer rk-YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Accept: text/event-stream" \
+  --no-buffer \
+  -d '{
+    "model": "glm-5.1",
+    "stream": true,
+    "messages": [{"role": "user", "content": "Write a poem about autumn"}]
+  }'</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <h2>Response Data Format</h2>
+  <p>Each SSE event starts with <code>data: </code>, delivering tokens one at a time, and ends with <code>data: [DONE]</code>:</p>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <pre><code class="language-bash">data: {"id":"chatcmpl-abc123","choices":[{"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-abc123","choices":[{"delta":{"content":"Au"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-abc123","choices":[{"delta":{"content":"tumn"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-abc123","choices":[{"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]</code></pre>
+  </div>
+
+  <h2>Notes</h2>
+  <ul>
+    <li><strong>delta.content may be null</strong>: In function-calling chunks, <code>delta.content</code> is <code>null</code>. Always null-check before concatenating to avoid errors.</li>
+    <li><strong>Don't close the connection early</strong>: <code>[DONE]</code> arrives after the last substantive content chunk. Disconnecting too soon will lose trailing content.</li>
+    <li><strong>TTFB guarantee</strong>: The platform guarantees a first-token time (TTFB) of ≤ 30 seconds. If no first chunk arrives within the timeout, treat it as an upstream anomaly and trigger a retry.</li>
+    <li><strong>Token accounting</strong>: The <code>usage</code> field in a streaming response appears only in the final chunk (some models omit it entirely). For accurate accounting, use the response body's <code>usage</code> field when present; if absent, the platform estimates based on output character count.</li>
+  </ul>
+
+</section>
+
+<!-- ========== Model Routing ========== -->
+<section id="routing">
+  <div class="page-breadcrumb">Features</div>
+  <h1 class="page-title">Model Routing</h1>
+
+  <p>The platform aggregates multiple leading AI providers. When you call an API, just specify the model name in the request body — the platform automatically handles provider selection, upstream credential dispatch, load balancing, and failover with no additional routing configuration required. The entire process is transparent to the caller; switching providers or adjusting strategies does not affect your integration code.</p>
+
+  <h2>Load Balancing Strategy</h2>
+  <p>The platform selects an upstream credential from the target provider's key pool using one of three strategies:</p>
+  <ul>
+    <li><strong>Weighted random (weighted)</strong>: Multiple keys are randomly distributed according to their quota weight ratios. This is the default strategy. Ideal for spreading consumption evenly across keys and distributing rate limits.</li>
+    <li><strong>Fixed priority (fixed_priority)</strong>: Keys are tried in priority order; backup keys are used only after the primary key reaches its quota ceiling. Ideal for primary/standby disaster-recovery setups that should exhaust the highest-quota key first.</li>
+    <li><strong>Least busy (least_busy)</strong>: Each request is dispatched to the key with the fewest active concurrent requests, preventing a single key from exceeding its concurrency limit. Ideal for key pools constrained by TPM or concurrent request limits.</li>
+  </ul>
+
+  <h2>Failover</h2>
+  <p>When an upstream encounters an error, the platform decides whether to trigger automatic switching based on the response type:</p>
+  <ul>
+    <li><strong>5xx errors</strong>: Upstream service anomaly. The platform automatically switches to the next candidate provider and retries — transparent to the caller.</li>
+    <li><strong>429 rate-limited</strong>: The affected key enters a cooldown period and is temporarily removed from the candidate pool. Requests are automatically forwarded to other available providers; after cooldown the key recovers automatically.</li>
+    <li><strong>4xx (except 429)</strong>: The request itself has a problem (e.g., invalid parameters, model not found). No provider switch is triggered; the error is returned directly to the caller.</li>
+  </ul>
+
+  <h2>Rate Limiting</h2>
+  <p>The platform independently checks three quota dimensions for each API Key. Exceeding any one dimension returns <code>429</code>:</p>
+  <ul>
+    <li><strong>RPM (requests per minute)</strong>: Total requests in the sliding window exceeds the limit. Controls call frequency.</li>
+    <li><strong>TPM (tokens per minute)</strong>: Total tokens consumed in the sliding window exceeds the limit. Controls bandwidth consumption.</li>
+    <li><strong>Concurrency</strong>: Number of requests being processed at a single moment exceeds the limit. Prevents burst traffic from overwhelming the upstream.</li>
+  </ul>
+
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body"><code>429</code> means your own quota is exceeded — reduce call frequency or contact your admin to raise the limit. <code>503</code> means all platform upstreams are unavailable — retry after a short wait. Handle them differently; do not confuse the two.</div></div>
+
+  <h2>Data Security</h2>
+  <ul>
+    <li><strong>Transport encryption</strong>: All API communication requires TLS 1.2 or higher. Plaintext HTTP access is not supported.</li>
+    <li><strong>Key security</strong>: API Keys (<code>rk-</code> prefix) are stored on the platform side as irreversible hashes; plaintext is shown only at creation time. Upstream provider credentials are encrypted and managed by the platform — callers cannot access them.</li>
+    <li><strong>Log scope</strong>: The platform records metadata for each call (for billing and monitoring). Request bodies (prompts) and response content are not persisted by the gateway; data is discarded after forwarding. Call metadata is retained for <strong>90 days</strong> and automatically deleted thereafter.</li>
+  </ul>
+</section>
+
+<!-- ========== Model Fallbacks ========== -->
+<section id="fallbacks">
+  <div class="page-breadcrumb">Features</div>
+  <h1 class="page-title">Model Fallbacks</h1>
+
+  <p>Model Fallbacks is the platform's built-in high-availability mechanism. When a provider experiences a service outage, response timeout, or rate limit, the platform attempts to reroute the request to the next healthy backup provider. Callers usually do not need to handle the switch directly, and responses remain OpenAI-compatible.</p>
+
+  <h2>Trigger Conditions</h2>
+  <ul>
+    <li><strong>5xx service error</strong>: Upstream returns a server-side error. The platform immediately switches to the next candidate provider and retries.</li>
+    <li><strong>Timeout (TTFB &gt; 30s)</strong>: Treated the same as a 5xx — triggers a provider switch.</li>
+    <li><strong>429 provider rate-limited</strong>: The rate-limited credential enters cooldown and is temporarily removed from the candidate pool. Requests are forwarded to other available providers.</li>
+    <li><strong>4xx (except 429) — no switch</strong>: Client errors such as invalid parameters or model not found are issues with the request itself. The error is returned directly; no provider switch is triggered.</li>
+  </ul>
+
+  <h2>Circuit Breaker &amp; Recovery</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Fault Detection</div><div class="step-desc">When an upstream returns a 5xx or times out, that provider is marked as degraded and its weight in the candidate pool is temporarily reduced.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Rate-Limit Cooldown</div><div class="step-desc">When an upstream returns 429, the rate-limited credential enters cooldown and is temporarily removed from the candidate pool, preventing repeated requests to an overloaded provider.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Transparent Failover</div><div class="step-desc">The request is automatically forwarded to the next healthy candidate provider. The caller does not notice the switch; the response format is identical to a normal call.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Auto Recovery</div><div class="step-desc">After the cooldown period ends, the provider re-enters the candidate pool. The platform verifies health via a probe request and gradually restores its weight once confirmed available.</div></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Full Degradation</div><div class="step-desc">If all candidate providers are unavailable, the platform returns <code>503 Service Unavailable</code>. At this point, application-side fallback handling is required.</div></div></div>
+  </div>
+
+  <h2>Handling 503 Full Degradation</h2>
+  <p>A <code>503</code> only occurs when all upstreams are simultaneously unavailable. At that point, your application needs to intervene. Exponential backoff retry is recommended:</p>
+  <div class="tab-group" id="tg-fallback">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('fallback','python',this)">Python</button>
+      <button class="tab-btn" onclick="switchTab('fallback','nodejs',this)">Node.js</button>
+    </div>
+    <div class="tab-pane active" data-lang="python">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-python">import time
+from openai import OpenAI, APIStatusError
+
+client = OpenAI(
+    api_key="rk-YOUR_API_KEY",
+    base_url="https://api.raytone.ai/v1",
+    timeout=65.0,
+)
+
+def chat_with_retry(messages: list, model: str = "glm-5.1") -> str:
+    for attempt in range(3):
+        try:
+            resp = client.chat.completions.create(model=model, messages=messages)
+            return resp.choices[0].message.content
+        except APIStatusError as e:
+            if e.status_code == 503 and attempt < 2:
+                time.sleep(2 ** attempt)  # 1s, 2s
+                continue
+            raise
+
+result = chat_with_retry([{"role": "user", "content": "Hello"}])
+print(result)</code></pre>
+      </div>
+    </div>
+    <div class="tab-pane" data-lang="nodejs">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-javascript">import OpenAI, { APIError } from 'openai';
+
+const client = new OpenAI({
+  apiKey: 'rk-YOUR_API_KEY',
+  baseURL: 'https://api.raytone.ai/v1',
+  timeout: 65_000,
+});
+
+async function chatWithRetry(messages, model = 'glm-5.1') {
+  for (let attempt = 0; attempt &lt; 3; attempt++) {
+    try {
+      const resp = await client.chat.completions.create({ model, messages });
+      return resp.choices[0].message.content;
+    } catch (err) {
+      if (err instanceof APIError && err.status === 503 && attempt &lt; 2) {
+        await new Promise(r => setTimeout(r, 1000 * 2 ** attempt));
+        continue;
+      }
+      throw err;
+    }
+  }
+}
+
+const result = await chatWithRetry([{ role: 'user', content: 'Hello' }]);
+console.log(result);</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body"><code>429</code> means your own quota is exceeded — reduce call frequency or contact your admin to raise the limit. <code>503</code> means all platform upstreams are unavailable — retry after a short wait. Handle them differently; do not confuse the two.</div></div>
+</section>
+
+<!-- ========== Usage Analytics ========== -->
+<section id="usage-stats">
+  <div class="page-breadcrumb">Features</div>
+  <h1 class="page-title">Usage Analytics</h1>
+
+  <p>The Usage Analytics page provides a multi-dimensional view of all API calls under your account, covering token consumption, request counts, spend trends, and model distribution. Filter freely by time range, API Key, and model to help your team track resource usage in real time, identify anomalous spikes, and make data-driven decisions for cost control and budget planning.</p>
+
+  <h2>View Usage</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Go to Usage Analytics</div><div class="step-desc">Log in to the console and click "Usage Analytics" in the left menu.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Set Filters</div><div class="step-desc">Choose a time range (preset 7 / 30 / 90 days or a custom interval). Use the dropdowns to filter by a specific API Key or type a model name keyword.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">View Metrics &amp; Charts</div><div class="step-desc">Key summary metrics are shown at the top. The chart area below provides trends, composition breakdowns, and hourly distribution. The detail table at the bottom supports keyword search and pagination.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Export Detailed Data</div><div class="step-desc">Click "Export CSV" in the upper right to download all call records matching the current filters — for financial reconciliation or in-depth analysis.</div></div></div>
+  </div>
+
+  <h2>Key Metrics</h2>
+  <ul>
+    <li><strong>Token Usage</strong>: Total tokens consumed and total requests in the time range — reflects overall usage scale.</li>
+    <li><strong>Spend</strong>: Total cost (__RAYTONE_PLATFORM_CURRENCY_CODE__) and average price per million tokens — useful for comparing cost efficiency across models.</li>
+    <li><strong>Avg Tokens</strong>: Average token consumption per call — helps assess prompt design efficiency.</li>
+    <li><strong>Active Keys</strong>: Ratio of keys with calls in the period to total enabled keys — quickly identify idle keys.</li>
+    <li><strong>Model Count</strong>: Number of distinct models called in the period — reflects diversity of model usage.</li>
+  </ul>
+
+  <h2>Chart Descriptions</h2>
+  <ul>
+    <li><strong>Usage Trend</strong>: A day-aggregated area chart, switchable between Token usage, request count, or spend (__RAYTONE_PLATFORM_CURRENCY_CODE__). Clearly shows how usage changes over time.</li>
+    <li><strong>Token Breakdown</strong>: Pie chart splitting consumption into Input / Cache Read / Cache Write / Output — showing proportion and absolute value of each type, useful for optimizing cache hit strategy.</li>
+    <li><strong>Hourly Activity</strong>: A 24-hour bar chart in local time. Helps identify peak call hours for rate-limiting strategy and capacity planning.</li>
+  </ul>
+
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">The detail table aggregates by Date × API Key × Model, showing 20 rows per page. The exported CSV contains all data matching the current filters — not limited by pagination.</div></div>
+</section>
+
+<!-- ========== Claude Code ========== -->
+<section id="tool-claude-code">
+  <div class="page-breadcrumb">Integrations</div>
+  <h1 class="page-title">Claude Code</h1>
+  <p>Claude Code is Anthropic's AI coding CLI. This integration uses Raytone's Anthropic-compatible endpoint to map Claude Code requests to a model currently listed by Raytone. Confirm endpoint compatibility and copy a live catalog model name before use; model availability and redundancy are not guaranteed by the tool configuration.</p>
+
+  <h2>Installation</h2>
+  <h4>Prerequisites</h4>
+  <ul>
+    <li>Node.js 18+ (<a href="https://nodejs.org/" target="_blank">nodejs.org</a> — download the LTS version)</li>
+    <li>Windows users also need Git Bash and to enable script execution policy</li>
+  </ul>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <pre><code class="language-bash">npm install -g @anthropic-ai/claude-code
+claude --version   # verify installation</code></pre>
+  </div>
+
+  <h2>Configuration</h2>
+  <p>Create or edit <code>~/.claude/settings.json</code>:</p>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <pre><code class="language-javascript">{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.raytone.ai",
+    "ANTHROPIC_AUTH_TOKEN": "rk-YOUR_API_KEY",
+    "ANTHROPIC_MODEL": "glm-5.1",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-5.1",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "glm-5.1",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "glm-5-turbo",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "glm-5-turbo"
+  }
+}</code></pre>
+  </div>
+  <p style="font-size:13px;color:var(--text-muted)">Config file path: Windows: <code>C:\Users\username\.claude\settings.json</code>, macOS/Linux: <code>~/.claude/settings.json</code>.</p>
+
+  <h4>Configuration Reference</h4>
+  <table>
+    <thead><tr><th>Key</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>ANTHROPIC_BASE_URL</code></td><td>Token Platform base URL (without /v1)</td></tr>
+      <tr><td><code>ANTHROPIC_AUTH_TOKEN</code></td><td>Token Platform API Key; skips OAuth login when set</td></tr>
+      <tr><td><code>ANTHROPIC_MODEL</code></td><td>Default primary model</td></tr>
+      <tr><td><code>ANTHROPIC_DEFAULT_OPUS_MODEL</code></td><td>Model mapped to Opus-class requests</td></tr>
+      <tr><td><code>ANTHROPIC_DEFAULT_SONNET_MODEL</code></td><td>Model mapped to Sonnet-class requests</td></tr>
+      <tr><td><code>ANTHROPIC_DEFAULT_HAIKU_MODEL</code></td><td>Model for fast/lightweight tasks</td></tr>
+      <tr><td><code>CLAUDE_CODE_SUBAGENT_MODEL</code></td><td>Model for Subagent calls</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Or configure via environment variables</h2>
+  <div class="tab-group" id="tg-cc-env">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('cc-env','mac',this)">macOS / Linux</button>
+      <button class="tab-btn" onclick="switchTab('cc-env','win',this)">Windows PowerShell</button>
+    </div>
+    <div class="tab-pane active" data-lang="mac">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-bash">export ANTHROPIC_BASE_URL="https://api.raytone.ai"
+export ANTHROPIC_AUTH_TOKEN="rk-YOUR_API_KEY"</code></pre>
+      </div>
+    </div>
+    <div class="tab-pane" data-lang="win">
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code class="language-bash">$env:ANTHROPIC_BASE_URL="https://api.raytone.ai"
+$env:ANTHROPIC_AUTH_TOKEN="rk-YOUR_API_KEY"</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <h2>Start Using</h2>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <pre><code class="language-bash">cd /your/project
+claude</code></pre>
+  </div>
+  <div class="callout tip"><span class="callout-icon">☆</span><div class="callout-body">Once configured, Claude Code will skip the OAuth login flow and use Token Platform's model service directly.</div></div>
+</section>
+
+<!-- ========== Codex ========== -->
+<section id="tool-codex">
+  <div class="page-breadcrumb">Integrations</div>
+  <h1 class="page-title">Codex</h1>
+  <p>OpenAI Codex CLI is an AI coding tool focused on code tasks. Through Token Platform, Codex can use a compatible model currently enabled in the Raytone catalog, such as <code>kimi-k2.7-code</code> when available, while usage remains visible in the platform. Recheck the live catalog before copying the example.</p>
+
+  <h2>Installation</h2>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <pre><code class="language-bash">npm install -g @openai/codex</code></pre>
+  </div>
+
+  <h2>Configuration</h2>
+  <h4>~/.codex/config.toml</h4>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <pre><code class="language-bash">model_provider = "tokenplatform"
+model = "kimi-k2.7-code"
+disable_response_storage = true
+preferred_auth_method = "apikey"
+model_reasoning_effort = "low"
+
+[model_providers.tokenplatform]
+name = "tokenplatform"
+base_url = "https://api.raytone.ai/v1"
+wire_api = "responses"</code></pre>
+  </div>
+
+  <h4>~/.codex/auth.json</h4>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <pre><code class="language-javascript">{
+  "OPENAI_API_KEY": "rk-YOUR_API_KEY"
+}</code></pre>
+  </div>
+
+  <table>
+    <thead><tr><th>Parameter</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>model_provider</code></td><td>Custom provider ID, matching the <code>[model_providers.*]</code> section below</td></tr>
+      <tr><td><code>model</code></td><td>Model ID to use</td></tr>
+      <tr><td><code>base_url</code></td><td>Token Platform API URL (with /v1)</td></tr>
+      <tr><td><code>wire_api</code></td><td>API protocol type — set to <code>responses</code></td></tr>
+      <tr><td><code>model_reasoning_effort</code></td><td>Reasoning effort: <code>low</code> / <code>medium</code> / <code>high</code></td></tr>
+    </tbody>
+  </table>
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">Config file location: Windows: <code>C:\Users\username\.codex\</code>, macOS/Linux: <code>~/.codex/</code>.</div></div>
+</section>
+
+<!-- ========== OpenClaw ========== -->
+<section id="tool-openclaw">
+  <div class="page-breadcrumb">Integrations</div>
+  <h1 class="page-title">OpenClaw</h1>
+  <p>OpenClaw is an open-source terminal AI coding assistant with capabilities including code generation, file read/write, command execution, and multi-turn conversation — well-suited for complex automated coding tasks in local development environments. After connecting to Token Platform, you can access all supported models with a single API Key, without managing separate credentials for each provider. Switching models requires only changing the <code>model</code> field in the config.</p>
+
+  <h2>Installation</h2>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <pre><code class="language-bash">npm install -g openclaw
+openclaw --version   # verify installation</code></pre>
+  </div>
+
+  <h2>Configuration</h2>
+  <p>Edit <code>~/.openclaw/openclaw.json</code>:</p>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <pre><code class="language-javascript">{
+  "models": {
+    "providers": {
+      "tokenplatform": {
+        "name": "Token Platform",
+        "baseUrl": "https://api.raytone.ai/v1",
+        "apiKey": "rk-YOUR_API_KEY",
+        "api": "openai-completions",
+        "models": [
+          { "id": "glm-5.1",                "name": "GLM 5.1" },
+          { "id": "glm-5-turbo",            "name": "GLM 5 Turbo" },
+          { "id": "kimi-k2.6",              "name": "Kimi K2.6" },
+          { "id": "kimi-k2.7-code",         "name": "Kimi K2.7 Code" }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": { "primary": "tokenplatform/kimi-k2.7-code" }
+    }
+  }
+}</code></pre>
+  </div>
+  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body">Do not commit config files containing <code>apiKey</code> to your repository. Add the config file to <code>.gitignore</code>.</div></div>
+</section>
+
+<!-- ========== Gemini CLI ========== -->
+<section id="tool-gemini">
+  <div class="page-breadcrumb">Integrations</div>
+  <h1 class="page-title">Gemini CLI</h1>
+  <p>Gemini CLI requires a Gemini-compatible protocol and model. Use this integration only when the live Raytone catalog explicitly lists a compatible Gemini model and Raytone Support confirms the endpoint; otherwise use an OpenAI-compatible client instead.</p>
+
+  <h2>Installation</h2>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <pre><code class="language-bash">npm install -g @google/gemini-cli</code></pre>
+  </div>
+
+  <h2>Configuration</h2>
+  <h4>~/.gemini/.settings.json</h4>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <pre><code class="language-javascript">{
+  "model": { "name": "MODEL_FROM_LIVE_CATALOG" },
+  "general": { "previewFeatures": true },
+  "security": { "auth": { "selectedType": "gemini-api-key" } }
+}</code></pre>
+  </div>
+
+  <h4>~/.gemini/.env</h4>
+  <div class="standalone-code">
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    <pre><code class="language-bash">GEMINI_API_KEY=rk-YOUR_API_KEY
+GOOGLE_GEMINI_BASE_URL=https://api.raytone.ai</code></pre>
+  </div>
+
+  <table>
+    <thead><tr><th>Parameter</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>model.name</code></td><td>A compatible Gemini model ID from the live Raytone catalog; do not guess this value</td></tr>
+      <tr><td><code>GEMINI_API_KEY</code></td><td>Token Platform API Key</td></tr>
+      <tr><td><code>GOOGLE_GEMINI_BASE_URL</code></td><td>Token Platform base URL (without /v1)</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body">Set the <code>.env</code> file permissions to 600 (<code>chmod 600 ~/.gemini/.env</code>) to protect your API Key from being read by other processes.</div></div>
+</section>
+
+<!-- ========== Cursor ========== -->
+<section id="tool-cursor">
+  <div class="page-breadcrumb">Integrations</div>
+  <h1 class="page-title">Cursor</h1>
+  <p>Cursor is a VSCode-based AI-native code editor with built-in code completion, conversational programming, code explanation, and multi-file refactoring — one of the leading AI-assisted development tools. Simply replace the API Key with your Token Platform key and point the Base URL at the platform endpoint in Cursor's settings. You can then call multiple provider models through the platform, and view usage and costs centrally in the console.</p>
+
+  <h2>Configuration Steps</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Open Cursor Settings</div><div class="step-desc">Press <code>Ctrl+,</code> (Windows) or <code>Cmd+,</code> (macOS) to open Settings, go to the <strong>Models</strong> page, and expand the <strong>API Keys</strong> section.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Set API Key and Base URL</div><div class="step-desc">Fill in the following two fields and enable the corresponding toggles:</div></div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Field</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>OpenAI API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
+      <tr><td>Override OpenAI Base URL</td><td><code>https://api.raytone.ai/v1</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="steps">
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Add Custom Models</div><div class="step-desc">On the Models page, click <strong>+ Add Custom Model</strong>, enter a model ID supported by Token Platform, and enable the toggle for that model.</div></div></div>
+  </div>
+
+  <h4>Current Model Examples</h4>
+  <table>
+    <thead><tr><th>Model ID</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>glm-5.1</code></td><td>Current catalog example; verify availability before use</td></tr>
+      <tr><td><code>glm-5-turbo</code></td><td>Current catalog example; verify availability before use</td></tr>
+      <tr><td><code>kimi-k2.6</code></td><td>Current catalog example; verify availability before use</td></tr>
+      <tr><td><code>kimi-k2.7-code</code></td><td>Current coding-model example; verify availability before use</td></tr>
+    </tbody>
+  </table>
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">The Base URL must include the <code>/v1</code> suffix. After adding a custom model, toggle its switch to the enabled state before using it.</div></div>
+</section>
+
+<!-- ========== Cline ========== -->
+<section id="tool-cline">
+  <div class="page-breadcrumb">Integrations</div>
+  <h1 class="page-title">Cline</h1>
+  <p>Cline is a powerful VSCode AI coding extension that autonomously handles complex tasks including code writing, terminal commands, file operations, and browser interaction — one of the most capable IDE AI Agents available. Token Platform is compatible with Cline's OpenAI integration protocol. Once configured, you can dispatch models through the platform without maintaining separate credentials for each provider inside Cline.</p>
+
+  <h2>Protocol-specific mode</h2>
+  <p>Use a non-OpenAI protocol mode only when Raytone Support confirms that the required endpoint and a compatible live model are enabled:</p>
+  <table>
+    <thead><tr><th>Field</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>API Provider</td><td>OpenRouter</td></tr>
+      <tr><td>Base URL</td><td><code>https://api.raytone.ai</code></td></tr>
+      <tr><td>API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
+      <tr><td>Model</td><td>Exact compatible <code>modelName</code> from the live catalog</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Connect OpenAI Compatible Models (OpenAI Compatible Mode)</h2>
+  <p>In the Cline extension settings, select <strong>OpenAI Compatible</strong> as the API Provider:</p>
+  <table>
+    <thead><tr><th>Field</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>API Provider</td><td>OpenAI Compatible</td></tr>
+      <tr><td>Base URL</td><td><code>https://api.raytone.ai/v1</code></td></tr>
+      <tr><td>API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
+      <tr><td>Model</td><td><code>glm-5.1</code>, <code>kimi-k2.7-code</code>, or another current catalog model</td></tr>
+    </tbody>
+  </table>
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">Protocol-specific modes may use a different Base URL. Prefer OpenAI Compatible mode with the documented <code>/v1</code> endpoint unless Raytone Support confirms another configuration.</div></div>
+</section>
+
+<!-- ========== CherryStudio ========== -->
+<section id="tool-cherrystudio">
+  <div class="page-breadcrumb">Integrations</div>
+  <h1 class="page-title">CherryStudio</h1>
+  <p>CherryStudio is a cross-platform desktop AI client supporting multi-model chat, knowledge base management, document parsing, and custom assistants — with a friendly UI suitable for everyday use by non-developers. CherryStudio is compatible with the OpenAI API format. Just enter the Token Platform endpoint address and API Key in the model provider settings to access all supported models through the platform, with usage and costs managed centrally.</p>
+
+  <h2>Configuration Steps</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Add a Service Provider</div><div class="step-desc">Open CherryStudio, go to <strong>Settings → Model Services</strong>, click "Add", select <strong>OpenAI</strong> as the type, and name it <strong>Token Platform</strong>.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Configure API Info</div><div class="step-desc">Fill in the following two fields:</div></div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Field</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
+      <tr><td>API URL</td><td><code>https://api.raytone.ai</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="steps">
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Refresh Model List</div><div class="step-desc">Click "Refresh" and CherryStudio will automatically pull all currently available models from Token Platform. Select any model to start chatting.</div></div></div>
+  </div>
+  <div class="callout tip"><span class="callout-icon">☆</span><div class="callout-body">Once configured, you can access all provider models supported by Token Platform from CherryStudio, enjoying a unified chat experience.</div></div>
+</section>
+
+<!-- ========== Dify ========== -->
+<section id="tool-dify">
+  <div class="page-breadcrumb">Integrations</div>
+  <h1 class="page-title">Dify</h1>
+  <p>Dify is an open-source LLM application development platform offering visual AI workflow orchestration, RAG knowledge bases, Agent building, and API publishing — ideal for rapidly building enterprise-grade AI applications. Dify supports custom OpenAI-compatible endpoints. Once Token Platform is configured as a model provider, you can call all platform models from any Dify workflow, with usage and costs managed centrally — no need to maintain separate provider credentials in each workflow.</p>
+
+  <h2>Configuration Steps</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Install the Model Provider Plugin</div><div class="step-desc">In the Dify admin, go to <strong>Settings → Model Providers</strong>, find and install the <strong>OpenAI-API-compatible</strong> plugin.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Add a Model Configuration</div><div class="step-desc">Click "Add Model" and fill in the following parameters:</div></div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Model Name</td><td><code>glm-5.1</code> (or another current catalog <code>modelName</code>)</td></tr>
+      <tr><td>API Endpoint</td><td><code>https://api.raytone.ai/v1</code></td></tr>
+      <tr><td>API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="steps">
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Use in Applications</div><div class="step-desc">Once configured, you can select this model in any Dify application type: Chat, Text Generation, Agent, Workflow, and more. You can add multiple model configs and pick the best model for each scenario.</div></div></div>
+  </div>
+  <div class="callout tip"><span class="callout-icon">☆</span><div class="callout-body">Repeat step 2 for multiple live catalog models, such as <code>glm-5.1</code> and <code>kimi-k2.7-code</code>, and recheck the catalog when availability changes.</div></div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section id="faq">
+  <div class="page-breadcrumb">Help</div>
+  <h1 class="page-title">FAQ</h1>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">I have existing OpenAI code. How do I migrate to Token Platform?</div>
+    <div class="faq-a">Usually only two changes are needed: ① Replace <code>api_key</code> with your Token Platform <code>rk-</code> prefixed Key; ② Change <code>base_url</code> to the model gateway address shown on the API Keys page. Most business logic does not need to change because model calls stay OpenAI-compatible.</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">What is the model ID format? How can I see which models are available?</div>
+    <div class="faq-a">Use the catalog's exact <code>modelName</code> without a provider prefix. Current examples include <code>glm-5.1</code> and <code>kimi-k2.6</code>, but the console Models page is the source of truth. In an authenticated console context, use <code>GET /api/v1/models/catalog</code>.</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">How do I know when a streaming response is complete?</div>
+    <div class="faq-a">Receiving <code>data: [DONE]</code> signals the end of the streaming response. On a normal completion, the last substantive chunk will have <code>choices[0].finish_reason</code> set to <code>stop</code> (natural end) or <code>length</code> (max_tokens reached). Do not rely on connection close to detect completion — use <code>[DONE]</code>.</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">What should I do when I receive a 429 error?</div>
+    <div class="faq-a">429 indicates a rate limit was exceeded. There are several sub-cases:<br>
+    • <code>rpm_exceeded</code>: Requests per minute exceeded — wait for the current minute window to reset<br>
+    • <code>tpm_exceeded</code>: Tokens per minute exceeded — reduce token usage per request<br>
+    • <code>concurrency_exceeded</code>: Concurrency exceeded — wait for in-flight requests to complete<br>
+    The response header <code>Retry-After</code> indicates the suggested wait time in seconds. Implement exponential backoff retry logic.</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">How does the platform automatically switch providers when one goes down?</div>
+    <div class="faq-a">Automatic failover and circuit breakers are built in — no special client-side handling is required. When a provider fails, the platform automatically routes the request to a backup provider. From the client's perspective, only a slightly longer response time is noticeable.</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">How do I fix a context_length_exceeded error?</div>
+    <div class="faq-a">This means the total token count of your messages exceeds the model's context window limit. Solutions: ① Count tokens and truncate input proactively; ② Choose a live model whose catalog entry shows a larger context window; ③ Keep only the most recent conversation turns; ④ Summarize long documents before passing them in.</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">How do I create API Keys with different permissions for my team?</div>
+    <div class="faq-a">On the "API Keys" page in the console, you can configure the following per Key: allowed model list, monthly token usage cap, and RPM limit. We recommend creating separate Keys for different projects and different environments (dev / staging / prod) for permission isolation and usage tracking.</div>
+  </div>
+</section>
+
+</div><!-- content-inner -->
+</main><!-- content-area -->
+
+<!-- On This Page -->
+<aside class="on-this-page" id="onThisPage">
+  <p class="otp-title">On this page</p>
+  <nav id="otpNav"></nav>
+</aside>
+
+</div><!-- layout -->
+
+<script>
+// ===== Navigation =====
+function navTo(id, el) {
+  event.preventDefault();
+  document.querySelectorAll('section[id]').forEach(s => s.classList.remove('active'));
+  const sec = document.getElementById(id);
+  if (sec) sec.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('mainContent').scrollTo(0, 0);
+  history.pushState(null, '', '#' + id);
+  buildOTP(sec);
+}
+
+// ===== Tab Groups =====
+function switchTab(groupId, lang, btn) {
+  const group = document.getElementById('tg-' + groupId);
+  group.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  group.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  const pane = group.querySelector('[data-lang="' + lang + '"]');
+  if (pane) pane.classList.add('active');
+}
+
+// ===== Copy =====
+function copyCode(btn) {
+  const wrap = btn.closest('.code-wrap, .standalone-code, .tab-pane');
+  const code = wrap ? wrap.querySelector('code') : null;
+  if (!code) return;
+  navigator.clipboard.writeText(code.innerText).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = orig, 2000);
+  });
+}
+
+// ===== FAQ =====
+function toggleFaq(item) {
+  item.classList.toggle('open');
+}
+
+// ===== On This Page =====
+function buildOTP(section) {
+  const nav = document.getElementById('otpNav');
+  if (!nav || !section) { if (nav) nav.innerHTML = ''; return; }
+  const headings = section.querySelectorAll('h2, h3');
+  if (headings.length === 0) { nav.innerHTML = ''; return; }
+  nav.innerHTML = '';
+  headings.forEach(h => {
+    const a = document.createElement('a');
+    a.className = 'otp-link';
+    a.textContent = h.textContent.trim();
+    a.href = '#';
+    a.style.paddingLeft = h.tagName === 'H3' ? '20px' : '12px';
+    a.style.fontSize = h.tagName === 'H3' ? '12px' : '13px';
+    nav.appendChild(a);
+  });
+}
+
+// ===== Chapter prev/next =====
+(function() {
+  const items = [...document.querySelectorAll('.nav-item')];
+  const pages = items.map(el => ({ id: el.getAttribute('href').replace('#',''), title: el.textContent.trim(), el }));
+  pages.forEach((page, idx) => {
+    const sec = document.getElementById(page.id);
+    if (!sec) return;
+    const prev = pages[idx - 1];
+    const next = pages[idx + 1];
+    const bar = document.createElement('div');
+    bar.className = 'chapter-nav';
+    if (prev) {
+      const btn = document.createElement('button');
+      btn.className = 'chapter-btn';
+      btn.innerHTML = '<span class="chapter-arrow">←</span><div><div class="chapter-label">Previous</div><div class="chapter-title">' + prev.title + '</div></div>';
+      btn.onclick = () => {
+        document.querySelectorAll('section[id]').forEach(s => s.classList.remove('active'));
+        document.getElementById(prev.id)?.classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        prev.el.classList.add('active');
+        document.getElementById('mainContent').scrollTo(0,0);
+        history.pushState(null,'','#'+prev.id);
+        buildOTP(document.getElementById(prev.id));
+      };
+      bar.appendChild(btn);
+    } else {
+      bar.appendChild(Object.assign(document.createElement('div'), {className:'chapter-spacer'}));
+    }
+    if (next) {
+      const btn = document.createElement('button');
+      btn.className = 'chapter-btn';
+      btn.style.textAlign = 'right';
+      btn.innerHTML = '<div><div class="chapter-label">Next</div><div class="chapter-title">' + next.title + '</div></div><span class="chapter-arrow">→</span>';
+      btn.onclick = () => {
+        document.querySelectorAll('section[id]').forEach(s => s.classList.remove('active'));
+        document.getElementById(next.id)?.classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        next.el.classList.add('active');
+        document.getElementById('mainContent').scrollTo(0,0);
+        history.pushState(null,'','#'+next.id);
+        buildOTP(document.getElementById(next.id));
+      };
+      bar.appendChild(btn);
+    } else {
+      bar.appendChild(Object.assign(document.createElement('div'), {className:'chapter-spacer'}));
+    }
+    sec.appendChild(bar);
+  });
+})();
+
+// ===== Init =====
+document.addEventListener('DOMContentLoaded', () => {
+  hljs.highlightAll();
+  const hash = location.hash.replace('#','') || 'intro';
+  const initSec = document.getElementById(hash);
+  const initLink = document.querySelector('.nav-item[href="#' + hash + '"]');
+  document.querySelectorAll('section[id]').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (initSec) {
+    initSec.classList.add('active');
+    if (initLink) initLink.classList.add('active');
+    buildOTP(initSec);
+  } else {
+    document.getElementById('intro')?.classList.add('active');
+    document.querySelector('.nav-item[href="#intro"]')?.classList.add('active');
+    buildOTP(document.getElementById('intro'));
+  }
+});
+hljs.highlightAll();
+</script>
+</body>
+</html>

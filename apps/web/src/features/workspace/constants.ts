@@ -1,0 +1,1 @@
+export const LOW_BALANCE_THRESHOLD_CENTS = 1000; // $10
