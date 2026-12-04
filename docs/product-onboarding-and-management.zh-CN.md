@@ -234,7 +234,7 @@ PAYG 相关：
 
 自营 TokenPlan / CodingPlan：
 
-- `features/subscription/pages/raytone-benefits.tsx`：查询自营产品套餐、订阅和促销。
+- `features/subscription/pages/stsoft-benefits.tsx`：查询自营产品套餐、订阅和促销。
 - `features/subscription/pages/subscription.tsx`：查询当前订阅、credits，并展示 entitlement 专属 Key 区块。
 - `features/subscription/components/coding-plan-key-section.tsx`：创建和管理 entitlement 专属 Key。
 

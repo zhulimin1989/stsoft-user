@@ -1,5 +1,5 @@
 import { ConfigService } from '@nestjs/config';
-import { EnterpriseAdminError as E } from '@ruidong/shared';
+import { EnterpriseAdminError as E } from '@stsoft/shared';
 import { EnterpriseAdminCreationInternalService } from './enterprise-admin-creation-internal.service';
 
 const context = (operatorId = 'review-operator') => ({

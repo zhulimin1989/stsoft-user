@@ -1,6 +1,6 @@
 # API Key 管理
 
-API Key 是访问睿动模型调用网关的身份凭证。每次模型请求都需要在 `Authorization` 请求头中以 Bearer 方式携带有效 Key。平台依据 Key 完成鉴权、模型权限校验、限流与预算控制，并将本次调用的 Token 消耗与费用关联到对应 Key。
+API Key 是访问石棠模型调用网关的身份凭证。每次模型请求都需要在 `Authorization` 请求头中以 Bearer 方式携带有效 Key。平台依据 Key 完成鉴权、模型权限校验、限流与预算控制，并将本次调用的 Token 消耗与费用关联到对应 Key。
 
 ## 鉴权方式
 
@@ -13,12 +13,12 @@ Authorization: Bearer rk-你的APIKey
 - API Key 以 `rk-` 开头。
 - 每次请求都需携带；缺失或无效时返回 `401`。
 
-> **安全提示**：完整 Key 仅在创建时显示一次，平台不存储明文。请勿将 Key 硬编码到代码中或提交到代码仓库，推荐通过环境变量注入（如 `RAYTONE_API_KEY`）。Key 泄露后请立即在控制台「API 密钥」页删除并重新创建。
+> **安全提示**：完整 Key 仅在创建时显示一次，平台不存储明文。请勿将 Key 硬编码到代码中或提交到代码仓库，推荐通过环境变量注入（如 `STSOFT_API_KEY`）。Key 泄露后请立即在控制台「API 密钥」页删除并重新创建。
 
 ## 创建 API Key
 
 1. **进入「API 密钥」页面**
-   登录控制台，在左侧菜单点击[「API 密钥」](https://platform.iruidong.com/api-keys)。先确认页面顶部的[当前工作区](https://platform.iruidong.com/workspace)正确，因为密钥会归属于当前工作区。
+   登录控制台，在左侧菜单点击[「API 密钥」](https://platform.istsoft.com/api-keys)。先确认页面顶部的[当前工作区](https://platform.istsoft.com/workspace)正确，因为密钥会归属于当前工作区。
 
 2. **填写密钥信息**
    点击右上角「+ 新建 API 密钥」，在弹窗中分三组按需配置（详见下方〔密钥可设置项〕）：基础信息、流控限制、请求护栏。填好后点「创建密钥」。建议为每个环境或应用单独创建密钥，便于停用、限额与审计。
@@ -32,8 +32,8 @@ Authorization: Bearer rk-你的APIKey
 ## 在请求中使用（示例）
 
 ```bash
-curl https://api.iruidong.com/v1/chat/completions \
-  -H "Authorization: Bearer $RAYTONE_API_KEY" \
+curl https://api.istsoft.com/v1/chat/completions \
+  -H "Authorization: Bearer $STSOFT_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "模型名称",
@@ -41,7 +41,7 @@ curl https://api.iruidong.com/v1/chat/completions \
   }'
 ```
 
-推荐将 Key 存入环境变量（如 `RAYTONE_API_KEY`），而不是写死在代码里。
+推荐将 Key 存入环境变量（如 `STSOFT_API_KEY`），而不是写死在代码里。
 
 ## 密钥可设置项
 

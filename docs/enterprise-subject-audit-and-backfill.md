@@ -6,14 +6,14 @@
 
 `EnterpriseSubjectKeyService.normalize` 对历史明文先 trim、再 uppercase，随后验证18位字符集合 `0-9A-HJ-NP-RTUWXY`。不删除内部空白、不做模糊匹配或相似字符替换，不把格式验证当作企业核验。原资料字段仍走原字段加密；扫描原始 Prisma 返回的 uscc 必须用 CryptoService 解密后规范化。
 
-键为 HMAC-SHA256，32字节独立 `ENTERPRISE_USCC_HMAC_KEY`，输入域 `ruidong:enterprise-uscc:v1\0` 后接规范 USCC。缺失、非64hex、复用字段加密或手机号盲索引密钥时拒绝生成键，无明文退化。旧自助尚未调用新键服务，兼容部署不会因暂缺新配置改变旧流程。所有共同 writer 使用同一密钥；禁止滚动部署时混用密钥。`keyIdentity` 是固定哨兵码的域 HMAC，用于比对扫描和执行是否使用同一密钥，不是密钥本体。密钥轮换需要单独版本/重建索引方案。
+键为 HMAC-SHA256，32字节独立 `ENTERPRISE_USCC_HMAC_KEY`，输入域 `stsoft:enterprise-uscc:v1\0` 后接规范 USCC。缺失、非64hex、复用字段加密或手机号盲索引密钥时拒绝生成键，无明文退化。旧自助尚未调用新键服务，兼容部署不会因暂缺新配置改变旧流程。所有共同 writer 使用同一密钥；禁止滚动部署时混用密钥。`keyIdentity` 是固定哨兵码的域 HMAC，用于比对扫描和执行是否使用同一密钥，不是密钥本体。密钥轮换需要单独版本/重建索引方案。
 
 ## 只读工具与报告
 
 从 User 根目录执行，提前在当前子进程环境提供 `USER_DB_AUDIT_URL`、`ENTERPRISE_USCC_HMAC_KEY`、正确的 `EMAIL_PHONE_ENCRYPTION_KEY`、`BILLING_SERVICE_URL`、`USER_TO_BILLING_TOKEN`；内部版本按运行环境配置。连接串和密钥不写报告、工单或日志。
 
 ```powershell
-pnpm.cmd --filter @ruidong/api exec ts-node scripts/audit-enterprise-subjects.ts --output D:\明确目录\新的扫描报告.json
+pnpm.cmd --filter @stsoft/api exec ts-node scripts/audit-enterprise-subjects.ts --output D:\明确目录\新的扫描报告.json
 ```
 
 必须显式指定 User 审计库连接；不自动继承 DATABASE_URL、不加载部署 .env。生产建议用仅有 User 表 SELECT 权限的账号。工具没有 apply 模式，额外参数被拒绝。输出要求绝对新文件路径，用同目录临时文件和硬链接原子发布，已有报告不覆盖；文件系统不支持硬链接时失败，不退化到覆盖写入。失败不输出原始 Prisma、HTTP 或配置异常，避免连接和资料泄漏。
@@ -28,7 +28,7 @@ User 查询在 REPEATABLE READ + READ ONLY 事务中执行，有30秒单语句�
 
 ## 生产历史主体登记入口
 
-`apps/api/scripts/prepare-prod-enterprise-subjects.cjs` 是北京生产专用入口，但脚本随镜像存在不表示已获生产执行授权。它只接受 `prod-aliyun-beijing`、`raytone-prod-aliyun-beijing`、`ruidong_console`，并强制要求 Pod 实际 namespace 与 production runtime 标记匹配。test/UAT 入口不能通过修改参数或伪装环境复用于生产。
+`apps/api/scripts/prepare-prod-enterprise-subjects.cjs` 是北京生产专用入口，但脚本随镜像存在不表示已获生产执行授权。它只接受 `prod-aliyun-beijing`、`stsoft-prod-aliyun-beijing`、`stsoft_console`，并强制要求 Pod 实际 namespace 与 production runtime 标记匹配。test/UAT 入口不能通过修改参数或伪装环境复用于生产。
 
 入口按 `plan -> validate -> reserve -> reserve` 使用：
 

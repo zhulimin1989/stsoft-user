@@ -15,7 +15,7 @@ COPY apps/web/package.json apps/web/
 RUN pnpm install --frozen-lockfile --prod=false
 COPY packages/shared packages/shared
 COPY apps/web apps/web
-RUN pnpm --filter @ruidong/shared build
+RUN pnpm --filter @stsoft/shared build
 RUN cd apps/web && \
     if [ -n "$VITE_PLATFORM_CURRENCY" ]; then export VITE_PLATFORM_CURRENCY; fi; \
     if [ -n "$VITE_BILLING_CURRENCY" ]; then export VITE_BILLING_CURRENCY; fi; \

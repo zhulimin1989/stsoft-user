@@ -23,7 +23,7 @@ import {
   updateTenantMemberSchema,
   updateTenantSchema,
   WorkspaceMember,
-} from '@ruidong/shared';
+} from '@stsoft/shared';
 import { BillingAccountClient, type BillingWorkspaceBalance } from '../billing/billing-account.client';
 import {
   BillingEnterpriseAccountClient,

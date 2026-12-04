@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { platformBrandName } from "@/features/auth/auth-config";
 
 const navItems = [
   { label: "模型", to: "/models" },
@@ -12,8 +13,12 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/[0.06] bg-background/60 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-        <Link to="/" className="text-xl font-bold tracking-tight text-foreground">
-          睿动
+        <Link to="/" className="inline-flex items-center" aria-label={platformBrandName()}>
+          <img
+            src="/stsoft-logo-full-light.svg"
+            alt={platformBrandName()}
+            className="h-8 w-auto"
+          />
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">

@@ -10,7 +10,7 @@ import {
   Post,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { ApiResponse, InviteMemberResult, Tenant, TenantContext, WorkspaceMember } from '@ruidong/shared';
+import { ApiResponse, InviteMemberResult, Tenant, TenantContext, WorkspaceMember } from '@stsoft/shared';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { CurrentTenantId } from '../common/decorators/current-tenant.decorator';
 import { TenantService, WorkspaceReport } from './tenant.service';

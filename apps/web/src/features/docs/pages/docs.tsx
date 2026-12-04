@@ -953,27 +953,27 @@ const DOC_PAGE_SUBTITLES: Record<string, LabeledText> = {
   },
   "terms-of-service": {
     zh: "查看 {{brand}} 平台服务使用、账户、付款、模型访问、用户内容、责任限制和争议解决条款。",
-    en: "Review Raytone platform terms covering service use, accounts, payments, model access, user content, liability, and disputes.",
+    en: "Review STSoft platform terms covering service use, accounts, payments, model access, user content, liability, and disputes.",
   },
   "privacy-policy": {
     zh: "了解 {{brand}} 如何收集、使用、披露、保留和保护个人数据，以及用户可行使的隐私权利。",
-    en: "Understand how Raytone collects, uses, discloses, retains, and protects personal data, and the privacy rights available to users.",
+    en: "Understand how STSoft collects, uses, discloses, retains, and protects personal data, and the privacy rights available to users.",
   },
   "model-terms": {
     zh: "查看 {{brand}} 平台所接入模型 Provider 的官方服务条款链接。",
-    en: "View official service terms for model providers available through the Raytone platform.",
+    en: "View official service terms for model providers available through the STSoft platform.",
   },
   "recharge-agreement": {
     zh: "了解 {{brand}} 平台充值余额、赠送余额、发票、退款与争议解决的规则。",
-    en: "Understand Raytone recharge balance, bonus balance, invoicing, refunds, and dispute resolution.",
+    en: "Understand STSoft recharge balance, bonus balance, invoicing, refunds, and dispute resolution.",
   },
   "subscription-agreement": {
     zh: "了解 {{brand}} 平台订阅服务的自动续费规则、取消方式与扣费说明。",
-    en: "Learn about auto-renewal rules, cancellation methods, and billing for Raytone subscription services.",
+    en: "Learn about auto-renewal rules, cancellation methods, and billing for STSoft subscription services.",
   },
   "cancellation-agreement": {
     zh: "了解注销 {{brand}} 账号的条件、后果与注意事项。",
-    en: "Learn about the conditions, consequences, and precautions for deleting your Raytone account.",
+    en: "Learn about the conditions, consequences, and precautions for deleting your STSoft account.",
   },
 };
 
@@ -988,17 +988,17 @@ function getDocItem(id: string) {
 
 // 产品简介/API 参考/工具集成等 guide 文档里硬编码的是国际网关地址，作为待替换 key；
 // 展示给用户的实际网关由 getPublicGatewayBaseUrl() 给出（admin /auth/config 下发 →
-// 构建期 VITE_GATEWAY_BASE_URL → 默认 https://api.raytone.ai），与 API Keys 页面一致。
+// 构建期 VITE_GATEWAY_BASE_URL → 默认 https://api.stsoft.ai），与 API Keys 页面一致。
 // 后续域名调整由 configmap/env 驱动，前端无需改代码。
-const DOC_GATEWAY_BASE_URL_PLACEHOLDER = "https://api.raytone.ai";
+const DOC_GATEWAY_BASE_URL_PLACEHOLDER = "https://api.stsoft.ai";
 
 function rewriteApiBaseUrl(html: string): string {
   const gatewayBaseUrl = getPublicGatewayBaseUrl();
   const apiBaseUrl = getPublicApiBaseUrl();
   return html
-    .split("https://api.iruidong.com/v1")
+    .split("https://api.istsoft.com/v1")
     .join(apiBaseUrl)
-    .split("https://api.iruidong.com")
+    .split("https://api.istsoft.com")
     .join(gatewayBaseUrl)
     .split(`${DOC_GATEWAY_BASE_URL_PLACEHOLDER}/v1`)
     .join(apiBaseUrl)

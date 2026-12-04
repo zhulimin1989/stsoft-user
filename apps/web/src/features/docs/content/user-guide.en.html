@@ -279,7 +279,7 @@ td code{font-size:12px}
   </div>
 
   <h2>Direct API Call</h2>
-  <p>The most straightforward approach. Send a standard HTTP request to the model gateway's <code>/v1/chat/completions</code> endpoint, compatible with any language or framework. The examples below use <code>glm-5.1</code>, which was available when this guide was published; use a current <code>modelName</code> from the console model catalog if the catalog changes. Use the gateway Base URL shown on the API Keys page or provided by your team; the examples below use <code>https://api.raytone.ai/v1</code>.</p>
+  <p>The most straightforward approach. Send a standard HTTP request to the model gateway's <code>/v1/chat/completions</code> endpoint, compatible with any language or framework. The examples below use <code>glm-5.1</code>, which was available when this guide was published; use a current <code>modelName</code> from the console model catalog if the catalog changes. Use the gateway Base URL shown on the API Keys page or provided by your team; the examples below use <code>https://api.stsoft.ai/v1</code>.</p>
 
   <div class="callout tip"><span class="callout-icon">☆</span><div class="callout-body">Replace <code>rk-YOUR_API_KEY</code> with a real API Key created in the console. A successful request usually returns <code>choices</code> and <code>usage</code>; if you receive 401, first verify that the Key is complete, active, and paired with the correct Base URL.</div></div>
 
@@ -292,7 +292,7 @@ td code{font-size:12px}
     <div class="tab-pane active" data-lang="curl">
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-        <pre><code class="language-bash">curl https://api.raytone.ai/v1/chat/completions \
+        <pre><code class="language-bash">curl https://api.stsoft.ai/v1/chat/completions \
   -H "Authorization: Bearer rk-YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -311,8 +311,8 @@ td code{font-size:12px}
 from openai import OpenAI
 
 client = OpenAI(
-    api_key=os.environ["RAYTONE_API_KEY"],
-    base_url="https://api.raytone.ai/v1"
+    api_key=os.environ["STSOFT_API_KEY"],
+    base_url="https://api.stsoft.ai/v1"
 )
 
 response = client.chat.completions.create(
@@ -333,8 +333,8 @@ print(f"Tokens used: {response.usage.total_tokens}")</code></pre>
         <pre><code class="language-javascript">import OpenAI from 'openai';
 
 const client = new OpenAI({
-  apiKey: process.env.RAYTONE_API_KEY,
-  baseURL: 'https://api.raytone.ai/v1',
+  apiKey: process.env.STSOFT_API_KEY,
+  baseURL: 'https://api.stsoft.ai/v1',
 });
 
 const response = await client.chat.completions.create({
@@ -367,7 +367,7 @@ console.log('Tokens used:', response.usage.total_tokens);</code></pre>
 # Only change these two lines
 client = OpenAI(
     api_key="rk-YOUR_API_KEY",           # Replace with your Token Platform API Key
-    base_url="https://api.raytone.ai/v1" # Replace with Token Platform base URL
+    base_url="https://api.stsoft.ai/v1" # Replace with Token Platform base URL
 )
 
 # Business call code usually stays the same
@@ -386,7 +386,7 @@ print(response.choices[0].message.content)</code></pre>
 // Only change these two lines
 const client = new OpenAI({
   apiKey: 'rk-YOUR_API_KEY',             // Replace with your Token Platform API Key
-  baseURL: 'https://api.raytone.ai/v1',  // Replace with Token Platform base URL
+  baseURL: 'https://api.stsoft.ai/v1',  // Replace with Token Platform base URL
 });
 
 // Business call code usually stays the same
@@ -529,7 +529,7 @@ GET https://&lt;your-console-domain&gt;/api/v1/models/catalog?tag=vision</code><
       <tr><td><code>contextLength</code></td><td>integer | null</td><td>Maximum context window size in tokens. The total tokens across input and conversation history should stay within this value.</td></tr>
       <tr><td><code>maxOutputTokens</code></td><td>integer | null</td><td>Maximum output tokens the model can generate in one request. The actual output length is also constrained by request-level <code>max_tokens</code>.</td></tr>
       <tr><td><code>tags</code> / <code>supportedFeatures</code></td><td>string[]</td><td>Catalog labels and capabilities such as <code>vision</code>, <code>streaming</code>, or <code>function_calling</code>. Use them to filter out models that do not support tool calling or vision input.</td></tr>
-      <tr><td><code>inputPricePerMToken</code> / <code>outputPricePerMToken</code></td><td>number</td><td>Input and output price per one million tokens, in __RAYTONE_PLATFORM_CURRENCY_CODE__. Cache pricing and batch discounts follow the returned fields.</td></tr>
+      <tr><td><code>inputPricePerMToken</code> / <code>outputPricePerMToken</code></td><td>number</td><td>Input and output price per one million tokens, in __STSOFT_PLATFORM_CURRENCY_CODE__. Cache pricing and batch discounts follow the returned fields.</td></tr>
     </tbody>
   </table>
 
@@ -545,7 +545,7 @@ GET https://&lt;your-console-domain&gt;/api/v1/models/catalog?tag=vision</code><
 
   <p>An API Key is the credential for accessing the model gateway. Every model request must carry a valid Key via the <code>Authorization: Bearer</code> header. The platform uses the Key for authentication, model allowlist checks, rate limits, budget controls, and attribution of token usage and cost.</p>
 
-  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body"><strong>Security Notice:</strong> The full Key is shown only once at creation time — the platform does not store it in plaintext. Never hard-code a Key in your source code or commit it to a repository. Inject it via environment variables (e.g., <code>RAYTONE_API_KEY</code>). If a Key is compromised, delete it in the console immediately and create a new one.</div></div>
+  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body"><strong>Security Notice:</strong> The full Key is shown only once at creation time — the platform does not store it in plaintext. Never hard-code a Key in your source code or commit it to a repository. Inject it via environment variables (e.g., <code>STSOFT_API_KEY</code>). If a Key is compromised, delete it in the console immediately and create a new one.</div></div>
 
   <h2>Create an API Key</h2>
   <div class="steps">
@@ -595,7 +595,7 @@ GET https://&lt;your-console-domain&gt;/api/v1/models/catalog?tag=vision</code><
   <h2>Credit Purchase Process</h2>
   <div class="steps">
     <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Go to the Credits page</div><div class="step-desc">Log in to the console and click "Credits" in the left menu. The page shows your available credits and order history.</div></div></div>
-    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Choose an amount</div><div class="step-desc">Select a preset tier or enter a custom amount (minimum __RAYTONE_PLATFORM_CURRENCY_SYMBOL__5.00, maximum __RAYTONE_PLATFORM_CURRENCY_SYMBOL__25,000). Some tiers include bonus credits, which are added to your account simultaneously upon successful payment.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Choose an amount</div><div class="step-desc">Select a preset tier or enter a custom amount (minimum __STSOFT_PLATFORM_CURRENCY_SYMBOL__5.00, maximum __STSOFT_PLATFORM_CURRENCY_SYMBOL__25,000). Some tiers include bonus credits, which are added to your account simultaneously upon successful payment.</div></div></div>
     <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Select a payment method and pay</div><div class="step-desc">Choose Alipay (scan the QR code) or Card (redirected to the payment page to enter credit/debit card details), then confirm to complete payment.</div></div></div>
     <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Credits posted</div><div class="step-desc">After successful payment, the platform receives a real-time callback notification, credits are added automatically, and the page updates instantly. You can start making API calls immediately.</div></div></div>
   </div>
@@ -613,7 +613,7 @@ GET https://&lt;your-console-domain&gt;/api/v1/models/catalog?tag=vision</code><
     <li><strong>Card (credit / debit card)</strong>: Ideal for international users. You're redirected to a payment page to enter card details. Credits post instantly.</li>
   </ul>
 
-  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">All amounts are in __RAYTONE_PLATFORM_CURRENCY_CODE__. Order history is available at the bottom of the Credits page, including amount, payment method, status, and posting time.</div></div>
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">All amounts are in __STSOFT_PLATFORM_CURRENCY_CODE__. Order history is available at the bottom of the Credits page, including amount, payment method, status, and posting time.</div></div>
 </section>
 
 <!-- ========== Streaming ========== -->
@@ -644,7 +644,7 @@ GET https://&lt;your-console-domain&gt;/api/v1/models/catalog?tag=vision</code><
 
 client = OpenAI(
     api_key="rk-YOUR_API_KEY",
-    base_url="https://api.raytone.ai/v1"
+    base_url="https://api.stsoft.ai/v1"
 )
 
 with client.chat.completions.stream(
@@ -666,7 +666,7 @@ with client.chat.completions.stream(
 
 const client = new OpenAI({
   apiKey: 'rk-YOUR_API_KEY',
-  baseURL: 'https://api.raytone.ai/v1',
+  baseURL: 'https://api.stsoft.ai/v1',
   timeout: 60000,
 });
 
@@ -685,7 +685,7 @@ console.log();</code></pre>
     <div class="tab-pane" data-lang="curl">
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-        <pre><code class="language-bash">curl https://api.raytone.ai/v1/chat/completions \
+        <pre><code class="language-bash">curl https://api.stsoft.ai/v1/chat/completions \
   -H "Authorization: Bearer rk-YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Accept: text/event-stream" \
@@ -804,7 +804,7 @@ from openai import OpenAI, APIStatusError
 
 client = OpenAI(
     api_key="rk-YOUR_API_KEY",
-    base_url="https://api.raytone.ai/v1",
+    base_url="https://api.stsoft.ai/v1",
     timeout=65.0,
 )
 
@@ -830,7 +830,7 @@ print(result)</code></pre>
 
 const client = new OpenAI({
   apiKey: 'rk-YOUR_API_KEY',
-  baseURL: 'https://api.raytone.ai/v1',
+  baseURL: 'https://api.stsoft.ai/v1',
   timeout: 65_000,
 });
 
@@ -876,7 +876,7 @@ console.log(result);</code></pre>
   <h2>Key Metrics</h2>
   <ul>
     <li><strong>Token Usage</strong>: Total tokens consumed and total requests in the time range — reflects overall usage scale.</li>
-    <li><strong>Spend</strong>: Total cost (__RAYTONE_PLATFORM_CURRENCY_CODE__) and average price per million tokens — useful for comparing cost efficiency across models.</li>
+    <li><strong>Spend</strong>: Total cost (__STSOFT_PLATFORM_CURRENCY_CODE__) and average price per million tokens — useful for comparing cost efficiency across models.</li>
     <li><strong>Avg Tokens</strong>: Average token consumption per call — helps assess prompt design efficiency.</li>
     <li><strong>Active Keys</strong>: Ratio of keys with calls in the period to total enabled keys — quickly identify idle keys.</li>
     <li><strong>Model Count</strong>: Number of distinct models called in the period — reflects diversity of model usage.</li>
@@ -884,7 +884,7 @@ console.log(result);</code></pre>
 
   <h2>Chart Descriptions</h2>
   <ul>
-    <li><strong>Usage Trend</strong>: A day-aggregated area chart, switchable between Token usage, request count, or spend (__RAYTONE_PLATFORM_CURRENCY_CODE__). Clearly shows how usage changes over time.</li>
+    <li><strong>Usage Trend</strong>: A day-aggregated area chart, switchable between Token usage, request count, or spend (__STSOFT_PLATFORM_CURRENCY_CODE__). Clearly shows how usage changes over time.</li>
     <li><strong>Token Breakdown</strong>: Pie chart splitting consumption into Input / Cache Read / Cache Write / Output — showing proportion and absolute value of each type, useful for optimizing cache hit strategy.</li>
     <li><strong>Hourly Activity</strong>: A 24-hour bar chart in local time. Helps identify peak call hours for rate-limiting strategy and capacity planning.</li>
   </ul>
@@ -896,7 +896,7 @@ console.log(result);</code></pre>
 <section id="tool-claude-code">
   <div class="page-breadcrumb">Integrations</div>
   <h1 class="page-title">Claude Code</h1>
-  <p>Claude Code is Anthropic's AI coding CLI. This integration uses Raytone's Anthropic-compatible endpoint to map Claude Code requests to a model currently listed by Raytone. Confirm endpoint compatibility and copy a live catalog model name before use; model availability and redundancy are not guaranteed by the tool configuration.</p>
+  <p>Claude Code is Anthropic's AI coding CLI. This integration uses STSoft's Anthropic-compatible endpoint to map Claude Code requests to a model currently listed by STSoft. Confirm endpoint compatibility and copy a live catalog model name before use; model availability and redundancy are not guaranteed by the tool configuration.</p>
 
   <h2>Installation</h2>
   <h4>Prerequisites</h4>
@@ -916,7 +916,7 @@ claude --version   # verify installation</code></pre>
     <button class="copy-btn" onclick="copyCode(this)">Copy</button>
     <pre><code class="language-javascript">{
   "env": {
-    "ANTHROPIC_BASE_URL": "https://api.raytone.ai",
+    "ANTHROPIC_BASE_URL": "https://api.stsoft.ai",
     "ANTHROPIC_AUTH_TOKEN": "rk-YOUR_API_KEY",
     "ANTHROPIC_MODEL": "glm-5.1",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-5.1",
@@ -951,14 +951,14 @@ claude --version   # verify installation</code></pre>
     <div class="tab-pane active" data-lang="mac">
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-        <pre><code class="language-bash">export ANTHROPIC_BASE_URL="https://api.raytone.ai"
+        <pre><code class="language-bash">export ANTHROPIC_BASE_URL="https://api.stsoft.ai"
 export ANTHROPIC_AUTH_TOKEN="rk-YOUR_API_KEY"</code></pre>
       </div>
     </div>
     <div class="tab-pane" data-lang="win">
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-        <pre><code class="language-bash">$env:ANTHROPIC_BASE_URL="https://api.raytone.ai"
+        <pre><code class="language-bash">$env:ANTHROPIC_BASE_URL="https://api.stsoft.ai"
 $env:ANTHROPIC_AUTH_TOKEN="rk-YOUR_API_KEY"</code></pre>
       </div>
     </div>
@@ -977,7 +977,7 @@ claude</code></pre>
 <section id="tool-codex">
   <div class="page-breadcrumb">Integrations</div>
   <h1 class="page-title">Codex</h1>
-  <p>OpenAI Codex CLI is an AI coding tool focused on code tasks. Through Token Platform, Codex can use a compatible model currently enabled in the Raytone catalog, such as <code>kimi-k2.7-code</code> when available, while usage remains visible in the platform. Recheck the live catalog before copying the example.</p>
+  <p>OpenAI Codex CLI is an AI coding tool focused on code tasks. Through Token Platform, Codex can use a compatible model currently enabled in the STSoft catalog, such as <code>kimi-k2.7-code</code> when available, while usage remains visible in the platform. Recheck the live catalog before copying the example.</p>
 
   <h2>Installation</h2>
   <div class="standalone-code">
@@ -997,7 +997,7 @@ model_reasoning_effort = "low"
 
 [model_providers.tokenplatform]
 name = "tokenplatform"
-base_url = "https://api.raytone.ai/v1"
+base_url = "https://api.stsoft.ai/v1"
 wire_api = "responses"</code></pre>
   </div>
 
@@ -1044,7 +1044,7 @@ openclaw --version   # verify installation</code></pre>
     "providers": {
       "tokenplatform": {
         "name": "Token Platform",
-        "baseUrl": "https://api.raytone.ai/v1",
+        "baseUrl": "https://api.stsoft.ai/v1",
         "apiKey": "rk-YOUR_API_KEY",
         "api": "openai-completions",
         "models": [
@@ -1070,7 +1070,7 @@ openclaw --version   # verify installation</code></pre>
 <section id="tool-gemini">
   <div class="page-breadcrumb">Integrations</div>
   <h1 class="page-title">Gemini CLI</h1>
-  <p>Gemini CLI requires a Gemini-compatible protocol and model. Use this integration only when the live Raytone catalog explicitly lists a compatible Gemini model and Raytone Support confirms the endpoint; otherwise use an OpenAI-compatible client instead.</p>
+  <p>Gemini CLI requires a Gemini-compatible protocol and model. Use this integration only when the live STSoft catalog explicitly lists a compatible Gemini model and STSoft Support confirms the endpoint; otherwise use an OpenAI-compatible client instead.</p>
 
   <h2>Installation</h2>
   <div class="standalone-code">
@@ -1093,13 +1093,13 @@ openclaw --version   # verify installation</code></pre>
   <div class="standalone-code">
     <button class="copy-btn" onclick="copyCode(this)">Copy</button>
     <pre><code class="language-bash">GEMINI_API_KEY=rk-YOUR_API_KEY
-GOOGLE_GEMINI_BASE_URL=https://api.raytone.ai</code></pre>
+GOOGLE_GEMINI_BASE_URL=https://api.stsoft.ai</code></pre>
   </div>
 
   <table>
     <thead><tr><th>Parameter</th><th>Description</th></tr></thead>
     <tbody>
-      <tr><td><code>model.name</code></td><td>A compatible Gemini model ID from the live Raytone catalog; do not guess this value</td></tr>
+      <tr><td><code>model.name</code></td><td>A compatible Gemini model ID from the live STSoft catalog; do not guess this value</td></tr>
       <tr><td><code>GEMINI_API_KEY</code></td><td>Token Platform API Key</td></tr>
       <tr><td><code>GOOGLE_GEMINI_BASE_URL</code></td><td>Token Platform base URL (without /v1)</td></tr>
     </tbody>
@@ -1123,7 +1123,7 @@ GOOGLE_GEMINI_BASE_URL=https://api.raytone.ai</code></pre>
     <thead><tr><th>Field</th><th>Value</th></tr></thead>
     <tbody>
       <tr><td>OpenAI API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
-      <tr><td>Override OpenAI Base URL</td><td><code>https://api.raytone.ai/v1</code></td></tr>
+      <tr><td>Override OpenAI Base URL</td><td><code>https://api.stsoft.ai/v1</code></td></tr>
     </tbody>
   </table>
 
@@ -1151,12 +1151,12 @@ GOOGLE_GEMINI_BASE_URL=https://api.raytone.ai</code></pre>
   <p>Cline is a powerful VSCode AI coding extension that autonomously handles complex tasks including code writing, terminal commands, file operations, and browser interaction — one of the most capable IDE AI Agents available. Token Platform is compatible with Cline's OpenAI integration protocol. Once configured, you can dispatch models through the platform without maintaining separate credentials for each provider inside Cline.</p>
 
   <h2>Protocol-specific mode</h2>
-  <p>Use a non-OpenAI protocol mode only when Raytone Support confirms that the required endpoint and a compatible live model are enabled:</p>
+  <p>Use a non-OpenAI protocol mode only when STSoft Support confirms that the required endpoint and a compatible live model are enabled:</p>
   <table>
     <thead><tr><th>Field</th><th>Value</th></tr></thead>
     <tbody>
       <tr><td>API Provider</td><td>OpenRouter</td></tr>
-      <tr><td>Base URL</td><td><code>https://api.raytone.ai</code></td></tr>
+      <tr><td>Base URL</td><td><code>https://api.stsoft.ai</code></td></tr>
       <tr><td>API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
       <tr><td>Model</td><td>Exact compatible <code>modelName</code> from the live catalog</td></tr>
     </tbody>
@@ -1168,12 +1168,12 @@ GOOGLE_GEMINI_BASE_URL=https://api.raytone.ai</code></pre>
     <thead><tr><th>Field</th><th>Value</th></tr></thead>
     <tbody>
       <tr><td>API Provider</td><td>OpenAI Compatible</td></tr>
-      <tr><td>Base URL</td><td><code>https://api.raytone.ai/v1</code></td></tr>
+      <tr><td>Base URL</td><td><code>https://api.stsoft.ai/v1</code></td></tr>
       <tr><td>API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
       <tr><td>Model</td><td><code>glm-5.1</code>, <code>kimi-k2.7-code</code>, or another current catalog model</td></tr>
     </tbody>
   </table>
-  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">Protocol-specific modes may use a different Base URL. Prefer OpenAI Compatible mode with the documented <code>/v1</code> endpoint unless Raytone Support confirms another configuration.</div></div>
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">Protocol-specific modes may use a different Base URL. Prefer OpenAI Compatible mode with the documented <code>/v1</code> endpoint unless STSoft Support confirms another configuration.</div></div>
 </section>
 
 <!-- ========== CherryStudio ========== -->
@@ -1192,7 +1192,7 @@ GOOGLE_GEMINI_BASE_URL=https://api.raytone.ai</code></pre>
     <thead><tr><th>Field</th><th>Value</th></tr></thead>
     <tbody>
       <tr><td>API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
-      <tr><td>API URL</td><td><code>https://api.raytone.ai</code></td></tr>
+      <tr><td>API URL</td><td><code>https://api.stsoft.ai</code></td></tr>
     </tbody>
   </table>
 
@@ -1218,7 +1218,7 @@ GOOGLE_GEMINI_BASE_URL=https://api.raytone.ai</code></pre>
     <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
     <tbody>
       <tr><td>Model Name</td><td><code>glm-5.1</code> (or another current catalog <code>modelName</code>)</td></tr>
-      <tr><td>API Endpoint</td><td><code>https://api.raytone.ai/v1</code></td></tr>
+      <tr><td>API Endpoint</td><td><code>https://api.stsoft.ai/v1</code></td></tr>
       <tr><td>API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
     </tbody>
   </table>

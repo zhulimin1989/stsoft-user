@@ -1,6 +1,6 @@
 import { Controller, Get, Logger, Res } from '@nestjs/common';
 import { FastifyReply } from 'fastify';
-import { ApiResponse } from '@ruidong/shared';
+import { ApiResponse } from '@stsoft/shared';
 import { Public } from './common/decorators/public.decorator';
 import { PrismaService } from './prisma/prisma.service';
 import { RedisService } from './redis/redis.service';

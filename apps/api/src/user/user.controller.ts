@@ -31,7 +31,7 @@ import {
   bindEmailSchema,
   changeEmailSchema,
   unbindEmailSchema,
-} from '@ruidong/shared';
+} from '@stsoft/shared';
 
 // Redis Lua 限流脚本：原子递增 + 首次设置过期（与 auth.controller 同款）
 const RATE_LIMIT_LUA = `

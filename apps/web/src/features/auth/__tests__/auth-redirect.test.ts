@@ -16,20 +16,20 @@ describe("auth redirect safety", () => {
     expect(getSafeAuthRedirect("javascript:alert(1)")).toBe("/activity");
   });
 
-  it("allows the Raytone landing origins", () => {
-    expect(getSafeAuthRedirect("https://raytone.ai/")).toBe("https://raytone.ai/");
-    expect(getSafeAuthRedirect("https://www.raytone.ai/about")).toBe("https://www.raytone.ai/about");
+  it("allows the STSoft landing origins", () => {
+    expect(getSafeAuthRedirect("https://stsoft.ai/")).toBe("https://stsoft.ai/");
+    expect(getSafeAuthRedirect("https://www.stsoft.ai/about")).toBe("https://www.stsoft.ai/about");
   });
 
   it("allows explicitly configured external redirect origins", () => {
-    vi.stubEnv("VITE_ALLOWED_EXTERNAL_REDIRECT_ORIGINS", "https://preview.raytone.ai");
-    expect(getSafeAuthRedirect("https://preview.raytone.ai/return")).toBe(
-      "https://preview.raytone.ai/return",
+    vi.stubEnv("VITE_ALLOWED_EXTERNAL_REDIRECT_ORIGINS", "https://preview.stsoft.ai");
+    expect(getSafeAuthRedirect("https://preview.stsoft.ai/return")).toBe(
+      "https://preview.stsoft.ai/return",
     );
   });
 
   it("detects absolute http redirects", () => {
-    expect(isExternalAuthRedirect("https://raytone.ai/")).toBe(true);
+    expect(isExternalAuthRedirect("https://stsoft.ai/")).toBe(true);
     expect(isExternalAuthRedirect("/activity")).toBe(false);
   });
 });

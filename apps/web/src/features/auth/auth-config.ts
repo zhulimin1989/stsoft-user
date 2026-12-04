@@ -2,7 +2,7 @@ import {
 type DeploymentBrandingConfig,
   type DeploymentConfigSnapshot,
   type DeploymentOAuthPublicConfig,
-} from "@ruidong/shared";
+} from "@stsoft/shared";
 import { resolveApiBase, withAppBasePath } from "@/lib/api-base";
 import { Sentry } from "@/lib/sentry";
 import i18n from "@/i18n";
@@ -83,7 +83,7 @@ const DEV_PLATFORM: PlatformRuntimeConfig = import.meta.env.DEV
     }
   : {};
 
-const DEFAULT_PUBLIC_GATEWAY_BASE_URL = "https://api.raytone.ai";
+const DEFAULT_PUBLIC_GATEWAY_BASE_URL = "https://api.stsoft.ai";
 const DEV_PUBLIC_GATEWAY_BASE_URL = import.meta.env.DEV
   ? import.meta.env.VITE_GATEWAY_BASE_URL?.trim() || undefined
   : undefined;
@@ -158,32 +158,32 @@ export function isPhoneMemberInviteEnabled(): boolean {
 
 /** 平台对外品牌名。region 在渲染期已就绪，调用可靠。 */
 export function platformBrandName(): string {
-  return getPlatformBranding().siteName ?? "Raytone";
+  return getPlatformBranding().siteName ?? "STSoft";
 }
 
 export function getPlatformBranding(): PlatformBrandingConfig {
   const domestic = isDomesticDeployment();
   const defaults: PlatformBrandingConfig = domestic
     ? {
-        siteName: "Raytone",
-        logoUrl: "/raytone-logo-full.svg",
+        siteName: "STSoft",
+        logoUrl: "/stsoft-logo-full.svg",
         themeColor: "#E8B464",
-        faviconUrl: "/raytone-favicon.svg",
-        homeUrl: "https://iruidong.com",
+        faviconUrl: "/stsoft-kites-favicon.png?v=1",
+        homeUrl: "https://istsoft.com",
       }
     : {
-        siteName: "Raytone",
-        logoUrl: "/raytone-logo-full.svg",
+        siteName: "STSoft",
+        logoUrl: "/stsoft-logo-full.svg",
         themeColor: "#E8B464",
-        faviconUrl: "/raytone-favicon.svg",
-        homeUrl: "https://raytone.ai",
+        faviconUrl: "/stsoft-kites-favicon.png?v=1",
+        homeUrl: "https://stsoft.ai",
       };
   const branding = { ...defaults, ...pushedBranding };
-  // 国内版本沿用英文 Raytone 品牌，避免历史 basicInfo 覆盖登录页和导航 Logo。
+  // 国内版本沿用英文 STSoft 品牌，避免历史 basicInfo 覆盖登录页和导航 Logo。
   if (domestic) {
-    branding.siteName = "Raytone";
-    branding.logoUrl = "/raytone-logo-full.svg";
-    branding.faviconUrl = "/raytone-favicon.svg";
+    branding.siteName = "STSoft";
+    branding.logoUrl = "/stsoft-logo-full.svg";
+    branding.faviconUrl = "/stsoft-kites-favicon.png?v=1";
   }
   return branding;
 }
@@ -191,19 +191,19 @@ export function getPlatformBranding(): PlatformBrandingConfig {
 export function platformLogoUrl(): string {
   return resolveBrandAsset(
     getPlatformBranding().logoUrl,
-    "/raytone-logo-full.svg",
+    "/stsoft-logo-full.svg",
   );
 }
 
 export function platformFaviconUrl(): string {
   return resolveBrandAsset(
     getPlatformBranding().faviconUrl,
-    "/raytone-favicon.svg",
+    "/stsoft-kites-favicon.png?v=1",
   );
 }
 
 export function platformHomeUrl(): string {
-  return getPlatformBranding().homeUrl ?? (isDomesticDeployment() ? "https://iruidong.com" : "https://raytone.ai");
+  return getPlatformBranding().homeUrl ?? (isDomesticDeployment() ? "https://istsoft.com" : "https://stsoft.ai");
 }
 
 export function platformThemeColor(): string {
@@ -220,7 +220,7 @@ export function applyPlatformMetadata(): void {
     favicon.rel = "icon";
     document.head.appendChild(favicon);
   }
-  favicon.type = "image/svg+xml";
+  favicon.type = "image/png";
   favicon.href = platformFaviconUrl();
 
   let themeColor = document.head.querySelector<HTMLMetaElement>('meta[name="theme-color"]');

@@ -7,14 +7,14 @@ import {
   buildInvoiceScopedOrderRows,
   invoiceApplicationMatchesDescription,
 } from "../invoice-scope";
-import type { InvoiceApplication, InvoiceablePurchase } from "@ruidong/shared";
+import type { InvoiceApplication, InvoiceablePurchase } from "@stsoft/shared";
 
 function application(
   id: string,
   status: InvoiceApplication["status"],
   items: Array<{
     orderId: string;
-    description: "RAYTONE_API" | "TOKEN_PLAN";
+    description: "STSOFT_API" | "TOKEN_PLAN";
     principalCents?: number;
   }>,
 ): InvoiceApplication {
@@ -60,7 +60,7 @@ function application(
   };
 }
 
-function purchase(orderId: string, description: "RAYTONE_API" | "TOKEN_PLAN"): InvoiceablePurchase {
+function purchase(orderId: string, description: "STSOFT_API" | "TOKEN_PLAN"): InvoiceablePurchase {
   return {
     orderId,
     orderType: "SUBSCRIPTION",
@@ -89,7 +89,7 @@ describe("invoice scope helpers", () => {
 
     expect(
       invoiceApplicationMatchesDescription(
-        application("app-api", "PENDING_REVIEW", [{ orderId: "order-1", description: "RAYTONE_API" }]),
+        application("app-api", "PENDING_REVIEW", [{ orderId: "order-1", description: "STSOFT_API" }]),
         TOKEN_PLAN_INVOICE_DESCRIPTION,
       ),
     ).toBe(false);
@@ -112,7 +112,7 @@ describe("invoice scope helpers", () => {
       { orderId: "order-rejected", description: "TOKEN_PLAN" },
     ]);
     const api = application("app-api", "ISSUED", [
-      { orderId: "order-3", description: "RAYTONE_API" },
+      { orderId: "order-3", description: "STSOFT_API" },
     ]);
 
     const map = buildInvoiceApplicationMap(
@@ -129,7 +129,7 @@ describe("invoice scope helpers", () => {
 
   it("builds purchase maps only for the requested invoice scope", () => {
     const map = buildInvoicePurchaseMap(
-      [purchase("order-token", "TOKEN_PLAN"), purchase("order-api", "RAYTONE_API")],
+      [purchase("order-token", "TOKEN_PLAN"), purchase("order-api", "STSOFT_API")],
       API_INVOICE_DESCRIPTION,
     );
 

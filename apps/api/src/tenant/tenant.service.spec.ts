@@ -2,7 +2,7 @@ import { BadRequestException } from '@nestjs/common';
 import type { BillingWorkspaceBalance } from '../billing/billing-account.client';
 import { TenantService } from './tenant.service';
 import { TenantRepository } from './tenant.repository';
-import { normalizeMainlandPhone } from '@ruidong/shared';
+import { normalizeMainlandPhone } from '@stsoft/shared';
 
 type RepoMock = {
   findMembership: jest.Mock;

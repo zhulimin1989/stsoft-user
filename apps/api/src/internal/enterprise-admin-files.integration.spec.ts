@@ -7,7 +7,7 @@ import { promises as fs } from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { request as httpRequest } from 'http';
-import { EnterpriseAdminError as E, ENTERPRISE_ADMIN_PERMISSION } from '@ruidong/shared';
+import { EnterpriseAdminError as E, ENTERPRISE_ADMIN_PERMISSION } from '@stsoft/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { CryptoService } from '../common/security/crypto.service';
 import { PhoneLookupService } from '../common/security/phone-lookup.service';

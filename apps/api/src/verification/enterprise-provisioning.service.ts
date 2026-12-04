@@ -1,7 +1,7 @@
 import { HttpException, Injectable, Logger, Optional } from '@nestjs/common';
 import { EnterpriseSubjectClaimService } from '../enterprise-subject/enterprise-subject-claim.service';
 import { Prisma } from '@prisma/client';
-import { EnterpriseAdminError as E } from '@ruidong/shared';
+import { EnterpriseAdminError as E } from '@stsoft/shared';
 import { EnterpriseAdminCompletionService, EnterpriseExecution } from '../enterprise-admin/enterprise-admin-completion.service';
 import { EnterpriseAdminAuditService } from '../enterprise-admin/enterprise-admin-audit.service';
 import { EnterpriseAdminRecoveryPolicyService } from '../enterprise-admin/enterprise-admin-recovery-policy.service';

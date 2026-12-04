@@ -46,15 +46,15 @@ describe('MetricsController', () => {
     it('returns default Node metrics (process_cpu, memory)', async () => {
       const ctrl = await build({ NODE_ENV: 'development' });
       const body = await ctrl.metrics(mockReq() as any, mockReply() as any);
-      expect(body).toContain('ruidong_process_cpu_seconds_total');
-      expect(body).toContain('ruidong_http_requests_total');
+      expect(body).toContain('stsoft_process_cpu_seconds_total');
+      expect(body).toContain('stsoft_http_requests_total');
     });
 
     it('exposes incremented counters after increment', async () => {
       httpRequestTotal.labels('GET', '/spec/probe', '2xx').inc();
       const ctrl = await build({ NODE_ENV: 'development' });
       const body = await ctrl.metrics(mockReq() as any, mockReply() as any);
-      expect(body).toMatch(/ruidong_http_requests_total\{.*route="\/spec\/probe".*\} /);
+      expect(body).toMatch(/stsoft_http_requests_total\{.*route="\/spec\/probe".*\} /);
     });
   });
 
@@ -128,7 +128,7 @@ describe('MetricsController', () => {
       const good = 'Basic ' + Buffer.from('prom:secret').toString('base64');
       const body = await ctrl.metrics(mockReq(good) as any, mockReply() as any);
       expect(typeof body).toBe('string');
-      expect(body).toContain('ruidong_');
+      expect(body).toContain('stsoft_');
     });
 
     it('handles malformed base64 gracefully', async () => {

@@ -38,7 +38,7 @@ Gateway-facing contracts should keep their shape but correct the meaning:
 
 Gateway should continue to decide by key policy. It should not know how users join teams.
 
-Publisher sync now sends `scope_attrs.tenant_id = ApiKey.tenantId` and `scope_attrs.user_id = ApiKey.userId`. Keys without a tenant binding are rejected/skipped instead of falling back to `userId`. See `/Users/shineli/ruidong/codesphere-billing/docs/publisher-gateway-tenant-contract-change.md` for the coworker-facing Publisher/Gateway change note.
+Publisher sync now sends `scope_attrs.tenant_id = ApiKey.tenantId` and `scope_attrs.user_id = ApiKey.userId`. Keys without a tenant binding are rejected/skipped instead of falling back to `userId`. See `/Users/shineli/stsoft/codesphere-billing/docs/publisher-gateway-tenant-contract-change.md` for the coworker-facing Publisher/Gateway change note.
 
 ## Rollout
 

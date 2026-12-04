@@ -18,7 +18,7 @@ import {
   type ApiKeyUsageProtocol,
   type ApiKeyUsageShell,
 } from "@/features/subscription/api-key-usage-guide";
-import type { ApiKey } from "@ruidong/shared";
+import type { ApiKey } from "@stsoft/shared";
 import {
   Calendar,
   Copy,

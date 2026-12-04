@@ -1,4 +1,4 @@
-import type { Tenant } from "@ruidong/shared";
+import type { Tenant } from "@stsoft/shared";
 
 /**
  * 开通根企业工作区：优先 ACTIVE provisioning 下发的 enterpriseRootTenantId；

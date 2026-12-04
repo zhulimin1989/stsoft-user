@@ -11,7 +11,7 @@ POST /v1/chat/completions
 Base URL：
 
 ```text
-https://api.iruidong.com/v1
+https://api.istsoft.com/v1
 ```
 
 请求头：
@@ -50,15 +50,15 @@ Content-Type: application/json
 ```json
 [
   { "role": "system", "content": "你是一个简洁的助手。" },
-  { "role": "user", "content": "用一句话介绍睿动 API。" }
+  { "role": "user", "content": "用一句话介绍石棠 API。" }
 ]
 ```
 
 ## 请求示例
 
 ```bash
-curl https://api.iruidong.com/v1/chat/completions \
-  -H "Authorization: Bearer $RAYTONE_API_KEY" \
+curl https://api.istsoft.com/v1/chat/completions \
+  -H "Authorization: Bearer $STSOFT_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "模型名称",

@@ -13,7 +13,7 @@ export function AboutPage() {
       {/* Mission */}
       <section className="px-4 py-24 text-center lg:py-32">
         <h1 className="text-gradient text-4xl font-bold tracking-tight md:text-5xl">
-          关于睿动
+          关于石棠
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
           我们的使命是让每一个开发者和企业都能轻松、可靠、低成本地使用最前沿的
@@ -84,7 +84,7 @@ export function AboutPage() {
           <div className="mt-8 inline-flex flex-col items-start gap-4 text-sm">
             <div className="flex items-center gap-3 text-neutral-300">
               <Mail className="h-4 w-4 text-muted-foreground" />
-              <span>contact@ruidong.ai</span>
+              <span>contact@stsoft.ai</span>
             </div>
             <div className="flex items-center gap-3 text-neutral-300">
               <MapPin className="h-4 w-4 text-muted-foreground" />

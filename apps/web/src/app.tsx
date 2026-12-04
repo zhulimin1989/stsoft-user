@@ -32,7 +32,7 @@ const AccountPage = lazyWithChunkReload(() => import('@/features/account/pages/a
 const CreditsPage = lazyWithChunkReload(() => import('@/features/billing/pages/credits'))
 const CreditDetailsPage = lazyWithChunkReload(() => import('@/features/billing/pages/credit-details'))
 const SubscriptionPage = lazyWithChunkReload(() => import('@/features/subscription/pages/subscription'))
-const RaytoneBenefitsPage = lazyWithChunkReload(() => import('@/features/subscription/pages/raytone-benefits'))
+const STSoftBenefitsPage = lazyWithChunkReload(() => import('@/features/subscription/pages/stsoft-benefits'))
 const VendorMarketPage = lazyWithChunkReload(() => import('@/features/subscription/pages/vendor-market'))
 const VendorPurchasedPage = lazyWithChunkReload(() => import('@/features/subscription/pages/vendor-purchased'))
 const TokenPlanBillingPage = lazyWithChunkReload(() => import('@/features/subscription/pages/billing'))
@@ -53,14 +53,14 @@ export function App() {
     <Suspense fallback={<div className="flex h-screen items-center justify-center">加载中...</div>}>
       <AnalyticsRouteTracker />
       <Toaster
-        className="raytone-toaster"
+        className="stsoft-toaster"
         position="top-center"
         duration={3600}
         gap={10}
         offset={24}
         visibleToasts={3}
         toastOptions={{
-          className: "raytone-toast",
+          className: "stsoft-toast",
         }}
       />
       <Routes>
@@ -152,11 +152,11 @@ export function App() {
             <Route path="/referral" element={<ReferralPage />} />
             <Route path="/announcements" element={<Navigate to="/activity" replace />} />
             <Route path="/billing" element={<BillingPage />} />
-            <Route path="/subscription" element={<Navigate to="/subscription/raytone/quota" replace />} />
-            <Route path="/subscription/self-operated" element={<Navigate to="/subscription/raytone/quota" replace />} />
+            <Route path="/subscription" element={<Navigate to="/subscription/stsoft/quota" replace />} />
+            <Route path="/subscription/self-operated" element={<Navigate to="/subscription/stsoft/quota" replace />} />
             <Route path="/subscription/resale" element={<Navigate to="/subscription/vendor/market" replace />} />
-            <Route path="/subscription/raytone/quota" element={<SubscriptionPage />} />
-            <Route path="/subscription/raytone/benefits" element={<RaytoneBenefitsPage />} />
+            <Route path="/subscription/stsoft/quota" element={<SubscriptionPage />} />
+            <Route path="/subscription/stsoft/benefits" element={<STSoftBenefitsPage />} />
             <Route path="/subscription/vendor/market" element={<VendorMarketPage />} />
             <Route path="/subscription/vendor/purchased" element={<VendorPurchasedPage />} />
             <Route path="/subscription/billing" element={<TokenPlanBillingPage />} />

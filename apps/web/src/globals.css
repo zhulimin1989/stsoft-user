@@ -1,4 +1,9 @@
 @import "tailwindcss";
+@import "@fontsource/noto-sans-sc/chinese-simplified-400.css";
+@import "@fontsource/noto-sans-sc/chinese-simplified-500.css";
+@import "@fontsource/noto-sans-sc/chinese-simplified-600.css";
+@import "@fontsource/noto-sans-sc/chinese-simplified-700.css";
+@source not "../dist/**";
 
 @font-face {
   font-family: "Geist Sans";
@@ -21,7 +26,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Geist Sans", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -173,21 +178,45 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
   }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+}
+
+/* Homepage / auth: same neo-grotesk as the STSoft wordmark. */
+.auth-shell {
+  @apply font-sans antialiased;
+  letter-spacing: -0.014em;
+}
+
+.auth-shell h1 {
+  letter-spacing: -0.028em;
+}
+
+.auth-shell button,
+.auth-shell input,
+.auth-shell textarea,
+.auth-shell select {
+  font-family: inherit;
+  letter-spacing: inherit;
 }
 
 /* Sonner toast polish: keep feedback quiet, branded, and readable. */
-.raytone-toaster {
+.stsoft-toaster {
   --border-radius: 12px;
-  font-family: "Geist Sans", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Geist Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", ui-sans-serif, system-ui, sans-serif;
 }
 
-.raytone-toaster [data-sonner-toast][data-styled="true"] {
+.stsoft-toaster [data-sonner-toast][data-styled="true"] {
   width: max-content;
   min-width: 216px;
   max-width: min(360px, calc(100vw - 32px));
@@ -200,62 +229,62 @@
     linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(250, 250, 247, 0.94));
   border: 1px solid rgba(14, 42, 71, 0.10);
   color: #0E2A47;
-  --raytone-toast-accent: rgba(14, 42, 71, 0.28);
+  --stsoft-toast-accent: rgba(14, 42, 71, 0.28);
   box-shadow:
-    inset 3px 0 0 var(--raytone-toast-accent),
+    inset 3px 0 0 var(--stsoft-toast-accent),
     0 16px 34px -26px rgba(14, 42, 71, 0.42),
     0 6px 14px -12px rgba(14, 42, 71, 0.18);
   font-size: 13px;
   letter-spacing: 0;
 }
 
-.raytone-toaster [data-sonner-toast][data-x-position="center"] {
-  --raytone-toast-x: translateX(-50%);
+.stsoft-toaster [data-sonner-toast][data-x-position="center"] {
+  --stsoft-toast-x: translateX(-50%);
   left: 50%;
-  transform: var(--raytone-toast-x) var(--y);
+  transform: var(--stsoft-toast-x) var(--y);
 }
 
-.raytone-toaster [data-sonner-toast][data-x-position="center"][data-mounted="true"] {
-  transform: var(--raytone-toast-x) var(--y);
+.stsoft-toaster [data-sonner-toast][data-x-position="center"][data-mounted="true"] {
+  transform: var(--stsoft-toast-x) var(--y);
 }
 
-.raytone-toaster [data-sonner-toast][data-x-position="center"][data-expanded="true"] {
-  transform: var(--raytone-toast-x) translateY(calc(var(--lift) * var(--offset)));
+.stsoft-toaster [data-sonner-toast][data-x-position="center"][data-expanded="true"] {
+  transform: var(--stsoft-toast-x) translateY(calc(var(--lift) * var(--offset)));
 }
 
-.raytone-toaster [data-sonner-toast][data-x-position="center"][data-removed="true"][data-front="true"][data-swipe-out="false"] {
-  transform: var(--raytone-toast-x) translateY(calc(var(--lift) * -100%));
+.stsoft-toaster [data-sonner-toast][data-x-position="center"][data-removed="true"][data-front="true"][data-swipe-out="false"] {
+  transform: var(--stsoft-toast-x) translateY(calc(var(--lift) * -100%));
 }
 
-.raytone-toaster [data-sonner-toast][data-type="success"] {
-  --raytone-toast-accent: #22A06B;
+.stsoft-toaster [data-sonner-toast][data-type="success"] {
+  --stsoft-toast-accent: #22A06B;
 }
 
-.raytone-toaster [data-sonner-toast][data-type="warning"] {
-  --raytone-toast-accent: #C9943C;
+.stsoft-toaster [data-sonner-toast][data-type="warning"] {
+  --stsoft-toast-accent: #C9943C;
 }
 
-.raytone-toaster [data-sonner-toast][data-type="error"] {
-  --raytone-toast-accent: #C85A54;
+.stsoft-toaster [data-sonner-toast][data-type="error"] {
+  --stsoft-toast-accent: #C85A54;
 }
 
-.raytone-toaster [data-sonner-toast][data-styled="true"] [data-icon] {
+.stsoft-toaster [data-sonner-toast][data-styled="true"] [data-icon] {
   display: none;
 }
 
-.raytone-toaster [data-sonner-toast][data-styled="true"] [data-title] {
+.stsoft-toaster [data-sonner-toast][data-styled="true"] [data-title] {
   line-height: 1.5;
   font-weight: 500;
   color: #0E2A47;
 }
 
-.raytone-toaster [data-sonner-toast][data-styled="true"] [data-description] {
+.stsoft-toaster [data-sonner-toast][data-styled="true"] [data-description] {
   margin-top: 2px;
   line-height: 1.5;
   color: rgba(14, 42, 71, 0.64);
 }
 
-.raytone-toaster [data-sonner-toast][data-styled="true"] [data-button] {
+.stsoft-toaster [data-sonner-toast][data-styled="true"] [data-button] {
   height: 28px;
   border-radius: 8px;
   background: #0E2A47;
@@ -263,7 +292,7 @@
   font-weight: 600;
 }
 
-.raytone-toaster [data-sonner-toast][data-styled="true"] [data-cancel] {
+.stsoft-toaster [data-sonner-toast][data-styled="true"] [data-cancel] {
   background: rgba(14, 42, 71, 0.06);
   color: #0E2A47;
 }

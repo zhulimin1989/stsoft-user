@@ -6,7 +6,7 @@ import { createHash, createHmac, randomUUID } from 'crypto';
 import { promises as fs } from 'fs';
 import * as path from 'path';
 import * as os from 'os';
-import { EnterpriseAdminError as E, ENTERPRISE_ADMIN_PERMISSION, EnterpriseAdminCreationInput, REALNAME_CONSENT_VERSION } from '@ruidong/shared';
+import { EnterpriseAdminError as E, ENTERPRISE_ADMIN_PERMISSION, EnterpriseAdminCreationInput, REALNAME_CONSENT_VERSION } from '@stsoft/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { CryptoService } from '../common/security/crypto.service';
 import { PhoneLookupService } from '../common/security/phone-lookup.service';

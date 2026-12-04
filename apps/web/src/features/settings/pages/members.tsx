@@ -17,7 +17,7 @@ import {
   type MemberRole,
   type MemberStatus,
   type WorkspaceMember,
-} from "@ruidong/shared";
+} from "@stsoft/shared";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Prisma } from '@prisma/client';
-import { EnterpriseAdminError as E } from '@ruidong/shared';
+import { EnterpriseAdminError as E } from '@stsoft/shared';
 import { parseEnterpriseReconcile } from '../billing/enterprise-provisioning-reconcile';
 import { BillingEnterpriseAccountClient } from '../billing/billing-provisioning.client';
 import { parseEnterpriseSubjectCheck } from '../billing/enterprise-subject-check';

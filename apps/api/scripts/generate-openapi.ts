@@ -20,7 +20,7 @@ async function generate() {
   );
 
   const config = new DocumentBuilder()
-    .setTitle('ruidong user API')
+    .setTitle('stsoft user API')
     .setDescription('用户安全域 API — 认证、Workspace、API Key、用户侧 billing/payment 代理')
     .setVersion('1.0.0')
     .addCookieAuth('access_token')

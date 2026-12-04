@@ -24,7 +24,7 @@ export const RATE_LIMIT_PER_KEY = 60; // 每 Key 每分钟
 export const RATE_LIMIT_PER_USER = 100; // 每用户每分钟
 
 // 产品标识
-export const CHAT_PRODUCT_SLUG = 'raytone';
+export const CHAT_PRODUCT_SLUG = 'stsoft';
 
 // 充值协议当前版本（取协议「最后更新」日期）。国内版（authing）充值前须同意此版本，
 // 后端对国内版 RECHARGE 订单按此版本强制校验并留痕；版本 bump 即强制重新同意。

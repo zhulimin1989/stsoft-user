@@ -1,7 +1,7 @@
 import { Injectable, Optional } from '@nestjs/common';
 import { Prisma, EnterpriseAdminCreationRequest } from '@prisma/client';
 import { EnterpriseAdminCreationRecord, EnterpriseAdminError as E, EnterpriseAdminListInput, EnterpriseAdminPublicStatus,
-  EnterpriseAdminHistoryInput, EnterpriseAdminHistory, ENTERPRISE_ADMIN_HISTORY_ACTIONS, ErrorCode } from '@ruidong/shared';
+  EnterpriseAdminHistoryInput, EnterpriseAdminHistory, ENTERPRISE_ADMIN_HISTORY_ACTIONS, ErrorCode } from '@stsoft/shared';
 import { createHash } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { PhoneLookupService } from '../common/security/phone-lookup.service';

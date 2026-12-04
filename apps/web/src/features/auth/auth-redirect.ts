@@ -1,6 +1,6 @@
 const DEFAULT_EXTERNAL_REDIRECT_ORIGINS = [
-  "https://raytone.ai",
-  "https://www.raytone.ai",
+  "https://stsoft.ai",
+  "https://www.stsoft.ai",
 ];
 
 function configuredExternalRedirectOrigins(): Set<string> {

@@ -39,7 +39,7 @@
     "submit": "Submit verification",
     "submitting": "Submitting...",
     "submitFailed": "Verification submission failed, please retry",
-    "consent": "You understand and agree that the Raytone Open Platform may, by itself or through third parties, verify that the information you provide for identity verification is true, accurate and valid. You bear all consequences arising from providing false information.",
+    "consent": "You understand and agree that the STSoft Open Platform may, by itself or through third parties, verify that the information you provide for identity verification is true, accurate and valid. You bear all consequences arising from providing false information.",
     "consentRequired": "Please agree to the verification authorization first",
     "sensitiveHint": "This is sensitive personal information — please provide it with care. If leaked, it may endanger your personal or property safety. We strictly comply with applicable laws and regulations to protect your personal information.",
     "bannerHint": "Complete identity verification to purchase plans and enable services",
@@ -134,8 +134,8 @@
     "wechat": "WeChat",
     "logtoNotConfigured": "WeChat login is not configured",
     "loginPageTitle": "Welcome back.",
-    "loginDescription": "Sign in with your work email to manage keys, billing, and usage.",
-    "loginDescriptionLogto": "Sign in with your phone or email to manage keys, billing, and usage.",
+    "loginDescription": "Your personal assets, billing, and usage are here. Please keep them safe.",
+    "loginDescriptionLogto": "Your personal assets, billing, and usage are here. Please keep them safe.",
     "registerPageTitle": "Create your account.",
     "registerDescription": "Create an Auth0 account with your work email, then verify it before signing in.",
     "registerDescriptionLogto": "Verify your email with a code and set a password to sign up. Phone users can sign in with an SMS code on the login page — an account is created automatically on first sign-in.",
@@ -217,7 +217,7 @@
   },
   "platform": {
     "logoBadge": "API Platform",
-    "documentTitle": "Raytone API Platform"
+    "documentTitle": "STSoft API Platform"
   },
   "account": {
     "menu": "Account menu",
@@ -280,7 +280,7 @@
   "tokenPlan": {
     "navigationLabel": "TokenPlan navigation",
     "groups": {
-      "raytone": "TokenPlan",
+      "stsoft": "TokenPlan",
       "vendor": "Vendor plans",
       "billing": "Billing & invoices"
     },
@@ -547,7 +547,7 @@
       "title": "TokenPlan · Plan quota",
       "description": "Review the current account TokenPlan subscription, plan quota, and available plans.",
       "loadingDescription": "Loading TokenPlan quota.",
-      "productMissing": "Raytone TokenPlan is not enabled yet. We are coming soon.",
+      "productMissing": "STSoft TokenPlan is not enabled yet. We are coming soon.",
       "planHint": "Calculated from the current account TokenPlan subscription.",
       "plansEmpty": "Coming soon — stay tuned.",
       "defaultPlanDescription": "TokenPlan"
@@ -562,7 +562,7 @@
       "defaultPlanDescription": "Vendor plan"
     },
     "errors": {
-      "productMissing": "Raytone TokenPlan is not enabled yet. We are coming soon.",
+      "productMissing": "STSoft TokenPlan is not enabled yet. We are coming soon.",
       "loadFailed": "Failed to load subscription status",
       "paymentUnavailable": "Payment link is not configured. Contact support.",
       "checkoutFailed": "Failed to create subscription checkout"
@@ -1212,7 +1212,7 @@
     },
     "domestic": {
       "title": "Recharge",
-      "description": "Recharge amounts can be used for API metered calls and Raytone platform services.",
+      "description": "Recharge amounts can be used for API metered calls and STSoft platform services.",
       "loadingDescription": "Choose a recharge amount.",
       "amount": "Recharge amount",
       "custom": "Custom",
@@ -1249,7 +1249,7 @@
       "tips": {
         "title": "Recharge rules",
         "items": [
-          "Recharged balances are prepaid service fees usable for API calls and related services on the Raytone platform.",
+          "Recharged balances are prepaid service fees usable for API calls and related services on the STSoft platform.",
           "Recharges are normally credited immediately. If your balance does not arrive within a reasonable time, please contact support."
         ]
       },
@@ -1774,7 +1774,7 @@
     }
   },
   "paymentAgreement": {
-    "title": "Agree to Raytone agreements",
+    "title": "Agree to STSoft agreements",
     "descriptionPrefix": "By paying, you confirm that you have read and agree to the",
     "subscriptionAgreement": "Subscription Agreement",
     "rechargeAgreement": "Recharge Agreement",
@@ -1817,7 +1817,7 @@
     "importantBanner": "Important announcement",
     "dismissBanner": "Hide this banner without marking it read",
     "bannerDismissed": "Banner hidden. The announcement stays in the inbox.",
-    "publisher": "Raytone operations",
+    "publisher": "STSoft operations",
     "audienceAll": "All users",
     "search": "Search announcements",
     "filters": "Announcement filters",

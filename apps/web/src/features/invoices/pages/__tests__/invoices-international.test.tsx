@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { InvoiceApplication, InvoiceApplicationStatus } from "@ruidong/shared";
+import type { InvoiceApplication, InvoiceApplicationStatus } from "@stsoft/shared";
 import InternationalInvoicesPage from "../invoices-international";
 import i18n from "@/i18n";
 import { invoicesApi } from "@/features/billing/api/invoices-api";
@@ -25,7 +25,7 @@ function application(
     tenantId: null,
     profileId: null,
     profileSnapshot: {
-      title: "Raytone HK",
+      title: "STSoft HK",
       invoiceType: "COMMERCIAL_HK",
     },
     currency: "USD",
@@ -54,7 +54,7 @@ function application(
         applicationId: id,
         orderId: `order-${id}`,
         principalCents: 179,
-        description: "RAYTONE_API",
+        description: "STSOFT_API",
         productName: null,
         serviceStart: null,
         serviceEnd: null,

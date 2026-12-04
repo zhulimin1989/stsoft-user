@@ -19,7 +19,7 @@ export class CryptoService {
    * different kind of identifier.
    */
   private static readonly PHONE_LOOKUP_DOMAIN = Buffer.from(
-    'ruidong:user-phone:v1\0',
+    'stsoft:user-phone:v1\0',
     'utf8',
   );
 
@@ -64,8 +64,8 @@ export class CryptoService {
       }
     }
     // HKDF info 字符串用于从主密钥派生加密密钥和 IV 密钥
-    this.hkdfInfoEnc = Buffer.from('raytone.email-phone.enc');
-    this.hkdfInfoIv = Buffer.from('raytone.email-phone.iv');
+    this.hkdfInfoEnc = Buffer.from('stsoft.email-phone.enc');
+    this.hkdfInfoIv = Buffer.from('stsoft.email-phone.iv');
   }
 
   /** 是否已启用加密（有密钥）。 */

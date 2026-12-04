@@ -31,7 +31,7 @@ import type {
   InvoiceablePurchase,
   PaginatedResult,
   VoucherDetailItem,
-} from "@ruidong/shared";
+} from "@stsoft/shared";
 
 type BadgeVariant = "default" | "success" | "warning" | "destructive" | "info" | "outline";
 type DetailRecord = CreditDetailItem | VoucherDetailItem;

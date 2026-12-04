@@ -1,6 +1,6 @@
 import { ConflictException, HttpException, Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { EnterpriseAdminError as E, EnterpriseAdminErrorCode } from '@ruidong/shared';
+import { EnterpriseAdminError as E, EnterpriseAdminErrorCode } from '@stsoft/shared';
 import { PhoneLookupService } from '../common/security/phone-lookup.service';
 import { PrismaService } from '../prisma/prisma.service';
 

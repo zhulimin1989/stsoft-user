@@ -6,14 +6,14 @@ describe("buildReferralLink", () => {
   it("uses ?ref= so lib/attribution.ts picks it up on landing", () => {
     // attribution.ts 只认 `ref` 和 `referralCode` 两个参数名;换成别的名字链接会静默
     // 失去归因(用户照样能注册,但算不到推荐人头上),所以这里钉住参数名。
-    expect(buildReferralLink("https://platform.iruidong.com", "A2BC4DEF")).toBe(
-      "https://platform.iruidong.com/register?ref=A2BC4DEF",
+    expect(buildReferralLink("https://platform.istsoft.com", "A2BC4DEF")).toBe(
+      "https://platform.istsoft.com/register?ref=A2BC4DEF",
     );
   });
 
   it("does not double the slash when origin already ends with one", () => {
-    expect(buildReferralLink("https://platform.iruidong.com/", "CODE1234")).toBe(
-      "https://platform.iruidong.com/register?ref=CODE1234",
+    expect(buildReferralLink("https://platform.istsoft.com/", "CODE1234")).toBe(
+      "https://platform.istsoft.com/register?ref=CODE1234",
     );
   });
 

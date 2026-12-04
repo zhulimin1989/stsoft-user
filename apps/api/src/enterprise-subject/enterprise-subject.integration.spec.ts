@@ -1,7 +1,7 @@
 import { ConfigService } from '@nestjs/config';
 import { Prisma, PrismaClient } from '@prisma/client';
 import { randomUUID } from 'crypto';
-import { REALNAME_CONSENT_VERSION, EnterpriseAdminError as E } from '@ruidong/shared';
+import { REALNAME_CONSENT_VERSION, EnterpriseAdminError as E } from '@stsoft/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { CryptoService } from '../common/security/crypto.service';
 import { PhoneLookupService } from '../common/security/phone-lookup.service';

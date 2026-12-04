@@ -8,7 +8,7 @@ import { Prisma, User } from '@prisma/client';
 import {
   maskMainlandPhone,
   normalizeMainlandPhone,
-} from '@ruidong/shared';
+} from '@stsoft/shared';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CryptoService } from './crypto.service';
 

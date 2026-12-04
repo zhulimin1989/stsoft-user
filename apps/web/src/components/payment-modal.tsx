@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { X, CheckCircle, Clock, AlertTriangle } from "lucide-react";
 import { api } from "@/lib/api-client";
 import { formatCurrencyCents } from "@/lib/format";
-import type { OrderStatus } from "@ruidong/shared";
+import type { OrderStatus } from "@stsoft/shared";
 
 export interface PaymentModalProps {
   open: boolean;

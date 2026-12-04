@@ -44,10 +44,10 @@ import {
   forgotPasswordSendSchema,
   forgotPasswordResetSchema,
   phoneField,
-} from '@ruidong/shared';
+} from '@stsoft/shared';
 import { ApiTags } from '@nestjs/swagger';
 import { Public } from '../common/decorators/public.decorator';
-import { ApiResponse, ErrorCode, User, REFRESH_TOKEN_EXPIRY } from '@ruidong/shared';
+import { ApiResponse, ErrorCode, User, REFRESH_TOKEN_EXPIRY } from '@stsoft/shared';
 
 type Auth0Payload = Auth0VerifiedProfile;
 

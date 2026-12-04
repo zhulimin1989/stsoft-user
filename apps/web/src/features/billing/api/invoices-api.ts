@@ -9,7 +9,7 @@ import type {
   InvoiceType,
   InvoiceablePeriod,
   InvoiceablePurchase,
-} from "@ruidong/shared";
+} from "@stsoft/shared";
 
 export interface CreateOrUpdateProfileBody {
   kind: InvoiceProfileKind;

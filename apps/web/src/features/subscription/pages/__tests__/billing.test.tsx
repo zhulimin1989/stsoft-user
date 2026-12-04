@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { InvoiceApplication, InvoiceProfile, InvoiceablePurchase, Order } from "@ruidong/shared";
-import { OrderStatus, UserRole } from "@ruidong/shared";
+import type { InvoiceApplication, InvoiceProfile, InvoiceablePurchase, Order } from "@stsoft/shared";
+import { OrderStatus, UserRole } from "@stsoft/shared";
 import i18n from "@/i18n";
 import type { TokenPlanApi } from "../../token-plan-api";
 import TokenPlanBillingPage from "../billing";

@@ -81,7 +81,7 @@ const UI_TEXT: Record<Lang, {
     cacheRead: "Cache read",
     cacheWrite: "Cache write",
     freePrice: "Free for now",
-    descFallback: "Available through the Raytone unified API.",
+    descFallback: "Available through the STSoft unified API.",
   },
   zh: {
     cacheRead: "缓存读",
@@ -272,13 +272,13 @@ function englishModelIntro(model: UnifiedModel) {
     if (normalized.includes("haiku")) return `${name} is an Anthropic model optimized for fast, cost-efficient Claude workflows.`;
     if (normalized.includes("opus")) return `${name} is an Anthropic model for advanced reasoning, coding, and long-running agent tasks.`;
     if (normalized.includes("sonnet")) return `${name} is an Anthropic model balanced for coding, agent workflows, and production reasoning.`;
-    return `${name} is an Anthropic Claude model available through Raytone.`;
+    return `${name} is an Anthropic Claude model available through STSoft.`;
   }
   if (normalized.includes("deepseek")) {
     return `${name} is a DeepSeek model for coding, reasoning, and text generation workloads.`;
   }
   if (normalized.includes("gpt") || normalized.match(/\bo[1345]/)) {
-    return `${name} is an OpenAI model available through Raytone's unified API.`;
+    return `${name} is an OpenAI model available through STSoft's unified API.`;
   }
   if (normalized.includes("gemini")) {
     return `${name} is a Google Gemini model for multimodal and long-context workloads.`;
@@ -289,7 +289,7 @@ function englishModelIntro(model: UnifiedModel) {
   if (normalized.includes("kimi") || normalized.includes("moonshot")) {
     return `${name} is a Moonshot model for long-context chat, document analysis, and coding workflows.`;
   }
-  return `${name} is a ${provider} model available through Raytone's unified API.`;
+  return `${name} is a ${provider} model available through STSoft's unified API.`;
 }
 
 function modelDescription(model: UnifiedModel, lang: Lang) {
@@ -1118,7 +1118,7 @@ export default function ModelsPage() {
               {loading ? (
                 <EmptyState
                   title="Loading models"
-                  text="Raytone is loading the live model catalog."
+                  text="STSoft is loading the live model catalog."
                   action="Refresh"
                   onClear={() => window.location.reload()}
                 />

@@ -47,7 +47,7 @@ export function AuthLayout({
 
       <header className="relative z-10 flex h-20 items-center px-6 sm:px-8">
         <a href={platformHomeUrl()} aria-label={brandName} className="inline-flex items-center">
-          <img src={platformLogoUrl()} alt={brandName} className="h-7 w-auto" />
+          <img src={platformLogoUrl()} alt={brandName} className="h-10 w-auto" />
         </a>
       </header>
 
@@ -209,14 +209,14 @@ export function AuthAgreement({
   const agreementId = useId();
 
   // 服务条款/隐私政策严格按登录身份源区分：
-  //   国内版（logto）走应用内法务页（/docs，渲染国内版）；国际版（auth0）走 raytone.ai 外链。
+  //   国内版（logto）走应用内法务页（/docs，渲染国内版）；国际版（auth0）走 stsoft.ai 外链。
   const isDomestic = isDomesticDeployment();
   const termsHref = isDomestic
     ? withAppBasePath("/docs/terms-of-service")
-    : "https://raytone.ai/statement/termsofservice";
+    : "https://stsoft.ai/statement/termsofservice";
   const privacyHref = isDomestic
     ? withAppBasePath("/docs/privacy-policy")
-    : "https://raytone.ai/statement/privacypolicy";
+    : "https://stsoft.ai/statement/privacypolicy";
 
   return (
     <div

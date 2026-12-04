@@ -120,8 +120,8 @@ async function main() {
     const { readFileSync } = await import('node:fs');
     const config = JSON.parse(readFileSync(process.env.LOGTO_SMTP_CONFIG_FILE, 'utf8'));
     config.templates = ['Register', 'SignIn', 'ForgotPassword', 'Generic'].map((usageType) => ({
-      usageType, contentType: 'text/plain', subject: 'Raytone verification code',
-      content: 'Your Raytone verification code is {{code}}. If you did not request it, please ignore this message.',
+      usageType, contentType: 'text/plain', subject: 'STSoft verification code',
+      content: 'Your STSoft verification code is {{code}}. If you did not request it, please ignore this message.',
     }));
     const factory = factories.find((item) => item.id === 'simple-mail-transfer-protocol' || item.id === 'smtp');
     if (!factory) throw new Error('SMTP connector factory is missing');

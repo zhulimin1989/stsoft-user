@@ -81,4 +81,4 @@ productAccount = tenantId + productId
 - 订阅列表显示账号维度，而不是只显示用户维度。
 - 按量入口显示账号和创建人，API Key 不再被理解为用户个人资产。
 - 网关事件、用量、扣费和流水都能按 `tenantId + productId` 查询。
-- Publisher/Gateway 变更文档已提供给对接同事：`/Users/shineli/ruidong/codesphere-billing/docs/publisher-gateway-tenant-contract-change.md`。
+- Publisher/Gateway 变更文档已提供给对接同事：`/Users/shineli/stsoft/codesphere-billing/docs/publisher-gateway-tenant-contract-change.md`。

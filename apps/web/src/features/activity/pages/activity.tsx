@@ -36,7 +36,7 @@ import { isMainAccountWorkspace } from "@/features/tenant/tenant-utils";
 import { TokenPlanPromoModal } from "@/features/activity/components/tokenplan-promo-modal";
 import { currencySymbol, formatCurrencyCents, formatCurrencyUsageCost } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import type { ApiKey, CreditsSummary } from "@ruidong/shared";
+import type { ApiKey, CreditsSummary } from "@stsoft/shared";
 import {
   fetchApiUsageItems,
   fetchApiUsageSummaryRows,

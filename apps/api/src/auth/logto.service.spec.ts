@@ -1,5 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
-import { ErrorCode } from '@ruidong/shared';
+import { ErrorCode } from '@stsoft/shared';
 import { LogtoAccountNotFoundError, LogtoService } from './logto.service';
 
 describe('LogtoService', () => {

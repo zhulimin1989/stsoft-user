@@ -53,7 +53,7 @@ export function BenchmarkPage() {
           Benchmark 对比
         </h1>
         <p className="mt-4 text-muted-foreground">
-          通过睿动网关实测各模型性能表现，帮你做出最优选择。
+          通过石棠网关实测各模型性能表现，帮你做出最优选择。
         </p>
       </div>
 
@@ -120,7 +120,7 @@ export function BenchmarkPage() {
         <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
           <li>
             <strong className="text-foreground">测试环境：</strong>
-            通过睿动 API 网关发起请求，服务器部署在亚太区域。
+            通过石棠 API 网关发起请求，服务器部署在亚太区域。
           </li>
           <li>
             <strong className="text-foreground">测试 Prompt：</strong>

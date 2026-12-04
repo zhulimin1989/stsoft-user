@@ -12,12 +12,12 @@ const { buildEnterpriseSubjectResolutionPlan } = require('./enterprise-subject-r
 
 const targets = {
   test: {
-    namespace: 'raytone-nprod', database: 'ruidong_console_v2', operatorPrefix: 'test-enablement',
+    namespace: 'stsoft-nprod', database: 'stsoft_console_v2', operatorPrefix: 'test-enablement',
     purpose: 'TEST_ENABLEMENT', holdAction: 'ENTERPRISE_TEST_LEGACY_CODE_HELD',
     backfillAction: 'ENTERPRISE_TEST_SUBJECT_BACKFILLED',
   },
   'uat-aliyun-shanghai': {
-    namespace: 'raytone-uat-aliyun-shanghai', database: 'ruidong_console', operatorPrefix: 'uat-enablement',
+    namespace: 'stsoft-uat-aliyun-shanghai', database: 'stsoft_console', operatorPrefix: 'uat-enablement',
     purpose: 'UAT_ENABLEMENT', holdAction: 'ENTERPRISE_UAT_LEGACY_CODE_HELD',
     backfillAction: 'ENTERPRISE_UAT_SUBJECT_BACKFILLED',
   },

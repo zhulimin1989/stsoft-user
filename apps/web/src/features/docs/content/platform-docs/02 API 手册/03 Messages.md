@@ -11,7 +11,7 @@ POST /v1/messages
 Base URL：
 
 ```text
-https://api.iruidong.com/v1
+https://api.istsoft.com/v1
 ```
 
 请求头：
@@ -21,7 +21,7 @@ Authorization: Bearer rk-你的APIKey
 Content-Type: application/json
 ```
 
-部分 Anthropic 类客户端会自动拼接 `/v1/messages`，这类客户端通常需要填写根地址 `https://api.iruidong.com`。具体以客户端的路径拼接规则为准。
+部分 Anthropic 类客户端会自动拼接 `/v1/messages`，这类客户端通常需要填写根地址 `https://api.istsoft.com`。具体以客户端的路径拼接规则为准。
 
 ## 请求体
 
@@ -40,8 +40,8 @@ Content-Type: application/json
 ## 请求示例
 
 ```bash
-curl https://api.iruidong.com/v1/messages \
-  -H "Authorization: Bearer $RAYTONE_API_KEY" \
+curl https://api.istsoft.com/v1/messages \
+  -H "Authorization: Bearer $STSOFT_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "模型名称",

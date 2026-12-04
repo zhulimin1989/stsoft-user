@@ -1,5 +1,5 @@
 import { BadGatewayException } from '@nestjs/common';
-import { EnterpriseAdminError as E } from '@ruidong/shared';
+import { EnterpriseAdminError as E } from '@stsoft/shared';
 import { z } from 'zod';
 const id = z.string().min(1).max(128), date = z.string().datetime().nullable();
 const member = z.object({ userId: id, role: z.string(), status: z.string() }).nullable();

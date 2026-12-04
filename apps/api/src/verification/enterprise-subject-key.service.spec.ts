@@ -12,7 +12,7 @@ describe('enterprise subject blind index', () => {
   });
   it('uses the frozen domain and independent key; never stores plaintext as key', () => {
     const service = new EnterpriseSubjectKeyService(config({ ENTERPRISE_USCC_HMAC_KEY: 'ab'.repeat(32) }));
-    const expected = createHmac('sha256', Buffer.from('ab'.repeat(32), 'hex')).update('ruidong:enterprise-uscc:v1\0').update(uscc).digest('hex');
+    const expected = createHmac('sha256', Buffer.from('ab'.repeat(32), 'hex')).update('stsoft:enterprise-uscc:v1\0').update(uscc).digest('hex');
     expect(service.key(uscc)).toBe(expected);
     expect(service.key(uscc)).not.toBe(uscc);
     expect(() => service.key(uscc.toLowerCase())).toThrow('Canonical');

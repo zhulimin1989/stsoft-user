@@ -39,7 +39,7 @@
 | `ALIYUN_VERIFY_ENTERPRISE_ENDPOINT` | 否 | `cloudauth.aliyuncs.com` | 企业二要素服务地址，一般无需改 |
 
 > AK/SK 真实值不入 git。来源：阿里云控制台 RAM 用户
-> `raytone@1704097830365398.onaliyun.com` 的 AccessKey（创建时导出的凭证 CSV 已在
+> `stsoft@1704097830365398.onaliyun.com` 的 AccessKey（创建时导出的凭证 CSV 已在
 > `.gitignore` 排除，仅保留在本地/密码管理器）。
 
 ### 部署环境最小配置示例

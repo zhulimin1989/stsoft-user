@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('设置页面', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/login');
-    await page.locator('#email').fill('test@iruidong.com');
+    await page.locator('#email').fill('test@istsoft.com');
     await page.locator('#password').fill('user123456');
     await page.getByRole('button', { name: /登录/ }).click();
     await page.waitForURL(/\/workspace/, { timeout: 10000 });
@@ -22,7 +22,7 @@ test.describe('设置页面', () => {
   test('个人信息表单显示用户邮箱', async ({ page }) => {
     // "邮箱" 是纯文本 label，不是 <label> 元素，用 text 匹配
     await expect(page.getByText('邮箱')).toBeVisible();
-    // 邮箱 input 是 disabled 的，显示 test@iruidong.com
+    // 邮箱 input 是 disabled 的，显示 test@istsoft.com
     await expect(page.locator('input[disabled]').first()).toBeVisible();
   });
 

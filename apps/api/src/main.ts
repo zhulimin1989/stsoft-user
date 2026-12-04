@@ -2,7 +2,7 @@
 // after init(). Any reorder here silently blinds error tracking.
 import './instrument';
 
-process.env.RUIDONG_SERVICE ||= 'user-api';
+process.env.STSOFT_SERVICE ||= 'user-api';
 
 import cluster from 'node:cluster';
 import os from 'node:os';
@@ -166,7 +166,7 @@ async function bootstrap() {
   // OpenAPI / Swagger（仅开发环境）
   if (process.env.NODE_ENV !== 'production') {
     const config = new DocumentBuilder()
-      .setTitle('ruidong user API')
+      .setTitle('stsoft user API')
       .setDescription('用户安全域 API — 认证、用户门户、API Key、用户侧网关')
       .setVersion('1.0.0')
       .addCookieAuth('access_token')

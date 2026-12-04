@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('API Keys 管理', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/login');
-    await page.locator('#email').fill('test@iruidong.com');
+    await page.locator('#email').fill('test@istsoft.com');
     await page.locator('#password').fill('user123456');
     await page.getByRole('button', { name: /登录/ }).click();
     await page.waitForURL(/\/workspace/, { timeout: 10000 });

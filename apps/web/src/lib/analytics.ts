@@ -6,7 +6,7 @@ type AnalyticsParams = Record<string, AnalyticsValue | undefined>;
 declare global {
   interface Window {
     dataLayer?: unknown[];
-    __raytonePlatformAnalyticsState?: {
+    __stsoftPlatformAnalyticsState?: {
       consent: 'granted' | 'denied';
       gtmConfigured: boolean;
       gtmLoaded: boolean;
@@ -16,7 +16,7 @@ declare global {
 
 const GTM_ID = import.meta.env.VITE_GTM_ID?.trim() || 'GTM-TMRWS96V';
 const GTM_PATTERN = /^GTM-[A-Z0-9]+$/;
-const GTM_SCRIPT_ID = 'raytone-gtm';
+const GTM_SCRIPT_ID = 'stsoft-gtm';
 
 let initialized = false;
 let gtmLoaded = false;
@@ -52,7 +52,7 @@ function updateGoogleConsent(
 }
 
 function updateDiagnostics(): void {
-  window.__raytonePlatformAnalyticsState = {
+  window.__stsoftPlatformAnalyticsState = {
     consent: readSharedConsent()?.analytics ? 'granted' : 'denied',
     gtmConfigured: Boolean(GTM_ID && GTM_PATTERN.test(GTM_ID)),
     gtmLoaded,
@@ -74,7 +74,7 @@ function loadGtm(): void {
   push({
     'gtm.start': Date.now(),
     event: 'gtm.js',
-    raytone_site_area: 'platform',
+    stsoft_site_area: 'platform',
   });
   const script = document.createElement('script');
   script.id = GTM_SCRIPT_ID;
@@ -92,8 +92,8 @@ function expireAnalyticsCookies(): void {
     .filter((name) => name === '_ga' || name.startsWith('_ga_'));
   for (const name of names) {
     document.cookie = `${name}=; Path=/; Max-Age=0; SameSite=Lax`;
-    if (window.location.hostname === 'raytone.ai' || window.location.hostname.endsWith('.raytone.ai')) {
-      document.cookie = `${name}=; Path=/; Domain=.raytone.ai; Max-Age=0; SameSite=Lax`;
+    if (window.location.hostname === 'stsoft.ai' || window.location.hostname.endsWith('.stsoft.ai')) {
+      document.cookie = `${name}=; Path=/; Domain=.stsoft.ai; Max-Age=0; SameSite=Lax`;
     }
   }
 }
@@ -146,7 +146,7 @@ function applyConsent(force = false): void {
 
   updateGoogleConsent('update', analyticsGranted, marketingGranted);
   push({
-    event: 'raytone_consent_update',
+    event: 'stsoft_consent_update',
     analytics_storage: analyticsGranted ? 'granted' : 'denied',
     ad_storage: marketingGranted ? 'granted' : 'denied',
     ad_user_data: marketingGranted ? 'granted' : 'denied',

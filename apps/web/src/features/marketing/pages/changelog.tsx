@@ -44,7 +44,7 @@ const changelog: ChangelogEntry[] = [
     version: "v0.1.0",
     date: "2026-01-15",
     added: [
-      "睿动正式上线",
+      "石棠正式上线",
       "支持 OpenAI、Claude、Gemini、DeepSeek 模型接入",
       "统一 API 格式，兼容 OpenAI SDK",
       "PAYG 按量付费计费系统",

@@ -20,7 +20,7 @@ import {
   createOrderSchema,
   paymentMethodsQuerySchema,
   paginationSchema,
-} from '@ruidong/shared';
+} from '@stsoft/shared';
 
 @ApiTags('Payment')
 @Controller('payment')

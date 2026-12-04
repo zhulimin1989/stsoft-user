@@ -1,4 +1,4 @@
-const SHARED_CONSENT_COOKIE = 'raytone_consent';
+const SHARED_CONSENT_COOKIE = 'stsoft_consent';
 const CONSENT_POLICY_VERSION = '2';
 
 export interface SharedConsentState {

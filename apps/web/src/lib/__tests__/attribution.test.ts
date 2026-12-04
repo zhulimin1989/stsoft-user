@@ -8,7 +8,7 @@ describe("attribution capture", () => {
   afterEach(() => {
     window.localStorage.clear();
     window.history.pushState({}, "", "/");
-    document.cookie = "raytone_consent=; Path=/; Max-Age=0";
+    document.cookie = "stsoft_consent=; Path=/; Max-Age=0";
     document.cookie = "_ga=; Path=/; Max-Age=0";
   });
 
@@ -61,9 +61,9 @@ describe("attribution capture", () => {
   });
 
   it("includes the GA client id only after shared analytics consent", () => {
-    window.history.pushState({}, "", "/register?utm_source=raytone.ai");
+    window.history.pushState({}, "", "/register?utm_source=stsoft.ai");
     captureAttributionFromLocation();
-    document.cookie = "raytone_consent=v2:1110:2026-07-22T00%3A00%3A00.000Z; Path=/";
+    document.cookie = "stsoft_consent=v2:1110:2026-07-22T00%3A00%3A00.000Z; Path=/";
     document.cookie = "_ga=GA1.1.123456789.987654321; Path=/";
 
     expect(getStoredAttributionForRequest()).toMatchObject({

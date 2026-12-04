@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const CONSENT_COOKIE = 'raytone_consent';
+const CONSENT_COOKIE = 'stsoft_consent';
 
 function clearConsent(): void {
   document.cookie = `${CONSENT_COOKIE}=; Path=/; Max-Age=0`;
@@ -16,16 +16,16 @@ describe('platform analytics', () => {
     vi.resetModules();
     clearConsent();
     window.history.replaceState({}, '', '/');
-    document.getElementById('raytone-gtm')?.remove();
+    document.getElementById('stsoft-gtm')?.remove();
     delete window.dataLayer;
-    delete window.__raytonePlatformAnalyticsState;
+    delete window.__stsoftPlatformAnalyticsState;
   });
 
   afterEach(() => {
     clearConsent();
-    document.getElementById('raytone-gtm')?.remove();
+    document.getElementById('stsoft-gtm')?.remove();
     delete window.dataLayer;
-    delete window.__raytonePlatformAnalyticsState;
+    delete window.__stsoftPlatformAnalyticsState;
   });
 
   it('keeps GTM unloaded while analytics consent is denied', async () => {
@@ -34,8 +34,8 @@ describe('platform analytics', () => {
     initializeAnalytics();
     trackPageView('en');
 
-    expect(document.getElementById('raytone-gtm')).toBeNull();
-    expect(window.__raytonePlatformAnalyticsState).toEqual({
+    expect(document.getElementById('stsoft-gtm')).toBeNull();
+    expect(window.__stsoftPlatformAnalyticsState).toEqual({
       consent: 'denied',
       gtmConfigured: true,
       gtmLoaded: false,
@@ -64,10 +64,10 @@ describe('platform analytics', () => {
     initializeAnalytics();
     trackPageView('en');
 
-    expect(document.getElementById('raytone-gtm')?.getAttribute('src')).toBe(
+    expect(document.getElementById('stsoft-gtm')?.getAttribute('src')).toBe(
       'https://www.googletagmanager.com/gtm.js?id=GTM-TMRWS96V',
     );
-    expect(window.__raytonePlatformAnalyticsState).toEqual({
+    expect(window.__stsoftPlatformAnalyticsState).toEqual({
       consent: 'granted',
       gtmConfigured: true,
       gtmLoaded: true,

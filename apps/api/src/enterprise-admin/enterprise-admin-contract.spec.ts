@@ -3,7 +3,7 @@ import {
   enterpriseAdminCheckSchema,
   enterpriseAdminListSchema,
   enterpriseAdminOwnerLookupSchema,
-} from '@ruidong/shared';
+} from '@stsoft/shared';
 
 const input = {
   enterpriseName: '示例有限公司',

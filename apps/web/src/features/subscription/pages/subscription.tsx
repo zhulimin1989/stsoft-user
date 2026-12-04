@@ -21,11 +21,11 @@ import {
   type CurrentSubscription,
   type QuotaWindowState,
 } from "@/features/subscription/subscription-utils";
-import type { CreditsSummaryV2 } from "@ruidong/shared";
+import type { CreditsSummaryV2 } from "@stsoft/shared";
 
 type TokenPlanModule = "selfOperated" | "resale";
 
-const BENEFITS_PATH = "/subscription/raytone/benefits";
+const BENEFITS_PATH = "/subscription/stsoft/benefits";
 
 type UsageWindow = { usedCredits: number; budgetCredits: number; resetInSec: number | null };
 

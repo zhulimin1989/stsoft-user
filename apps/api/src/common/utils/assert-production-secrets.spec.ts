@@ -7,7 +7,7 @@ import {
 function validProdEnv(): NodeJS.ProcessEnv {
   return {
     NODE_ENV: 'production',
-    RUIDONG_SERVICE: 'api',
+    STSOFT_SERVICE: 'api',
     JWT_SECRET: 'a'.repeat(64),
     ENCRYPTION_KEY: '0'.repeat(64), // 32 bytes hex
     API_KEY_HASH_SECRET: '1'.repeat(64), // HMAC-SHA256 key for user API key hashes

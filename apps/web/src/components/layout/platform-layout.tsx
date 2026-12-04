@@ -6,12 +6,12 @@ import { AnnouncementBell } from "@/features/announcements/announcement-bell";
 import { AnnouncementBanner } from "@/features/announcements/announcement-banner";
 import { AnnouncementDetailDialog } from "@/features/announcements/announcement-detail-dialog";
 import { useTranslation } from "react-i18next";
-import type { Tenant } from "@ruidong/shared";
+import type { Tenant } from "@stsoft/shared";
 import { ConsoleSidebar } from "@/components/layout/console-sidebar";
 import { TokenPlanSidebar } from "@/components/layout/token-plan-sidebar";
 import { RealnameBanner } from "@/components/layout/realname-banner";
-import { RaytoneNavigation } from "@/components/raytone/raytone-navigation";
-import { RaytoneFooter } from "@/components/raytone/raytone-footer";
+import { STSoftNavigation } from "@/components/stsoft/stsoft-navigation";
+import { STSoftFooter } from "@/components/stsoft/stsoft-footer";
 import { useAuth } from "@/hooks/use-auth";
 import { TenantProvider, useTenantContext } from "@/features/tenant/tenant-context";
 import { pickEnterpriseRootTenant } from "@/features/tenant/tenant-utils";
@@ -26,7 +26,7 @@ const navTabs = [
   { labelKey: "nav.models", to: "/models" },
   { labelKey: "nav.docs", to: "/docs" },
   { labelKey: "nav.console", to: "/activity" },
-  { labelKey: "nav.tokenPlan", to: "/subscription/raytone/quota" },
+  { labelKey: "nav.tokenPlan", to: "/subscription/stsoft/quota" },
 ];
 
 export function PlatformLayout() {
@@ -133,7 +133,7 @@ function PlatformLayoutShell() {
 
   return (
     <div className={`api-platform-root ${isShellRoute ? "is-console" : "is-standalone"}`}>
-      <RaytoneNavigation
+      <STSoftNavigation
         alwaysSolid
         fullWidth
         logoBadge={t("platform.logoBadge")}
@@ -299,7 +299,7 @@ function PlatformLayoutShell() {
         </div>
       )}
       <AnnouncementDetailDialog />
-      <RaytoneFooter />
+      <STSoftFooter />
     </div>
   );
 }

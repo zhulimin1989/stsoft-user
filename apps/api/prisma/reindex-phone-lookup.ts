@@ -32,8 +32,8 @@ export interface ReindexPlan {
 function usage(): string {
   return [
     'Usage:',
-    '  pnpm --filter @ruidong/api prisma:reindex-phone-lookup -- --dry-run',
-    '  pnpm --filter @ruidong/api prisma:reindex-phone-lookup -- --apply \\',
+    '  pnpm --filter @stsoft/api prisma:reindex-phone-lookup -- --dry-run',
+    '  pnpm --filter @stsoft/api prisma:reindex-phone-lookup -- --apply \\',
     '    --expected-namespace=<namespace> --expected-rewrites=<count> \\',
     '    --expected-plan-hash=<64-hex>',
     '',

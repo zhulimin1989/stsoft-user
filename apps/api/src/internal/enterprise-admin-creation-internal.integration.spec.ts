@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { NestFastifyApplication, FastifyAdapter } from '@nestjs/platform-fastify';
 import { PrismaClient } from '@prisma/client';
 import { createHmac, randomUUID } from 'crypto';
-import { ENTERPRISE_ADMIN_PERMISSION, EnterpriseAdminError as E } from '@ruidong/shared';
+import { ENTERPRISE_ADMIN_PERMISSION, EnterpriseAdminError as E } from '@stsoft/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { CryptoService } from '../common/security/crypto.service';
 import { PhoneLookupService } from '../common/security/phone-lookup.service';

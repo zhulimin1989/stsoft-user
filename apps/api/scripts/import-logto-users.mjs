@@ -80,7 +80,7 @@ function decryptField(stored, hexKey) {
     const raw = Buffer.from(stored, 'base64');
     if (raw.length < 17) return stored;
     const master = Buffer.from(hexKey, 'hex');
-    const cipherKey = Buffer.from(hkdfSync('sha256', master, Buffer.alloc(0), Buffer.from('raytone.email-phone.enc'), 32));
+    const cipherKey = Buffer.from(hkdfSync('sha256', master, Buffer.alloc(0), Buffer.from('stsoft.email-phone.enc'), 32));
     const iv = raw.subarray(0, 16);
     const decipher = createDecipheriv('aes-256-cbc', cipherKey, iv);
     return Buffer.concat([decipher.update(raw.subarray(16)), decipher.final()]).toString('utf8');

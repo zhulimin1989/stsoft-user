@@ -35,11 +35,11 @@ describe('MetricsInterceptor', () => {
 
   function countFor(method: string, route: string, statusClass: string): Promise<number> {
     return registry
-      .getSingleMetricAsString('ruidong_http_requests_total')
+      .getSingleMetricAsString('stsoft_http_requests_total')
       .then((text) => {
         // Find the matching sample line and parse its count.
         const pattern = new RegExp(
-          `ruidong_http_requests_total\\{method="${method}",route="${route}",status_class="${statusClass}"\\}\\s+(\\S+)`,
+          `stsoft_http_requests_total\\{method="${method}",route="${route}",status_class="${statusClass}"\\}\\s+(\\S+)`,
         );
         const match = text.match(pattern);
         return match ? Number(match[1]) : 0;
@@ -95,14 +95,14 @@ describe('MetricsInterceptor', () => {
   });
 
   it('skips /metrics to avoid scrape self-observation loop', async () => {
-    const metricsText = await registry.getSingleMetricAsString('ruidong_http_requests_total');
+    const metricsText = await registry.getSingleMetricAsString('stsoft_http_requests_total');
     const skippedRouteAbsent = !metricsText.match(/route="\/metrics"/);
     // Process one metrics-path request.
     await run(
       ctx({ method: 'GET', url: '/metrics', statusCode: 200 }),
       { handle: () => of('# HELP ...') },
     );
-    const metricsText2 = await registry.getSingleMetricAsString('ruidong_http_requests_total');
+    const metricsText2 = await registry.getSingleMetricAsString('stsoft_http_requests_total');
     const stillAbsent = !metricsText2.match(/route="\/metrics"/);
     expect(skippedRouteAbsent).toBe(true);
     expect(stillAbsent).toBe(true);
@@ -126,7 +126,7 @@ describe('MetricsInterceptor', () => {
       { handle: () => of('ok') },
     );
     const histogramText = await registry.getSingleMetricAsString(
-      'ruidong_http_request_duration_seconds',
+      'stsoft_http_request_duration_seconds',
     );
     expect(histogramText).toContain('/api/timed');
     expect(histogramText).toContain('status_class="2xx"');

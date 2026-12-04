@@ -1,4 +1,4 @@
-# @ruidong/e2e — Playwright end-to-end tests
+# @stsoft/e2e — Playwright end-to-end tests
 
 ## What it covers
 
@@ -20,10 +20,10 @@ pnpm dev:api
 # ensure DATABASE_URL points at a throwaway DB — these tests write data
 
 # 2. In another shell
-pnpm --filter @ruidong/e2e install-browsers   # first time only
-pnpm --filter @ruidong/e2e test               # runs user API journeys
-pnpm --filter @ruidong/e2e test:headed
-pnpm --filter @ruidong/e2e report             # open the HTML report
+pnpm --filter @stsoft/e2e install-browsers   # first time only
+pnpm --filter @stsoft/e2e test               # runs user API journeys
+pnpm --filter @stsoft/e2e test:headed
+pnpm --filter @stsoft/e2e report             # open the HTML report
 ```
 
 Override base URLs via env:

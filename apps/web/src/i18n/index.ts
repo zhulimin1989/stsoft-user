@@ -29,7 +29,7 @@ i18n.use(initReactI18next).init({
   },
   lng: normalizeAppLanguage(localStorage.getItem('lang')) ?? 'zh',
   fallbackLng: 'zh',
-  interpolation: { escapeValue: false, defaultVariables: { brand: 'Raytone' } },
+  interpolation: { escapeValue: false, defaultVariables: { brand: 'STSoft' } },
 });
 
 export default i18n;

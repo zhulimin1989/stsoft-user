@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
 import { toast } from "sonner";
-import type { InvoiceProfile } from "@ruidong/shared";
+import type { InvoiceProfile } from "@stsoft/shared";
 import {
   Dialog,
   DialogContent,

@@ -1,6 +1,6 @@
 # Cline
 
-[Cline](https://cline.bot) 是 VS Code 中常用的 AI 编程 Agent 扩展，支持文件读写、终端命令、多轮任务规划等能力。睿动建议通过 Cline 的 OpenAI Compatible 模式接入。
+[Cline](https://cline.bot) 是 VS Code 中常用的 AI 编程 Agent 扩展，支持文件读写、终端命令、多轮任务规划等能力。石棠建议通过 Cline 的 OpenAI Compatible 模式接入。
 
 ## 配置步骤
 
@@ -21,7 +21,7 @@ OpenAI Compatible
 | 配置项 | 值 |
 |--------|----|
 | API Provider | `OpenAI Compatible` |
-| Base URL | `https://api.iruidong.com/v1` |
+| Base URL | `https://api.istsoft.com/v1` |
 | API Key | `rk-你的APIKey` |
 | Model | `模型名称` |
 

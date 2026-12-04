@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { EnterpriseSubjectClaimService } from '../enterprise-subject/enterprise-subject-claim.service';
-import { EnterpriseAdminError } from '@ruidong/shared';
+import { EnterpriseAdminError } from '@stsoft/shared';
 import { subjectFailure } from '../enterprise-subject/enterprise-owner-eligibility.service';
 import { Prisma } from '@prisma/client';
 import { buildApiKeyMirrorPayload } from '../apikey/api-key-provisioning-payload';

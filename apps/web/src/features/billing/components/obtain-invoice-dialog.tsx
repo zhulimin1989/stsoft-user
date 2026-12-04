@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import type { InvoiceProfile, InvoiceablePurchase } from "@ruidong/shared";
+import type { InvoiceProfile, InvoiceablePurchase } from "@stsoft/shared";
 import {
   Dialog,
   DialogContent,

@@ -1,7 +1,7 @@
 -- 法务协议同意留痕（user_agreement_consents）。
 -- 国内版（authing）充值前须同意《充值协议》，facade 在创建 RECHARGE 订单时按当前版本
 -- 强制校验并 upsert 此表（userId + 协议 + 版本唯一）。仅记录用户/版本/时间/来源元数据，
--- 不含任何业务或支付数据，属用户域（ruidong_console）。全程幂等，可重放。
+-- 不含任何业务或支付数据，属用户域（stsoft_console）。全程幂等，可重放。
 
 -- CreateEnum（幂等）
 DO $$ BEGIN

@@ -22,7 +22,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
-      '@ruidong/shared': path.resolve(__dirname, '../../packages/shared/src/index.ts'),
+      '@stsoft/shared': path.resolve(__dirname, '../../packages/shared/src/index.ts'),
     },
   },
   build: {

@@ -1,6 +1,6 @@
 ## Terms of Service
 
-You can view the terms of service for each provider below. You may not violate the terms of service or policies of third-party providers that power the models on Raytone.
+You can view the terms of service for each provider below. You may not violate the terms of service or policies of third-party providers that power the models on STSoft.
 
 - `AI21`: [https://www.ai21.com/terms-of-service/](https://www.ai21.com/terms-of-service/)
 - `AionLabs`: [https://www.aionlabs.ai/terms/](https://www.aionlabs.ai/terms/)

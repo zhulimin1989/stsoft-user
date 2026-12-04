@@ -24,11 +24,11 @@ import {
   getPlatformCurrency,
 } from "@/lib/format";
 import { resolveCurrentPaygProduct, type BillingProduct } from "@/lib/product-context";
-import { RECHARGE_AGREEMENT_VERSION } from "@ruidong/shared";
+import { RECHARGE_AGREEMENT_VERSION } from "@stsoft/shared";
 import type {
   CreateOrderResponse,
   CreditsSummary,
-} from "@ruidong/shared";
+} from "@stsoft/shared";
 
 const RECHARGE_MIN_AMOUNT = 5;
 const RECHARGE_MAX_AMOUNT = 25_000;

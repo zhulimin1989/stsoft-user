@@ -66,7 +66,7 @@ const ERROR_CODES: ErrorRow[] = [
     code: "502/503",
     name: "Upstream Error",
     reason: "上游模型供应商不可用",
-    fix: "稍后重试或换其他模型；睿动会自动尝试备用渠道",
+    fix: "稍后重试或换其他模型；石棠会自动尝试备用渠道",
     billed: false,
   },
 ];

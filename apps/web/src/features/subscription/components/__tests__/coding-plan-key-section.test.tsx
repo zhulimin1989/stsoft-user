@@ -2,7 +2,7 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { CodingPlanKeySection } from "../coding-plan-key-section";
 import { useTokenPlanApi, type TokenPlanApi } from "@/features/subscription/token-plan-api";
-import type { ApiKey } from "@ruidong/shared";
+import type { ApiKey } from "@stsoft/shared";
 
 vi.mock("@/features/subscription/token-plan-api", () => ({
   useTokenPlanApi: vi.fn(),

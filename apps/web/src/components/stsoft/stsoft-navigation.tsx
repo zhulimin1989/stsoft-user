@@ -6,7 +6,7 @@ import {
   platformLogoUrl,
 } from "@/features/auth/auth-config";
 
-interface RaytoneNavigationProps {
+interface STSoftNavigationProps {
   rightContent?: ReactNode;
   logoBadge?: ReactNode;
   alwaysSolid?: boolean;
@@ -14,13 +14,13 @@ interface RaytoneNavigationProps {
   logoHref?: string | null;
 }
 
-export function RaytoneNavigation({
+export function STSoftNavigation({
   rightContent,
   logoBadge,
   alwaysSolid = true,
   fullWidth = true,
   logoHref,
-}: RaytoneNavigationProps) {
+}: STSoftNavigationProps) {
   const isSolid = alwaysSolid;
   const brandName = platformBrandName();
   const resolvedLogoHref = logoHref ?? platformHomeUrl();
@@ -31,31 +31,31 @@ export function RaytoneNavigation({
   };
   const logoImage = (
     <img
-      className="raytone-nav-logo"
+      className="stsoft-nav-logo"
       src={platformLogoUrl()}
       alt={brandName}
-      style={{ height: "26px", width: "auto", display: "block" }}
+      style={{ height: "36px", width: "auto", display: "block" }}
     />
   );
   const logoLink = resolvedLogoHref ? (
     resolvedLogoHref.startsWith("http://") || resolvedLogoHref.startsWith("https://") ? (
-      <a className="raytone-nav-logo-link" href={resolvedLogoHref} style={logoLinkStyle} aria-label={brandName}>
+      <a className="stsoft-nav-logo-link" href={resolvedLogoHref} style={logoLinkStyle} aria-label={brandName}>
         {logoImage}
       </a>
     ) : (
-      <Link className="raytone-nav-logo-link" to={resolvedLogoHref} style={logoLinkStyle} aria-label={brandName}>
+      <Link className="stsoft-nav-logo-link" to={resolvedLogoHref} style={logoLinkStyle} aria-label={brandName}>
         {logoImage}
       </Link>
     )
   ) : (
-    <span className="raytone-nav-logo-link" style={logoLinkStyle}>
+    <span className="stsoft-nav-logo-link" style={logoLinkStyle}>
       {logoImage}
     </span>
   );
 
   return (
     <nav
-      className="raytone-nav"
+      className="stsoft-nav"
       style={{
         position: "fixed",
         top: 0,
@@ -74,7 +74,7 @@ export function RaytoneNavigation({
       }}
     >
       <div
-        className="raytone-nav-inner"
+        className="stsoft-nav-inner"
         style={{
           position: "relative",
           width: "100%",
@@ -86,11 +86,11 @@ export function RaytoneNavigation({
           justifyContent: "space-between",
         }}
       >
-        <div className="raytone-nav-brand" style={{ display: "inline-flex", alignItems: "center", gap: "20px" }}>
+        <div className="stsoft-nav-brand" style={{ display: "inline-flex", alignItems: "center", gap: "20px" }}>
           {logoLink}
           {logoBadge && (
             <span
-              className="raytone-nav-badge"
+              className="stsoft-nav-badge"
               style={{
                 display: "inline-flex",
                 alignItems: "center",

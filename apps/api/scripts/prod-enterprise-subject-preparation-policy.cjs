@@ -5,8 +5,8 @@ const { buildEnterpriseSubjectResolutionPlan } = require('./enterprise-subject-r
 
 const TARGET = Object.freeze({
   environment: 'prod-aliyun-beijing',
-  namespace: 'raytone-prod-aliyun-beijing',
-  database: 'ruidong_console',
+  namespace: 'stsoft-prod-aliyun-beijing',
+  database: 'stsoft_console',
   operatorPrefix: 'prod-enablement',
   purpose: 'PRODUCTION_ENABLEMENT',
   backfillAction: 'ENTERPRISE_PROD_SUBJECT_BACKFILLED',

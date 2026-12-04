@@ -6,26 +6,26 @@
 
 ## 入门与接入
 
-### Raytone 是什么？跟分别接入各家 Provider 有什么区别？
+### STSoft 是什么？跟分别接入各家 Provider 有什么区别？
 
-Raytone 是一个面向当前已发布模型目录的统一 API 平台。相比逐家接入当前可用的 Provider：
+STSoft 是一个面向当前已发布模型目录的统一 API 平台。相比逐家接入当前可用的 Provider：
 
-- **单一 API + Key** 接入你的 Raytone 产品已启用的模型
+- **单一 API + Key** 接入你的 STSoft 产品已启用的模型
 - **OpenAI 兼容请求格式** 接入文档列出的端点
 - **托管路由与故障切换**，前提是该模型配置了合格的备用路由
 - **统一计费 + 用量统计**，集中查看实际路由请求
 - **公开有效价格**，模型页展示包含平台定价策略后的价格
 
-### 我有 OpenAI 的代码,如何迁移到 Raytone?
+### 我有 OpenAI 的代码,如何迁移到 STSoft?
 
 标准 Chat Completions 请求通常先修改两处：
 
-1. 将 `api_key` 替换为 Raytone 的 `rk-` 开头的 API Key
-2. 将 `base_url` 改为 `https://api.raytone.ai/v1`
+1. 将 `api_key` 替换为 STSoft 的 `rk-` 开头的 API Key
+2. 将 `base_url` 改为 `https://api.stsoft.ai/v1`
 
 随后请按 API Reference 验证请求字段与流式行为；Provider 特有扩展不保证可直接迁移。
 
-### Raytone 支持哪些 SDK?
+### STSoft 支持哪些 SDK?
 
 只要客户端允许配置 OpenAI 兼容的 Base URL 和 API Key，通常都可以接入。常见起点包括：
 
@@ -37,9 +37,9 @@ Raytone 是一个面向当前已发布模型目录的统一 API 平台。相比�
 
 ### 模型 ID 格式是什么?如何知道可以用哪些模型?
 
-Raytone 接受实时目录中的 bare `modelName`，无需 Provider 前缀。本指南更新时可用示例包括 `glm-5.1` 与 `kimi-k2.6`，但可用性会变化。请以[模型页面](/models)为准；持有 API Key 时也可运行时调用 `GET /v1/models`。
+STSoft 接受实时目录中的 bare `modelName`，无需 Provider 前缀。本指南更新时可用示例包括 `glm-5.1` 与 `kimi-k2.6`，但可用性会变化。请以[模型页面](/models)为准；持有 API Key 时也可运行时调用 `GET /v1/models`。
 
-### Raytone 支持多模态吗(图片 / PDF / 音频)?
+### STSoft 支持多模态吗(图片 / PDF / 音频)?
 
 仅当所选模型和端点明确标注相应能力时支持。发送图片、文档、音频或其他非文本输入前，请先检查实时目录的能力标签；不要假设所有模型都支持全部模态。
 
@@ -69,11 +69,11 @@ Raytone 接受实时目录中的 bare `modelName`，无需 Provider 前缀。本
 
 ### Provider 宕机时会自动切换吗？
 
-当模型配置了合格的备用路由时，Raytone 支持健康感知路由、冷却和故障切换。并非每个模型都保证存在备用上游，客户端仍应对 `429`、`503`、`504` 做有上限的重试。
+当模型配置了合格的备用路由时，STSoft 支持健康感知路由、冷却和故障切换。并非每个模型都保证存在备用上游，客户端仍应对 `429`、`503`、`504` 做有上限的重试。
 
 ### 找不到我想要的模型怎么办?
 
-如果模型未出现在实时模型页，请视为当前不可用。可通过 `api-support@raytone.ai` 提交接入需求；提交需求不代表已经可用或承诺交付日期。
+如果模型未出现在实时模型页，请视为当前不可用。可通过 `api-support@stsoft.ai` 提交接入需求；提交需求不代表已经可用或承诺交付日期。
 
 ---
 
@@ -102,11 +102,11 @@ Raytone 接受实时目录中的 bare `modelName`，无需 Provider 前缀。本
 
 ### API Key 泄露了怎么办？
 
-立即在控制台禁用泄露的 Key，然后创建新 Key。Raytone 不会向你展示已颁发 Key 的明文——**Key 创建时仅展示一次**,请妥善保存。
+立即在控制台禁用泄露的 Key，然后创建新 Key。STSoft 不会向你展示已颁发 Key 的明文——**Key 创建时仅展示一次**,请妥善保存。
 
 ### 怎么删除我的账户?
 
-通过 `api-support@raytone.ai` 联系客服申请删除账户。注意:
+通过 `api-support@stsoft.ai` 联系客服申请删除账户。注意:
 
 - 账户删除后**未消费的 Credits 将丢失,无法恢复**
 - 因税务和合规要求,部分数据(如计费记录)需保留 7 年
@@ -116,14 +116,14 @@ Raytone 接受实时目录中的 bare `modelName`，无需 Provider 前缀。本
 
 ### 怎么报告问题 / 提建议?
 
-通过 `api-support@raytone.ai` 联系客服:
+通过 `api-support@stsoft.ai` 联系客服:
 
 - 错误码问题、API 异常
 - 模型输出质量反馈
 - 计费疑问
 - 产品功能建议
 
-安全漏洞请通过 `security@raytone.ai` 单独报告。
+安全漏洞请通过 `security@stsoft.ai` 单独报告。
 
 ---
 
@@ -131,25 +131,25 @@ Raytone 接受实时目录中的 bare `modelName`，无需 Provider 前缀。本
 
 ### 我的调用按哪个模型价格计费？
 
-Raytone 调用按实时模型页展示的有效输入、输出和缓存价格计费。产品定价策略可能使其与 Provider 直连价格不同。投入预算前请查看目录；控制台的用量与账单记录显示 Raytone 实际收取的金额。
+STSoft 调用按实时模型页展示的有效输入、输出和缓存价格计费。产品定价策略可能使其与 Provider 直连价格不同。投入预算前请查看目录；控制台的用量与账单记录显示 STSoft 实际收取的金额。
 
-### Raytone 支持哪些支付方式?
+### STSoft 支持哪些支付方式?
 
 V1 仅支持通过 Stripe 处理的信用卡 / 借记卡付款,所有交易以美元(USD)计价。**不支持加密货币、PayPal、AliPay**。未来扩展支付方式时会提前通知。
 
-### Raytone 怎么收费？
+### STSoft 怎么收费？
 
 按预付 Credits 模式。你向账户充值 Credits（美元计价），每次 API 调用按模型 token 用量从 Credits 扣费。每笔交易最低 **5 美元（US$5）**，最高 **25,000 美元（US$25,000）**。
 
 ### 怎么申请退款？
 
-购买后 **24 小时内**，对**未消费的 Credits** 可申请退款，通过 `api-support@raytone.ai` 联系客服。超过 24 小时或已消费的 Credits 不予退款。
+购买后 **24 小时内**，对**未消费的 Credits** 可申请退款，通过 `api-support@stsoft.ai` 联系客服。超过 24 小时或已消费的 Credits 不予退款。
 
-**Stripe 支付处理费**和**平台服务费**不予退还。如 Raytone 因你违反服务条款终止账户，剩余 Credits 将被没收。详见服务条款 §4.1。
+**Stripe 支付处理费**和**平台服务费**不予退还。如 STSoft 因你违反服务条款终止账户，剩余 Credits 将被没收。详见服务条款 §4.1。
 
 ### Credits 会过期吗？
 
-会。Raytone 保留对**自购买之日起 365 天后未消费 Credits 失效**的权利。建议合理估算消费节奏。
+会。STSoft 保留对**自购买之日起 365 天后未消费 Credits 失效**的权利。建议合理估算消费节奏。
 
 ### 什么是自动充值（Auto Recharge）？
 
@@ -157,75 +157,75 @@ V1 仅支持通过 Stripe 处理的信用卡 / 借记卡付款,所有交易以�
 
 ### 价格不含税吗？
 
-是的。所有费用均以美元计价，**不含**任何适用的 VAT、GST、销售税或类似政府税费。如适用法律要求，相关税款将由 Raytone 或其支付处理商在结算时计算并代收。持有有效 VAT/税务识别号的客户可能符合反向征税（reverse-charge）处理条件。
+是的。所有费用均以美元计价，**不含**任何适用的 VAT、GST、销售税或类似政府税费。如适用法律要求，相关税款将由 STSoft 或其支付处理商在结算时计算并代收。持有有效 VAT/税务识别号的客户可能符合反向征税（reverse-charge）处理条件。
 
 ### 价格变更怎么办？
 
-Raytone 调整价格会提前通知。如不接受变更，可停止使用服务。Raytone 也保留对定价错误或失误的纠正权（包括订单已被接受或款项已被收取之后）：可按更正后的价格执行（多收的退还差额），或取消相应交易并全额退款。详见 §4.4。
+STSoft 调整价格会提前通知。如不接受变更，可停止使用服务。STSoft 也保留对定价错误或失误的纠正权（包括订单已被接受或款项已被收取之后）：可按更正后的价格执行（多收的退还差额），或取消相应交易并全额退款。详见 §4.4。
 
 ### 充值后 Credits 没到账怎么办?
 
 通常 Stripe 处理 1 小时内 Credits 即可到账。如果超过 1 小时仍未到账:
 
 1. **检查邮箱**是否收到 Stripe 收据邮件
-2. **有收据但 Credits 未到** —— 通过 `api-support@raytone.ai` 联系客服,附上 Stripe transaction ID
+2. **有收据但 Credits 未到** —— 通过 `api-support@stsoft.ai` 联系客服,附上 Stripe transaction ID
 3. **没有收据邮件** —— 可能是支付被拒绝,请换一张卡或支付方式重试
 
 ---
 
 ## 数据与隐私
 
-### 我的 prompt 和模型回复会被 Raytone 保存吗？
+### 我的 prompt 和模型回复会被 STSoft 保存吗？
 
-**不会**。Raytone 不会在系统中持久化存储你的 prompt 或 output 文本。所有内容仅在路由至所选模型 provider 的过程中由 Raytone 处理，处理完成后即丢弃。
+**不会**。STSoft 不会在系统中持久化存储你的 prompt 或 output 文本。所有内容仅在路由至所选模型 provider 的过程中由 STSoft 处理，处理完成后即丢弃。
 
 我们仅保留**非内容性元数据**（请求时间戳、模型名、token 数、费用、延迟、状态码）用于计费、安全、滥用防范和服务运营。
 
-### Raytone 会用我的数据训练模型吗？
+### STSoft 会用我的数据训练模型吗？
 
-**不会**。Raytone 本身不训练 AI 模型，也不会用你的输入/输出训练任何模型。
+**不会**。STSoft 本身不训练 AI 模型，也不会用你的输入/输出训练任何模型。
 
 ### 上游模型 Provider 会保存或训练我的数据吗？
 
-可能会。每家 model provider 有自己的数据政策，详见 [Model Terms Page](https://platform.raytone.ai/docs/model-terms)。
+可能会。每家 model provider 有自己的数据政策，详见 [Model Terms Page](https://platform.stsoft.ai/docs/model-terms)。
 
-**Raytone 不会代你向 provider 申请退出训练**——你须在提交输入前自查 Model Terms。如 Model Terms 允许你 opt-out 训练，需要你直接与该 Provider 办理。
+**STSoft 不会代你向 provider 申请退出训练**——你须在提交输入前自查 Model Terms。如 Model Terms 允许你 opt-out 训练，需要你直接与该 Provider 办理。
 
-### Raytone 会主动上报我的国家信息给 Provider 吗？
+### STSoft 会主动上报我的国家信息给 Provider 吗？
 
-**不会**。Raytone 不会主动将你的来源国或精确地理位置传输给 model provider。但 provider 可能根据 API 请求附带的技术数据（如 IP 地址）独立推断。
+**不会**。STSoft 不会主动将你的来源国或精确地理位置传输给 model provider。但 provider 可能根据 API 请求附带的技术数据（如 IP 地址）独立推断。
 
 ### 我的数据会跨境传输吗？
 
-会。Raytone 在香港注册，服务器在美国，可能也部署在其他司法管辖区。EU/UK/瑞士用户的数据传输通过欧盟标准合同条款（SCC）保护。详见隐私政策 §9。
+会。STSoft 在香港注册，服务器在美国，可能也部署在其他司法管辖区。EU/UK/瑞士用户的数据传输通过欧盟标准合同条款（SCC）保护。详见隐私政策 §9。
 
 ### 我能导出或删除我的账户数据吗？
 
-可以。GDPR 项下你享有访问、更正、删除、可携带性等权利。通过 `api-support@raytone.ai` 联系我们行使权利，我们将在 30 天内响应。
+可以。GDPR 项下你享有访问、更正、删除、可携带性等权利。通过 `api-support@stsoft.ai` 联系我们行使权利，我们将在 30 天内响应。
 
-由于 Raytone 不存储 prompt/output 内容，可导出/删除范围为：账户信息 + 计费记录 + 使用元数据。详见隐私政策 §11.2。
+由于 STSoft 不存储 prompt/output 内容，可导出/删除范围为：账户信息 + 计费记录 + 使用元数据。详见隐私政策 §11.2。
 
-### Raytone 会向政府提供我的数据吗？
+### STSoft 会向政府提供我的数据吗？
 
-仅在适用法律强制要求时。Raytone 不会主动向任何政府机构提供用户数据，但可能依据适用法律法规配合执法机构的合法请求（如司法传票、法院命令）。详见隐私政策 §3。
+仅在适用法律强制要求时。STSoft 不会主动向任何政府机构提供用户数据，但可能依据适用法律法规配合执法机构的合法请求（如司法传票、法院命令）。详见隐私政策 §3。
 
 ---
 
 ## 服务保障与法律
 
-### Raytone 保证模型输出准确吗？
+### STSoft 保证模型输出准确吗？
 
-**不保证**。Raytone 仅作为 API 聚合平台，对输出的准确性、质量或适用性不承担责任。AI 模型可能产生不准确、不完整或有偏差的内容。
+**不保证**。STSoft 仅作为 API 聚合平台，对输出的准确性、质量或适用性不承担责任。AI 模型可能产生不准确、不完整或有偏差的内容。
 
 你须独自负责评估输出、实施适当的人工审核，并判断每个模型是否适合你的业务、法律、安全、隐私和合规要求。**不适用于受监管、高风险、安全关键、法律、医疗、财务、就业或面向客户的关键用途**（除非你自行确认 Model Terms 允许）。详见服务条款 §15。
 
 ### Provider 不可用 / 模型质量问题谁负责？
 
-Model Provider 自己负责其模型的可用性、性能和质量。Raytone 不对因 model provider 的行为、疏漏、条款或访问限制决定引发的损失承担责任。详见服务条款 §5.4 / §5.5。
+Model Provider 自己负责其模型的可用性、性能和质量。STSoft 不对因 model provider 的行为、疏漏、条款或访问限制决定引发的损失承担责任。详见服务条款 §5.4 / §5.5。
 
-### Raytone 公司主体是谁？
+### STSoft 公司主体是谁？
 
-**Raytone AI Lab Hong Kong Limited**（睿动AI香港有限公司），香港注册公司。详见服务条款 §1 + §22。
+**STSoft AI Lab Hong Kong Limited**（石棠AI香港有限公司），香港注册公司。详见服务条款 §1 + §22。
 
 ### 适用什么法律？争议怎么解决？
 
@@ -233,8 +233,8 @@ Model Provider 自己负责其模型的可用性、性能和质量。Raytone 不
 
 ### 怎么联系客服？
 
-所有用户咨询、退款、GDPR 权利等通过 **[api-support@raytone.ai](mailto:api-support@raytone.ai)** 联系。
+所有用户咨询、退款、GDPR 权利等通过 **[api-support@stsoft.ai](mailto:api-support@stsoft.ai)** 联系。
 
 ### 怎么报告安全漏洞？
 
-安全研究者可通过 **[security@raytone.ai](mailto:security@raytone.ai)** 报告漏洞。Raytone 欢迎负责任的安全披露。
+安全研究者可通过 **[security@stsoft.ai](mailto:security@stsoft.ai)** 报告漏洞。STSoft 欢迎负责任的安全披露。

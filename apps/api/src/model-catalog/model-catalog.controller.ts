@@ -1,6 +1,6 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { ApiResponse } from '@ruidong/shared';
+import { ApiResponse } from '@stsoft/shared';
 import { Public } from '../common/decorators/public.decorator';
 import { ModelCatalogService } from './model-catalog.service';
 

@@ -11,7 +11,7 @@ import { ApiTags } from '@nestjs/swagger';
 import { FastifyReply, FastifyRequest } from 'fastify';
 import { BillingPortalClient } from './billing-portal.client';
 import { Public } from '../common/decorators/public.decorator';
-import { paginationSchema } from '@ruidong/shared';
+import { paginationSchema } from '@stsoft/shared';
 import { projectPublicCreditsSummaryEnvelope } from './billing-public-projection';
 
 @ApiTags('Billing')

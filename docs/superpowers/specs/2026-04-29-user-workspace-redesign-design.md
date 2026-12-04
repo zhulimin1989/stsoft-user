@@ -2,12 +2,12 @@
 
 **日期**: 2026-04-29
 **作者**: shineli + Claude
-**目标仓库**: `apps/web` (codesphere-admin-saas / ruidong-console)
+**目标仓库**: `apps/web` (codesphere-admin-saas / stsoft-console)
 **本次升级跟随**: admin 端配色升级（米色 / 海军蓝 / 金色）
 
 ## 背景与目标
 
-睿动控制台（ruidong-console）的第一个产品是 RDClaw（AI Agent 桌面客户端），用户端 web 主要面向**购买 LLM API 调用额度**的开发者。当前 `/workspace` 是一个简单的 dashboard 入口，缺少专业 API 平台的核心要素，且配色与最近升级的 admin 端不一致。
+石棠控制台（stsoft-console）的第一个产品是 RDClaw（AI Agent 桌面客户端），用户端 web 主要面向**购买 LLM API 调用额度**的开发者。当前 `/workspace` 是一个简单的 dashboard 入口，缺少专业 API 平台的核心要素，且配色与最近升级的 admin 端不一致。
 
 **本次重设计**对齐 OpenAI Platform / Anthropic Console / 国内主流 LLM 中转平台的最佳实践，把"购买 API 额度"场景做透，并把视觉语言对齐到 admin 端最新配色。
 

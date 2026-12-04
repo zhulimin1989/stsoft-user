@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Prisma } from '@prisma/client';
 import { createHash } from 'crypto';
-import { EnterpriseAdminError as E, EnterpriseAdminRecoveryDecision as Decision, EnterpriseAdminRecoveryReport } from '@ruidong/shared';
+import { EnterpriseAdminError as E, EnterpriseAdminRecoveryDecision as Decision, EnterpriseAdminRecoveryReport } from '@stsoft/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { BillingEnterpriseAccountClient } from '../billing/billing-provisioning.client';
 import { parseEnterpriseReconcile } from '../billing/enterprise-provisioning-reconcile';

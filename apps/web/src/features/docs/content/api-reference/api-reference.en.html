@@ -484,11 +484,11 @@ body{display:flex;font-size:14px;line-height:1.6;color:var(--content-text);backg
 <!-- Introduction -->
 <section class="section" id="intro" data-section="intro">
   <div class="breadcrumb">Token Platform</div>
-  <h1 class="hero-title">raytone.ai API</h1>
+  <h1 class="hero-title">stsoft.ai API</h1>
   <p class="hero-desc">
     Fully compatible with OpenAI / Anthropic / Gemini API formats. Simply change the Base URL to connect — no modifications to your existing code required. We recommend using OpenAI Chat Completions.
   </p>
-  <div class="base-url">Base URL: https://api.raytone.ai/v1</div>
+  <div class="base-url">Base URL: https://api.stsoft.ai/v1</div>
   <p style="font-size:13px;font-weight:600;color:#374151;margin:20px 0 10px">Supported Protocols</p>
   <table class="protocol-table">
     <tr><th>Protocol</th><th>Endpoint</th><th>Compatible With</th></tr>
@@ -1825,13 +1825,13 @@ const STD = {
 // ─── Data ───────────────────────────────────────────────────────────────────
 const DATA = {
   intro: {
-    curl: `curl https://api.raytone.ai/v1/models \\
+    curl: `curl https://api.stsoft.ai/v1/models \\
   -H "Authorization: Bearer tk-YOUR_API_KEY"`,
     js: `import OpenAI from 'openai';
 
 const client = new OpenAI({
   apiKey: 'tk-YOUR_API_KEY',
-  baseURL: 'https://api.raytone.ai/v1',
+  baseURL: 'https://api.stsoft.ai/v1',
 });
 
 const models = await client.models.list();
@@ -1840,7 +1840,7 @@ console.log(models.data);`,
 
 client = openai.OpenAI(
     api_key="tk-YOUR_API_KEY",
-    base_url="https://api.raytone.ai/v1"
+    base_url="https://api.stsoft.ai/v1"
 )
 models = client.models.list()
 for m in models.data:
@@ -1862,7 +1862,7 @@ for m in models.data:
   },
   'chat-completions': {
     curl: `curl --request POST \\
-  --url https://api.raytone.ai/v1/chat/completions \\
+  --url https://api.stsoft.ai/v1/chat/completions \\
   -H "Content-Type: application/json" \\
   -H "Authorization: Bearer tk-YOUR_API_KEY" \\
   -d '{
@@ -1873,7 +1873,7 @@ for m in models.data:
     ]
   }'`,
     stream_curl: `curl --request POST \\
-  --url https://api.raytone.ai/v1/chat/completions \\
+  --url https://api.stsoft.ai/v1/chat/completions \\
   -H "Content-Type: application/json" \\
   -H "Authorization: Bearer tk-YOUR_API_KEY" \\
   -d '{
@@ -1889,7 +1889,7 @@ for m in models.data:
 
 const client = new OpenAI({
   apiKey: 'tk-YOUR_API_KEY',
-  baseURL: 'https://api.raytone.ai/v1',
+  baseURL: 'https://api.stsoft.ai/v1',
 });
 
 const response = await client.chat.completions.create({
@@ -1904,7 +1904,7 @@ console.log(response.choices[0].message.content);`,
 
 const client = new OpenAI({
   apiKey: 'tk-YOUR_API_KEY',
-  baseURL: 'https://api.raytone.ai/v1',
+  baseURL: 'https://api.stsoft.ai/v1',
 });
 
 const stream = await client.chat.completions.create({
@@ -1927,7 +1927,7 @@ for await (const chunk of stream) {
 
 client = openai.OpenAI(
     api_key="tk-YOUR_API_KEY",
-    base_url="https://api.raytone.ai/v1"
+    base_url="https://api.stsoft.ai/v1"
 )
 
 response = client.chat.completions.create(
@@ -1942,7 +1942,7 @@ print(response.choices[0].message.content)`,
 
 client = openai.OpenAI(
     api_key="tk-YOUR_API_KEY",
-    base_url="https://api.raytone.ai/v1"
+    base_url="https://api.stsoft.ai/v1"
 )
 
 with client.chat.completions.create(
@@ -2002,7 +2002,7 @@ data: [DONE]`,
   },
   responses: {
     curl: `curl --request POST \\
-  --url https://api.raytone.ai/v1/responses \\
+  --url https://api.stsoft.ai/v1/responses \\
   -H "Content-Type: application/json" \\
   -H "Authorization: Bearer tk-YOUR_API_KEY" \\
   -d '{
@@ -2012,7 +2012,7 @@ data: [DONE]`,
     "max_output_tokens": 2048
   }'`,
     stream_curl: `curl --request POST \\
-  --url https://api.raytone.ai/v1/responses \\
+  --url https://api.stsoft.ai/v1/responses \\
   -H "Content-Type: application/json" \\
   -H "Authorization: Bearer tk-YOUR_API_KEY" \\
   -d '{
@@ -2042,7 +2042,7 @@ for await (const event of stream) {
 
 client = OpenAI(
     api_key="tk-YOUR_API_KEY",
-    base_url="https://api.raytone.ai/v1"
+    base_url="https://api.stsoft.ai/v1"
 )
 
 response = client.responses.create(
@@ -2055,7 +2055,7 @@ print(response.output_text)`,
 
 client = OpenAI(
     api_key="tk-YOUR_API_KEY",
-    base_url="https://api.raytone.ai/v1"
+    base_url="https://api.stsoft.ai/v1"
 )
 
 with client.responses.create(
@@ -2119,7 +2119,7 @@ data: [DONE]`,
   },
   messages: {
     curl: `curl --request POST \\
-  --url https://api.raytone.ai/v1/messages \\
+  --url https://api.stsoft.ai/v1/messages \\
   -H "Content-Type: application/json" \\
   -H "Authorization: Bearer tk-YOUR_API_KEY" \\
   -H "anthropic-version: 2023-06-01" \\
@@ -2132,7 +2132,7 @@ data: [DONE]`,
     ]
   }'`,
     stream_curl: `curl --request POST \\
-  --url https://api.raytone.ai/v1/messages \\
+  --url https://api.stsoft.ai/v1/messages \\
   -H "Content-Type: application/json" \\
   -H "Authorization: Bearer tk-YOUR_API_KEY" \\
   -H "anthropic-version: 2023-06-01" \\
@@ -2149,7 +2149,7 @@ data: [DONE]`,
 
 const client = new Anthropic({
   apiKey: 'tk-YOUR_API_KEY',
-  baseURL: 'https://api.raytone.ai',
+  baseURL: 'https://api.stsoft.ai',
 });
 
 const msg = await client.messages.create({
@@ -2162,7 +2162,7 @@ console.log(msg.content[0].text);`,
 
 const client = new Anthropic({
   apiKey: 'tk-YOUR_API_KEY',
-  baseURL: 'https://api.raytone.ai',
+  baseURL: 'https://api.stsoft.ai',
 });
 
 const stream = await client.messages.stream({
@@ -2182,7 +2182,7 @@ console.log('\\nUsage:', msg.usage);`,
 
 client = anthropic.Anthropic(
     api_key="tk-YOUR_API_KEY",
-    base_url="https://api.raytone.ai"
+    base_url="https://api.stsoft.ai"
 )
 
 message = client.messages.create(
@@ -2196,7 +2196,7 @@ print(message.content[0].text)`,
 
 client = anthropic.Anthropic(
     api_key="tk-YOUR_API_KEY",
-    base_url="https://api.raytone.ai"
+    base_url="https://api.stsoft.ai"
 )
 
 with client.messages.stream(
@@ -2250,7 +2250,7 @@ data: {"type":"message_stop"}`,
     ...STD
   },
   models: {
-    curl: `curl https://api.raytone.ai/v1/models \\
+    curl: `curl https://api.stsoft.ai/v1/models \\
   -H "Authorization: Bearer tk-YOUR_API_KEY"`,
     js: `const models = await client.models.list();
 models.data.forEach(m => {
@@ -2284,7 +2284,7 @@ for m in models.data:
   },
   errors: {
     curl: `# View full error response
-curl -i https://api.raytone.ai/v1/chat/completions \\
+curl -i https://api.stsoft.ai/v1/chat/completions \\
   -H "Authorization: Bearer tk-INVALID" \\
   -H "Content-Type: application/json" \\
   -d '{

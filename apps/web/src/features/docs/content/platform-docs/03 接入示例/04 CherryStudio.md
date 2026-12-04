@@ -1,6 +1,6 @@
 # CherryStudio
 
-[CherryStudio](https://cherry-ai.com) 是跨平台桌面 AI 客户端，支持多模型对话、助手配置、知识库和文件对话等能力。通过添加 OpenAI 兼容服务商，可以在 CherryStudio 中使用睿动模型。
+[CherryStudio](https://cherry-ai.com) 是跨平台桌面 AI 客户端，支持多模型对话、助手配置、知识库和文件对话等能力。通过添加 OpenAI 兼容服务商，可以在 CherryStudio 中使用石棠模型。
 
 ## 配置步骤
 
@@ -13,11 +13,11 @@
 | 配置项 | 值 |
 |--------|----|
 | 服务商类型 | OpenAI 或 OpenAI Compatible |
-| 服务商名称 | 睿动 |
+| 服务商名称 | 石棠 |
 | API 密钥 | `rk-你的APIKey` |
-| API 地址 | `https://api.iruidong.com/v1` |
+| API 地址 | `https://api.istsoft.com/v1` |
 
-大多数 OpenAI 兼容客户端需要填写包含 `/v1` 的地址。如果当前 CherryStudio 版本会自动拼接 `/v1`，导致请求路径出现 `/v1/v1`，可将 API 地址改为 `https://api.iruidong.com` 后重试。
+大多数 OpenAI 兼容客户端需要填写包含 `/v1` 的地址。如果当前 CherryStudio 版本会自动拼接 `/v1`，导致请求路径出现 `/v1/v1`，可将 API 地址改为 `https://api.istsoft.com` 后重试。
 
 ### 2. 获取或添加模型
 

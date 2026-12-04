@@ -20,7 +20,7 @@ import { centsToUsd, usdNumber } from '../billing/money';
 import { apiKeyHashCandidates, hashApiKey } from './api-key-hash';
 import { decrypt, encrypt } from '../common/utils/crypto';
 import { resolveEncryptionKey } from '../common/utils/encryption-key';
-import { ApiKey, API_KEY_PREFIX_LENGTH, RATE_LIMIT_PER_KEY, TenantRole, type UpdateApiKeyInput } from '@ruidong/shared';
+import { ApiKey, API_KEY_PREFIX_LENGTH, RATE_LIMIT_PER_KEY, TenantRole, type UpdateApiKeyInput } from '@stsoft/shared';
 import { ApiKey as PrismaApiKey, Prisma } from '@prisma/client';
 import { ApiKeyProvisioningOutboxService } from './apikey-provisioning-outbox.service';
 

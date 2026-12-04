@@ -1,8 +1,8 @@
-import type { ApiResponse } from '@ruidong/shared';
+import type { ApiResponse } from '@stsoft/shared';
 import { resolveApiBase, toRoutePathname, withAppBasePath } from '@/lib/api-base';
 
 const BASE = resolveApiBase();
-const TENANT_STORAGE_KEY = "raytone.currentTenantId";
+const TENANT_STORAGE_KEY = "stsoft.currentTenantId";
 
 /** 业务错误：保留后端返回的 code（如 'REALNAME_REQUIRED'）与 HTTP status，供调用方判断。 */
 export class ApiError extends Error {

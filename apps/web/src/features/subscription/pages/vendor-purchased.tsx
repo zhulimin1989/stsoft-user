@@ -46,7 +46,7 @@ import {
   positiveOrNull,
 } from "@/features/subscription/subscription-utils";
 import { productDisplayName, providerDisplayName } from "@/features/subscription/provider-display";
-import type { ApiKey, CreditsSummaryV2 } from "@ruidong/shared";
+import type { ApiKey, CreditsSummaryV2 } from "@stsoft/shared";
 
 interface PageData {
   product: BillingProduct | null;

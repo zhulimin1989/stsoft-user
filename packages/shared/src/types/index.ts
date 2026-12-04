@@ -230,7 +230,7 @@ export interface TenantContext {
 /**
  * 套餐配额模板规则视图（自营 CodingPlan 专用，billing 解析 PlanQuotaTemplate.rules 合并去重后下发）。
  * enforced=true 表示按当前网关下发口径会真实执行；用户端只渲染 enforced 规则。
- * 形状与 codesphere-billing 仓 @ruidong/shared 的同名类型保持一致。
+ * 形状与 codesphere-billing 仓 @stsoft/shared 的同名类型保持一致。
  */
 export interface PlanQuotaRuleView {
   metric: 'REQUESTS' | 'INPUT_TOKENS' | 'OUTPUT_TOKENS' | 'TOTAL_TOKENS' | 'CREDITS';
@@ -438,7 +438,7 @@ export type InvoiceProfileKind = "PERSONAL" | "ENTERPRISE";
 
 export type InvoiceType = "VAT_NORMAL" | "VAT_SPECIAL" | "COMMERCIAL_HK";
 
-export type InvoiceLineDescription = "RAYTONE_API" | "TOKEN_PLAN";
+export type InvoiceLineDescription = "STSOFT_API" | "TOKEN_PLAN";
 
 export interface InvoiceProfile {
   id: string;

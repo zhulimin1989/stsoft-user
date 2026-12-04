@@ -29,7 +29,7 @@ export function SsoAuthorizePage() {
       style={{ '--brand-color': brandColor } as CSSProperties}
     >
       <header className="flex h-20 items-center px-6 sm:px-8">
-        <img src={platformLogoUrl()} alt={brandName} className="h-7 w-auto max-w-[220px]" />
+        <img src={platformLogoUrl()} alt={brandName} className="h-10 w-auto max-w-[240px]" />
       </header>
       <main className="flex flex-1 items-center justify-center px-6 pb-20">
         <div

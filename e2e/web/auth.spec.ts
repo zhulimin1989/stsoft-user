@@ -9,7 +9,7 @@ test.describe('认证流程', () => {
 
   test('登录页渲染正确', async ({ page }) => {
     await page.goto('/login');
-    await expect(page.getByText('登录你的睿动账户')).toBeVisible();
+    await expect(page.getByText('登录你的石棠账户')).toBeVisible();
     await expect(page.locator('#email')).toBeVisible();
     await expect(page.locator('#password')).toBeVisible();
   });
@@ -22,7 +22,7 @@ test.describe('认证流程', () => {
 
   test('错误密码显示错误提示', async ({ page }) => {
     await page.goto('/login');
-    await page.locator('#email').fill('test@iruidong.com');
+    await page.locator('#email').fill('test@istsoft.com');
     await page.locator('#password').fill('wrongpassword');
     await page.getByRole('button', { name: /登录/ }).click();
     await expect(page.locator('.text-red-600')).toBeVisible({ timeout: 5000 });
@@ -30,7 +30,7 @@ test.describe('认证流程', () => {
 
   test('正确密码登录成功跳转 workspace', async ({ page }) => {
     await page.goto('/login');
-    await page.locator('#email').fill('test@iruidong.com');
+    await page.locator('#email').fill('test@istsoft.com');
     await page.locator('#password').fill('user123456');
     await page.getByRole('button', { name: /登录/ }).click();
     await page.waitForURL(/\/workspace/, { timeout: 10000 });
@@ -57,7 +57,7 @@ test.describe('认证流程', () => {
   test('登出后跳转回登录页', async ({ page }) => {
     // 先登录
     await page.goto('/login');
-    await page.locator('#email').fill('test@iruidong.com');
+    await page.locator('#email').fill('test@istsoft.com');
     await page.locator('#password').fill('user123456');
     await page.getByRole('button', { name: /登录/ }).click();
     await page.waitForURL(/\/workspace/, { timeout: 10000 });

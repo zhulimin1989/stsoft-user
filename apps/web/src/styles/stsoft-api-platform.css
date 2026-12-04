@@ -24,7 +24,7 @@
   min-height: 100vh;
   background: var(--paper);
   color: var(--navy-900);
-  font-family: 'Geist Sans', sans-serif;
+  font-family: "Geist Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   letter-spacing: 0.005em;
   display: flex;
@@ -264,17 +264,17 @@
 }
 
 @media (max-width: 640px) {
-  .raytone-nav-inner {
+  .stsoft-nav-inner {
     padding: 0 16px !important;
   }
-  .raytone-nav-brand {
+  .stsoft-nav-brand {
     gap: 10px !important;
     min-width: 0;
   }
-  .raytone-nav-logo {
-    height: 23px !important;
+  .stsoft-nav-logo {
+    height: 30px !important;
   }
-  .raytone-nav-badge {
+  .stsoft-nav-badge {
     height: 22px !important;
     padding: 0 8px !important;
     font-size: 10px !important;
@@ -310,10 +310,10 @@
 }
 
 @media (max-width: 430px) {
-  .raytone-nav-inner {
+  .stsoft-nav-inner {
     padding: 0 12px !important;
   }
-  .raytone-nav-brand {
+  .stsoft-nav-brand {
     gap: 8px !important;
   }
   .api-nav-right {
@@ -328,7 +328,7 @@
 }
 
 @media (max-width: 360px) {
-  .raytone-nav-badge {
+  .stsoft-nav-badge {
     display: none !important;
   }
 }
@@ -569,13 +569,13 @@
 }
 
 @media (max-width: 768px) {
-  .raytone-footer {
+  .stsoft-footer {
     padding: 14px 18px !important;
   }
 }
 
 @media (max-width: 430px) {
-  .raytone-footer {
+  .stsoft-footer {
     padding-inline: 16px !important;
   }
 }

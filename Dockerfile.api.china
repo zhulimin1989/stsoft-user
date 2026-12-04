@@ -18,8 +18,8 @@ COPY scripts/check-migration-lock-timeout.mjs scripts/check-migration-lock-timeo
 COPY scripts/migration-lock-timeout.baseline.json scripts/migration-lock-timeout.baseline.json
 COPY scripts/migration-session-protection.policy.json scripts/migration-session-protection.policy.json
 RUN cd apps/api && npx prisma generate
-RUN pnpm --filter @ruidong/shared build
-RUN pnpm --filter @ruidong/api build
+RUN pnpm --filter @stsoft/shared build
+RUN pnpm --filter @stsoft/api build
 RUN chown -R node:node /app
 WORKDIR /app/apps/api
 EXPOSE 3000

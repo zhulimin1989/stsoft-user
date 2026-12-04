@@ -1,7 +1,7 @@
 import { HttpException, Injectable, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { createHash, randomUUID } from 'crypto';
-import { EnterpriseAdminError as E, ErrorCode } from '@ruidong/shared';
+import { EnterpriseAdminError as E, ErrorCode } from '@stsoft/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { subjectFailure } from '../enterprise-subject/enterprise-owner-eligibility.service';
 import { EnterpriseSubjectKeyService } from '../verification/enterprise-subject-key.service';

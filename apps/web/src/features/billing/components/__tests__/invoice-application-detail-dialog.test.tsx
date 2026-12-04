@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { InvoiceApplication } from "@ruidong/shared";
+import type { InvoiceApplication } from "@stsoft/shared";
 import { invoicesApi } from "@/features/billing/api/invoices-api";
 import i18n from "@/i18n";
 import { InvoiceApplicationDetailDialog } from "../invoice-application-detail-dialog";

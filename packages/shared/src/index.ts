@@ -1,4 +1,4 @@
-// @ruidong/shared — 前后端共享类型、schema、常量
+// @stsoft/shared — 前后端共享类型、schema、常量
 
 export * from './types';
 export * from './schemas';

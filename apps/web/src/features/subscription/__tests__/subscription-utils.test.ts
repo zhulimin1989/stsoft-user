@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Plan, PlanQuotaRuleView } from "@ruidong/shared";
+import type { Plan, PlanQuotaRuleView } from "@stsoft/shared";
 import {
   WINDOW_SEC,
   creditWindowLimit,

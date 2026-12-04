@@ -17,7 +17,7 @@ describe("platform account navigation", () => {
 
   it.each([
     "/subscription",
-    "/subscription/raytone/quota",
+    "/subscription/stsoft/quota",
     "/subscription/vendor/purchased",
     "/subscription/billing",
   ])("redirects TokenPlan route %s to the API default when entering enterprise", (pathname) => {
@@ -31,6 +31,6 @@ describe("platform account navigation", () => {
   });
 
   it("keeps the existing switch navigation when returning to a personal account", () => {
-    expect(accountSwitchReplacePath("/subscription/raytone/quota", "personal")).toBeNull();
+    expect(accountSwitchReplacePath("/subscription/stsoft/quota", "personal")).toBeNull();
   });
 });

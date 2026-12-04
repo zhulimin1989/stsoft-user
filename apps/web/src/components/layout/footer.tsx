@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { platformBrandName } from "@/features/auth/auth-config";
 
 const footerLinks = {
   产品: [
@@ -25,7 +26,11 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-12">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           <div>
-            <h3 className="text-2xl font-bold tracking-tight text-foreground">睿动</h3>
+            <img
+              src="/stsoft-logo-full-light.svg"
+              alt={platformBrandName()}
+              className="h-8 w-auto"
+            />
             <p className="mt-2 text-sm text-muted-foreground">
               One API, All Models.
             </p>
@@ -51,7 +56,7 @@ export function Footer() {
           ))}
         </div>
         <div className="mt-12 border-t border-white/[0.06] pt-6 text-center text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} 睿动. All rights reserved.
+          &copy; {new Date().getFullYear()} 石棠. All rights reserved.
         </div>
       </div>
     </footer>

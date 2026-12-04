@@ -134,8 +134,8 @@
     "wechat": "微信登录",
     "logtoNotConfigured": "微信登录暂未配置",
     "loginPageTitle": "欢迎回来。",
-    "loginDescription": "使用工作邮箱登录，管理密钥、账务和用量。",
-    "loginDescriptionLogto": "使用手机号或邮箱登录，管理密钥、账务和用量。",
+    "loginDescription": "这里有您的个人资产，账单和用量，请妥善保管！",
+    "loginDescriptionLogto": "这里有您的个人资产，账单和用量，请妥善保管！",
     "registerPageTitle": "创建账号。",
     "registerDescription": "使用工作邮箱创建 Auth0 账号，验证邮箱后即可登录。",
     "registerDescriptionLogto": "使用邮箱验证码完成验证并设置密码，注册后即可登录；手机号用户可在登录页用验证码直接登录，首次登录自动创建账号。",
@@ -217,7 +217,7 @@
   },
   "platform": {
     "logoBadge": "API Platform",
-    "documentTitle": "Raytone API Platform"
+    "documentTitle": "STSoft API Platform"
   },
   "account": {
     "menu": "账户菜单",
@@ -280,7 +280,7 @@
   "tokenPlan": {
     "navigationLabel": "TokenPlan 导航",
     "groups": {
-      "raytone": "TokenPlan",
+      "stsoft": "TokenPlan",
       "vendor": "厂商套餐",
       "billing": "账单与发票"
     },
@@ -1824,7 +1824,7 @@
     "importantBanner": "重要公告",
     "dismissBanner": "收起本条横幅，不标记已读",
     "bannerDismissed": "已收起横幅，公告仍保留在通知中心",
-    "publisher": "Raytone 运营团队",
+    "publisher": "STSoft 运营团队",
     "audienceAll": "面向所有用户",
     "search": "搜索公告",
     "filters": "公告筛选",

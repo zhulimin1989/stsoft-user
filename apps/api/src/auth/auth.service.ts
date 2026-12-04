@@ -27,7 +27,7 @@ import {
   normalizeMainlandPhone,
   REFRESH_TOKEN_EXPIRY,
   User,
-} from '@ruidong/shared';
+} from '@stsoft/shared';
 
 export interface AuthTokens {
   accessToken: string;

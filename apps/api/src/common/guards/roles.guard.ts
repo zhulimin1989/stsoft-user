@@ -5,7 +5,7 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { UserRole } from '@ruidong/shared';
+import { UserRole } from '@stsoft/shared';
 import { ROLES_KEY } from '../decorators/roles.decorator';
 
 @Injectable()

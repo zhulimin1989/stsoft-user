@@ -18,7 +18,7 @@ import { BillingClientModule } from '../billing/billing-client.module';
 import { BillingProvisioningClient } from '../billing/billing-provisioning.client';
 import { RuntimeConfigModule } from '../runtime-config/runtime-config.module';
 import { TenantModule } from '../tenant/tenant.module';
-import { ACCESS_TOKEN_EXPIRY } from '@ruidong/shared';
+import { ACCESS_TOKEN_EXPIRY } from '@stsoft/shared';
 import { SsoBrokerController } from './sso-broker.controller';
 import { SsoBrokerService } from './sso-broker.service';
 

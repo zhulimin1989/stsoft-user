@@ -5,7 +5,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { InviteMemberResult, WorkspaceMember } from '@ruidong/shared';
+import { InviteMemberResult, WorkspaceMember } from '@stsoft/shared';
 import { LogtoService } from '../auth/logto.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { TenantService } from '../tenant/tenant.service';

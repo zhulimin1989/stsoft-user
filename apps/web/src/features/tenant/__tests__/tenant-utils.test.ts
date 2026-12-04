@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Tenant } from "@ruidong/shared";
+import type { Tenant } from "@stsoft/shared";
 import {
   belongsToCurrentAccountSubject,
   isEnterpriseRootWorkspace,

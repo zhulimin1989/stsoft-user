@@ -1,6 +1,6 @@
 import { FastifyRequest } from 'fastify';
 import { ConfigService } from '@nestjs/config';
-import { EnterpriseAdminError as E } from '@ruidong/shared';
+import { EnterpriseAdminError as E } from '@stsoft/shared';
 import { subjectFailure } from '../enterprise-subject/enterprise-owner-eligibility.service';
 import { enterpriseFileMaxBytes } from './enterprise-file-policy';
 

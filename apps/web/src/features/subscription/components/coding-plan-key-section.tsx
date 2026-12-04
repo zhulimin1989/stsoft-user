@@ -6,7 +6,7 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { formatDateTime } from "@/features/subscription/subscription-utils";
 import { ApiKeyCreatedPanel } from "@/features/subscription/components/api-key-created-panel";
 import { useTokenPlanApi } from "@/features/subscription/token-plan-api";
-import type { ApiKey } from "@ruidong/shared";
+import type { ApiKey } from "@stsoft/shared";
 
 interface CodingPlanKeySectionProps {
   /** 套餐对应的 billing productId（用于 TokenPlan 专属 API Key 创建与过滤）。 */

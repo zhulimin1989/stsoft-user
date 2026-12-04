@@ -19,8 +19,8 @@ import { applyPlatformMetadata, loadAuthConfig, getAuthConfig, platformBrandName
 import { App } from '@/app'
 import i18n, { changeAppLanguage } from './i18n'
 import './globals.css'
-import './styles/raytone-api-platform.css'
-import './styles/raytone-docs.css'
+import './styles/stsoft-api-platform.css'
+import './styles/stsoft-docs.css'
 
 // 渲染前拉取 admin 下发的登录身份源配置。生产环境重试失败后保持 fail-closed，
 // 不挂载登录路由，保证绝不会因构建期兜底渲染出另一个区域的身份源。
@@ -31,7 +31,7 @@ async function bootstrap() {
     root.render(<AuthConfigLoadError message={configResult.message} />)
     return
   }
-  // 品牌名按部署区域注入 i18next 全局插值变量:国内=睿动、海外=Raytone。
+  // 品牌名按部署区域注入 i18next 全局插值变量:国内=石棠、海外=STSoft。
   // 必须在 config 就绪后、render 前设置,此时 region 已可靠,保证首屏即正确、无闪烁。
   await i18n.init({
     interpolation: { escapeValue: false, defaultVariables: { brand: platformBrandName() } },

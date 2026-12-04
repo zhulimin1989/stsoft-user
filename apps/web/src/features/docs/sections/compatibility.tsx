@@ -7,7 +7,7 @@ export function CompatibilitySection() {
     <section id="compatibility" className="scroll-mt-20">
       <h2 className="text-base font-semibold text-[#2A2F3A]">兼容协议</h2>
       <p className="mt-1 text-xs leading-5 text-muted-foreground">
-        睿动兼容 OpenAI ChatCompletion 协议。任何支持 OpenAI 的客户端，只需改两行配置即可接入。
+        石棠兼容 OpenAI ChatCompletion 协议。任何支持 OpenAI 的客户端，只需改两行配置即可接入。
       </p>
 
       <div className="mt-3 overflow-hidden rounded-lg border border-[#E7E1D7] bg-white/55">
@@ -28,7 +28,7 @@ export function CompatibilitySection() {
             <tr className="border-b border-border">
               <td className="p-3 font-mono text-xs text-foreground">api_key</td>
               <td className="p-3 font-mono text-xs text-muted-foreground">sk-...（OpenAI Key）</td>
-              <td className="p-3 font-mono text-xs text-foreground">rk-...（睿动 Key）</td>
+              <td className="p-3 font-mono text-xs text-foreground">rk-...（石棠 Key）</td>
             </tr>
             <tr>
               <td className="p-3 font-mono text-xs text-foreground">model</td>

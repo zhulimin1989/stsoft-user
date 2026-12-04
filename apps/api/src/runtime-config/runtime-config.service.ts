@@ -12,7 +12,7 @@ import {
   type DeploymentLanguage,
   type DeploymentOAuthPublicConfig,
   type DeploymentRegion,
-} from '@ruidong/shared';
+} from '@stsoft/shared';
 import { PrismaService } from '../prisma/prisma.service';
 
 export type AuthProvider = DeploymentAuthProvider;

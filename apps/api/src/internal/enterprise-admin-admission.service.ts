@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { createHash, randomUUID } from 'crypto';
-import { EnterpriseAdminCreationInput, EnterpriseAdminError as E } from '@ruidong/shared';
+import { EnterpriseAdminCreationInput, EnterpriseAdminError as E } from '@stsoft/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { PhoneLookupService } from '../common/security/phone-lookup.service';
 import { EnterpriseSubjectClaimService } from '../enterprise-subject/enterprise-subject-claim.service';

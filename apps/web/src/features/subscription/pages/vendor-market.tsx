@@ -35,7 +35,7 @@ import {
   type BillingPeriod,
 } from "@/features/subscription/subscription-utils";
 import { providerDisplayName } from "@/features/subscription/provider-display";
-import type { CreateOrderResponse, Plan } from "@ruidong/shared";
+import type { CreateOrderResponse, Plan } from "@stsoft/shared";
 
 interface VendorPlan {
   id: string;

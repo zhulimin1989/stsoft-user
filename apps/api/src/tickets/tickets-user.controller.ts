@@ -20,7 +20,7 @@ import {
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { TicketCategory, TicketPriority, TicketStatus } from '@prisma/client';
-import { ApiResponse } from '@ruidong/shared';
+import { ApiResponse } from '@stsoft/shared';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { TicketsService } from './tickets.service';
 

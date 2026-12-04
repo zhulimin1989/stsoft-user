@@ -1,6 +1,6 @@
 import { AlertTriangle, ShieldAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { CreditsSummary } from "@ruidong/shared";
+import type { CreditsSummary } from "@stsoft/shared";
 import { formatCurrencyDetail } from "@/lib/format";
 import { cn } from "@/lib/utils";
 

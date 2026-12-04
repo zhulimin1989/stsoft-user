@@ -1,4 +1,4 @@
-import type { User } from '@ruidong/shared';
+import type { User } from '@stsoft/shared';
 import { getStoredAttributionForRequest } from '@/lib/attribution';
 import { resolveApiBase } from '@/lib/api-base';
 

@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { UserRole, type Tenant, type TenantContext, type User } from "@ruidong/shared";
+import { UserRole, type Tenant, type TenantContext, type User } from "@stsoft/shared";
 
 import { TenantProvider, useTenantContext } from "../tenant-context";
 

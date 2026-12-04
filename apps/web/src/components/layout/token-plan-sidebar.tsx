@@ -23,16 +23,16 @@ interface TokenPlanNavGroup {
 
 const tokenPlanNavGroups: TokenPlanNavGroup[] = [
   {
-    labelKey: "tokenPlan.groups.raytone",
+    labelKey: "tokenPlan.groups.stsoft",
     items: [
       {
         labelKey: "tokenPlan.nav.quota",
-        to: "/subscription/raytone/quota",
+        to: "/subscription/stsoft/quota",
         icon: WalletCards,
       },
       {
         labelKey: "tokenPlan.nav.benefits",
-        to: "/subscription/raytone/benefits",
+        to: "/subscription/stsoft/benefits",
         icon: ShieldCheck,
       },
     ],

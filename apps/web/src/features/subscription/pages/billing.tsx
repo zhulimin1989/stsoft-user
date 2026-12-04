@@ -35,8 +35,8 @@ import type {
   InvoiceProfile,
   InvoiceablePurchase,
   Order,
-} from "@ruidong/shared";
-import { OrderStatus } from "@ruidong/shared";
+} from "@stsoft/shared";
+import { OrderStatus } from "@stsoft/shared";
 
 interface BillingRow {
   order: Order;
@@ -193,12 +193,12 @@ function TokenPlanBillingOrdersPage({ tokenPlanApi }: { tokenPlanApi: TokenPlanA
     setLoading(true);
     setError(null);
     try {
-      const [raytoneProduct, vendorProduct] = await Promise.all([
+      const [stsoftProduct, vendorProduct] = await Promise.all([
         resolveCurrentTokenPlanProduct(),
         resolveCurrentTokenPlanResaleProduct(),
       ]);
       const products = [
-        raytoneProduct ? { product: raytoneProduct, groupLabel: t("tokenPlan.groups.raytone") } : null,
+        stsoftProduct ? { product: stsoftProduct, groupLabel: t("tokenPlan.groups.stsoft") } : null,
         vendorProduct ? { product: vendorProduct, groupLabel: t("tokenPlan.groups.vendor") } : null,
       ].filter(Boolean) as Array<{ product: BillingProduct; groupLabel: string }>;
       const productById = new Map(products.map((item) => [item.product.id, item]));

@@ -1,18 +1,18 @@
 # Model Calls & Provider Routing
 
-Raytone exposes the models enabled in the live catalog through one API. Specify a current model name and the platform applies the routing policy configured for that model. Load balancing and failover apply only when eligible upstream candidates exist.
+STSoft exposes the models enabled in the live catalog through one API. Specify a current model name and the platform applies the routing policy configured for that model. Load balancing and failover apply only when eligible upstream candidates exist.
 
 ---
 
 ## Provider Routing Overview
 
-Raytone routes requests using operator-managed health, weight, and policy settings. The exact candidate pool varies by model and can change without changing the public model ID.
+STSoft routes requests using operator-managed health, weight, and policy settings. The exact candidate pool varies by model and can change without changing the public model ID.
 
 ### Core Value of Routing
 
 - **Single interface, current models** — Use one API Key and endpoint for models enabled in the live catalog
 - **Conditional failover** — When an eligible backup exists, unhealthy upstreams can be skipped or cooled down
-- **Unified billing** — All provider calls are settled on the Raytone platform; no need to manage separate invoices
+- **Unified billing** — All provider calls are settled on the STSoft platform; no need to manage separate invoices
 - **Unified response format** — All provider responses are normalized to OpenAI-compatible format; no per-provider adaptation needed
 
 ### Default Routing Strategy
@@ -40,7 +40,7 @@ from openai import OpenAI
 
 client = OpenAI(
     api_key="rk-...",
-    base_url="https://api.raytone.ai/v1",
+    base_url="https://api.stsoft.ai/v1",
 )
 
 response = client.chat.completions.create(
@@ -57,7 +57,7 @@ import OpenAI from "openai";
 
 const client = new OpenAI({
   apiKey: "rk-...",
-  baseURL: "https://api.raytone.ai/v1",
+  baseURL: "https://api.stsoft.ai/v1",
 });
 
 const response = await client.chat.completions.create({
@@ -69,7 +69,7 @@ const response = await client.chat.completions.create({
 **curl**
 
 ```bash
-curl https://api.raytone.ai/v1/chat/completions \
+curl https://api.stsoft.ai/v1/chat/completions \
   -H "Authorization: Bearer rk-..." \
   -H "Content-Type: application/json" \
   -d '{
@@ -93,7 +93,7 @@ response = client.chat.completions.create(
 
 **For the full list of supported models, call `GET /v1/models` to retrieve it in real time.** Model names follow the `<model>` format using the model ID directly.
 
-> A summary of service terms and privacy policies for each model provider is available on the [Model Terms Page](https://platform.raytone.ai/docs/model-terms). Cross-border data transfer compliance is governed by the [Raytone Privacy Policy](https://platform.raytone.ai/docs/privacy-policy).
+> A summary of service terms and privacy policies for each model provider is available on the [Model Terms Page](https://platform.stsoft.ai/docs/model-terms). Cross-border data transfer compliance is governed by the [STSoft Privacy Policy](https://platform.stsoft.ai/docs/privacy-policy).
 
 ---
 
@@ -246,7 +246,7 @@ All timeouts return HTTP `504`.
 ```python
 client = OpenAI(
     api_key="rk-...",
-    base_url="https://api.raytone.ai/v1",
+    base_url="https://api.stsoft.ai/v1",
     timeout=65.0,  # non-streaming: slightly above the platform's 60s
 )
 ```
@@ -278,7 +278,7 @@ The platform records **metadata** for each call for billing, monitoring, and aud
 
 **Request bodies (prompts) and response content are not persistently stored by the gateway.** Data passes through the gateway in memory and is discarded immediately after forwarding. Whether upstream providers retain content depends on each provider's own data policies.
 
-Call metadata logs (timestamps, model names, token usage, etc.) are retained according to the retention rules in the Raytone Privacy Policy.
+Call metadata logs (timestamps, model names, token usage, etc.) are retained according to the retention rules in the STSoft Privacy Policy.
 
 ---
 
@@ -323,6 +323,6 @@ except APIStatusError as e:
 
 By using this service, you confirm that you have read and agreed to the following:
 
-- [Raytone Terms of Service](https://platform.raytone.ai/docs/terms-of-service)
-- [Raytone Privacy Policy](https://platform.raytone.ai/docs/privacy-policy)
-- [Model Terms Page](https://platform.raytone.ai/docs/model-terms) — Summary of terms for each model provider
+- [STSoft Terms of Service](https://platform.stsoft.ai/docs/terms-of-service)
+- [STSoft Privacy Policy](https://platform.stsoft.ai/docs/privacy-policy)
+- [Model Terms Page](https://platform.stsoft.ai/docs/model-terms) — Summary of terms for each model provider

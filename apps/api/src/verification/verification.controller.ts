@@ -10,7 +10,7 @@ import {
 import { ApiTags } from '@nestjs/swagger';
 import { FastifyRequest } from 'fastify';
 import { VerificationType } from '@prisma/client';
-import { ApiResponse, verificationSubmitSchema } from '@ruidong/shared';
+import { ApiResponse, verificationSubmitSchema } from '@stsoft/shared';
 import { CurrentTenantId } from '../common/decorators/current-tenant.decorator';
 import {
   VerificationService,

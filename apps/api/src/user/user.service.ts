@@ -27,7 +27,7 @@ import {
   BindEmailInput,
   ChangeEmailInput,
   UnbindEmailInput,
-} from '@ruidong/shared';
+} from '@stsoft/shared';
 import {
   buildTokenTypeBreakdown,
   getRegularInputTokens,

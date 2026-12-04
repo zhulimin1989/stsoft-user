@@ -3,7 +3,7 @@ import {
   RECHARGE_AGREEMENT_VERSION,
   REALNAME_CONSENT_VERSION,
   SUBSCRIPTION_AGREEMENT_VERSION,
-} from '@ruidong/shared';
+} from '@stsoft/shared';
 import {
   VerificationService,
   REALNAME_REQUIRED,

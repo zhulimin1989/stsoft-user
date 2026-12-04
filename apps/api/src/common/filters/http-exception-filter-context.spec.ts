@@ -1,5 +1,5 @@
 import { ArgumentsHost, BadRequestException } from '@nestjs/common';
-import { ErrorCode } from '@ruidong/shared';
+import { ErrorCode } from '@stsoft/shared';
 import { HttpExceptionFilter } from './http-exception.filter';
 
 it('preserves the original HTTP error when an adapter does not expose a request', async () => {

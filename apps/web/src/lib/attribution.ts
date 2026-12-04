@@ -1,8 +1,8 @@
 import { resolveApiBase } from '@/lib/api-base';
 import { hasAnalyticsConsent } from '@/lib/consent';
 
-const STORAGE_KEY = 'ruidong_attribution';
-const DEVICE_KEY = 'ruidong_device_id';
+const STORAGE_KEY = 'stsoft_attribution';
+const DEVICE_KEY = 'stsoft_device_id';
 const ATTRIBUTION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 export interface AttributionPayload {

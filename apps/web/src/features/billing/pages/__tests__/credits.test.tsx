@@ -15,7 +15,7 @@ vi.mock("@/lib/api-client");
 vi.mock("@/features/auth/auth-config", () => ({
   isDomesticDeployment: () => true,
   getRuntimePlatformConfig: () => ({ currency: "CNY" }),
-  applyBrand: (text: string) => text.replace(/\{\{brand\}\}/g, "睿动"),
+  applyBrand: (text: string) => text.replace(/\{\{brand\}\}/g, "石棠"),
 }));
 const tenantContextMock = vi.hoisted(() => ({
   value: {

@@ -18,7 +18,7 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
-  OWNER: raytone-lab
+  OWNER: stsoft-lab
   IMAGE_TAG: ${{ inputs.tag || github.sha }}
   VITE_PLATFORM_CURRENCY: ${{ vars.TEST_VITE_PLATFORM_CURRENCY || vars.TEST_BILLING_PLATFORM_CURRENCY || vars.TEST_PLATFORM_CURRENCY || vars.TEST_BILLING_CURRENCY || 'usd' }}
 

@@ -1,6 +1,6 @@
 # OpenAI SDK 迁移
 
-如果你的项目已经使用 OpenAI SDK 或 OpenAI 兼容客户端，迁移到睿动通常只需要替换 API Key、Base URL 和模型名。业务侧的 `messages` 结构、Chat Completions 调用方式和流式读取逻辑通常可以继续复用。
+如果你的项目已经使用 OpenAI SDK 或 OpenAI 兼容客户端，迁移到石棠通常只需要替换 API Key、Base URL 和模型名。业务侧的 `messages` 结构、Chat Completions 调用方式和流式读取逻辑通常可以继续复用。
 
 本文只说明 OpenAI Chat Completions 兼容接入方式。Responses、Anthropic Messages 等协议请参考对应 API 手册或接入示例。
 
@@ -10,10 +10,10 @@
 
 | 项目 | 说明 |
 |------|------|
-| API Key | 在[睿动控制台「API 密钥」](https://platform.iruidong.com/api-keys)页创建，格式以 `rk-` 开头。完整 Key 只在创建时显示一次。 |
-| Base URL | OpenAI 兼容接口使用 `https://api.iruidong.com/v1`，正式地址以控制台展示为准。 |
-| 模型名 | 使用[控制台「模型」页](https://platform.iruidong.com/models)或 `GET /v1/models` 返回的完整模型名。 |
-| 账户状态 | 确认[账户余额](https://platform.iruidong.com/credits)、[实名认证](https://platform.iruidong.com/verification)、Key 状态和模型权限满足调用条件。 |
+| API Key | 在[石棠控制台「API 密钥」](https://platform.istsoft.com/api-keys)页创建，格式以 `rk-` 开头。完整 Key 只在创建时显示一次。 |
+| Base URL | OpenAI 兼容接口使用 `https://api.istsoft.com/v1`，正式地址以控制台展示为准。 |
+| 模型名 | 使用[控制台「模型」页](https://platform.istsoft.com/models)或 `GET /v1/models` 返回的完整模型名。 |
+| 账户状态 | 确认[账户余额](https://platform.istsoft.com/credits)、[实名认证](https://platform.istsoft.com/verification)、Key 状态和模型权限满足调用条件。 |
 | SDK 调用入口 | 推荐优先迁移 `chat.completions.create`。 |
 
 ## 需要改哪些配置
@@ -22,9 +22,9 @@
 
 | 原配置 | 迁移后 |
 |--------|--------|
-| OpenAI API Key | 睿动 API Key，例如 `rk-你的APIKey` |
-| OpenAI Base URL | `https://api.iruidong.com/v1` |
-| OpenAI 模型名 | 睿动控制台展示的模型名（填入 `模型名称` 处） |
+| OpenAI API Key | 石棠 API Key，例如 `rk-你的APIKey` |
+| OpenAI Base URL | `https://api.istsoft.com/v1` |
+| OpenAI 模型名 | 石棠控制台展示的模型名（填入 `模型名称` 处） |
 
 不要沿用其他平台的模型名作为示例值。模型是否可用，以控制台「模型」页和 `GET /v1/models` 实际返回为准。
 
@@ -54,8 +54,8 @@ import os
 from openai import OpenAI
 
 client = OpenAI(
-    api_key=os.environ["RAYTONE_API_KEY"],
-    base_url="https://api.iruidong.com/v1",
+    api_key=os.environ["STSOFT_API_KEY"],
+    base_url="https://api.istsoft.com/v1",
 )
 
 resp = client.chat.completions.create(
@@ -69,7 +69,7 @@ print(resp.choices[0].message.content)
 建议将 Key 放入环境变量：
 
 ```bash
-export RAYTONE_API_KEY="rk-你的APIKey"
+export STSOFT_API_KEY="rk-你的APIKey"
 ```
 
 ## Node.js 迁移示例
@@ -97,8 +97,8 @@ console.log(resp.choices[0].message.content);
 import OpenAI from "openai";
 
 const client = new OpenAI({
-  apiKey: process.env.RAYTONE_API_KEY,
-  baseURL: "https://api.iruidong.com/v1",
+  apiKey: process.env.STSOFT_API_KEY,
+  baseURL: "https://api.istsoft.com/v1",
 });
 
 const resp = await client.chat.completions.create({
@@ -111,7 +111,7 @@ console.log(resp.choices[0].message.content);
 
 ## 模型名迁移
 
-睿动请求体中的 `model` 字段应填写平台展示的模型名，不要自行添加供应商前缀、路径或第三方平台别名。
+石棠请求体中的 `model` 字段应填写平台展示的模型名，不要自行添加供应商前缀、路径或第三方平台别名。
 
 示例：
 

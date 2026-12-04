@@ -102,7 +102,7 @@ export function HomePage() {
             </span>
           </div>
           <pre className="overflow-x-auto p-4 text-sm leading-relaxed text-neutral-400">
-            <code>{`curl https://api.ruidong.ai/v1/chat/completions \\
+            <code>{`curl https://api.stsoft.ai/v1/chat/completions \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -137,7 +137,7 @@ export function HomePage() {
       <section className="py-24 lg:py-32">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="text-gradient text-center text-3xl font-bold tracking-tight md:text-4xl">
-            为什么选择睿动？
+            为什么选择石棠？
           </h2>
           <p className="mt-4 text-center text-muted-foreground">
             为开发者和企业构建的下一代 AI 基础设施
@@ -162,7 +162,7 @@ export function HomePage() {
       {/* CTA */}
       <section className="bg-glow bg-glow-bottom relative border-t border-white/[0.06] py-24 text-center">
         <h2 className="text-gradient text-3xl font-bold md:text-4xl">
-          开始使用睿动
+          开始使用石棠
         </h2>
         <p className="mt-4 text-muted-foreground">
           注册即可获得免费额度，几分钟内接入所有主流大模型。

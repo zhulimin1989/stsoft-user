@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
-import { maskMainlandPhone } from "@ruidong/shared"
+import { maskMainlandPhone } from "@stsoft/shared"
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))

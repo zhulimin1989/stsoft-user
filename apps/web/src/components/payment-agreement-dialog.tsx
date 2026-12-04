@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import {
   RECHARGE_AGREEMENT_VERSION,
   SUBSCRIPTION_AGREEMENT_VERSION,
-} from "@ruidong/shared";
+} from "@stsoft/shared";
 import {
   Dialog,
   DialogContent,

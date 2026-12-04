@@ -20,7 +20,7 @@ import {
   RECHARGE_AGREEMENT_VERSION,
   REALNAME_CONSENT_VERSION,
   SUBSCRIPTION_AGREEMENT_VERSION,
-} from '@ruidong/shared';
+} from '@stsoft/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { VERIFICATION_LIVE_SLOT } from './verification-release-slot';
 import { RuntimeConfigService } from '../runtime-config/runtime-config.service';

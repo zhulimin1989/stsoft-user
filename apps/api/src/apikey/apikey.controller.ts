@@ -14,7 +14,7 @@ import { ApiKeyService } from './apikey.service';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { CurrentTenantId } from '../common/decorators/current-tenant.decorator';
 import { Public } from '../common/decorators/public.decorator';
-import { ApiResponse, ApiKey, createApiKeySchema, updateApiKeySchema } from '@ruidong/shared';
+import { ApiResponse, ApiKey, createApiKeySchema, updateApiKeySchema } from '@stsoft/shared';
 
 function parseCreateApiKeyBody(body: unknown) {
   const parsed = createApiKeySchema.safeParse(body);

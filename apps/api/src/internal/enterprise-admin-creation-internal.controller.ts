@@ -3,7 +3,7 @@ import { FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { ENTERPRISE_ADMIN_PERMISSION, EnterpriseAdminError as E,
   enterpriseAdminOwnerLookupSchema, enterpriseAdminCheckSchema, enterpriseAdminEmptySchema, enterpriseAdminCreationSchema,
-  enterpriseAdminResolveSchema, enterpriseAdminListSchema, enterpriseAdminRecoveryScanSchema, enterpriseAdminHistorySchema } from '@ruidong/shared';
+  enterpriseAdminResolveSchema, enterpriseAdminListSchema, enterpriseAdminRecoveryScanSchema, enterpriseAdminHistorySchema } from '@stsoft/shared';
 import { Public } from '../common/decorators/public.decorator';
 import { subjectFailure } from '../enterprise-subject/enterprise-owner-eligibility.service';
 import { EnterpriseAdminAccessGuard } from './enterprise-admin-access.guard';

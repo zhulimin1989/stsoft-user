@@ -6,7 +6,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { FastifyReply } from 'fastify';
-import { ErrorCode, EnterpriseAdminError as E } from '@ruidong/shared';
+import { ErrorCode, EnterpriseAdminError as E } from '@stsoft/shared';
 import { EnterpriseAdminAuditService, AuditRequest } from '../../enterprise-admin/enterprise-admin-audit.service';
 
 const HTTP_TO_ERROR_CODE: Record<number, ErrorCode> = {

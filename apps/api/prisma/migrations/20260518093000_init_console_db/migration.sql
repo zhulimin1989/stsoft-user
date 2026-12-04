@@ -1,4 +1,4 @@
--- Clean baseline for ruidong_console
+-- Clean baseline for stsoft_console
 -- Generated from the current Prisma datamodel and filtered to tables owned by this database.
 
 -- CreateSchema

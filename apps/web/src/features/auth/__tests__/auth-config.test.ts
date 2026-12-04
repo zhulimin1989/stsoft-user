@@ -30,10 +30,10 @@ describe('loadAuthConfig', () => {
         },
         oauth: { logtoAppId: 'app-id', logtoAppHost: 'https://tenant.logto.cn' },
         branding: {
-          siteName: '睿动',
-          logoUrl: '/logo-ruidong.svg',
-          faviconUrl: '/ruidong-favicon.svg',
-          homeUrl: 'https://iruidong.com',
+          siteName: '石棠',
+          logoUrl: '/logo-stsoft.svg',
+          faviconUrl: '/stsoft-favicon.svg',
+          homeUrl: 'https://istsoft.com',
         },
         realnameMode: 'aliyun',
         features: { phoneMemberInvites: true, logtoSmsEnabled: false },
@@ -54,20 +54,20 @@ describe('loadAuthConfig', () => {
       locale: 'zh',
       phoneMemberInvitesEnabled: true,
       smsEnabled: false,
-      branding: {
-        siteName: 'Raytone',
-        logoUrl: '/raytone-logo-full.svg',
-        faviconUrl: '/raytone-favicon.svg',
-        homeUrl: 'https://iruidong.com',
+        branding: {
+        siteName: 'STSoft',
+        logoUrl: '/stsoft-logo-full.svg',
+        faviconUrl: '/stsoft-kites-favicon.png?v=1',
+        homeUrl: 'https://istsoft.com',
       },
     });
     authConfig.applyPlatformMetadata();
-    expect(authConfig.platformBrandName()).toBe('Raytone');
-    expect(authConfig.platformLogoUrl()).toContain('/raytone-logo-full.svg');
-    expect(authConfig.platformHomeUrl()).toBe('https://iruidong.com');
-    expect(document.title).toBe('Raytone API Platform');
+    expect(authConfig.platformBrandName()).toBe('STSoft');
+    expect(authConfig.platformLogoUrl()).toContain('/stsoft-logo-full.svg');
+    expect(authConfig.platformHomeUrl()).toBe('https://istsoft.com');
+    expect(document.title).toBe('STSoft API Platform');
     expect(document.querySelector('link[rel="icon"]')?.getAttribute('href')).toContain(
-      '/raytone-favicon.svg',
+      '/stsoft-kites-favicon.png',
     );
     // 用 stringContaining 校验路径：本地 .env.local 会把 API base 注入成绝对地址
     // （http://localhost:3000/api/...），CI 无该文件时为相对 /api/...，两者都应通过。
@@ -127,7 +127,7 @@ describe('loadAuthConfig', () => {
         platform: { region: 'overseas', currency: 'usd', defaultLanguage: 'en' },
         oauth: {},
         branding: {
-          siteName: '睿动企业版',
+          siteName: '石棠企业版',
           logoUrl: 'https://assets.example.com/logo.svg',
           themeColor: '#D97706',
           faviconUrl: 'https://assets.example.com/favicon.svg',
@@ -143,10 +143,10 @@ describe('loadAuthConfig', () => {
     });
     authConfig.applyPlatformMetadata();
 
-    expect(authConfig.platformBrandName()).toBe('睿动企业版');
+    expect(authConfig.platformBrandName()).toBe('石棠企业版');
     expect(authConfig.platformLogoUrl()).toBe('https://assets.example.com/logo.svg');
     expect(authConfig.platformHomeUrl()).toBe('https://portal.example.com');
-    expect(document.title).toBe('Raytone API Platform');
+    expect(document.title).toBe('STSoft API Platform');
     expect(document.querySelector('link[rel="icon"]')?.getAttribute('href')).toBe(
       'https://assets.example.com/favicon.svg',
     );

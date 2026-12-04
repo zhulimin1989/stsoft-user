@@ -39,8 +39,8 @@ describe('phone lookup controlled reindex', () => {
 
   it('requires explicit namespace, count and plan hash for apply', () => {
     expect(() => parseOptions(['--apply'])).toThrow(SafeBackfillError);
-    expect(parseOptions(['--apply', '--expected-namespace=raytone-uat-aliyun-shanghai', '--expected-rewrites=1466', `--expected-plan-hash=${'ab'.repeat(32)}`]))
-      .toEqual({ mode: 'apply', expectedNamespace: 'raytone-uat-aliyun-shanghai', expectedRewrites: 1466, expectedPlanHash: 'ab'.repeat(32) });
+    expect(parseOptions(['--apply', '--expected-namespace=stsoft-uat-aliyun-shanghai', '--expected-rewrites=1466', `--expected-plan-hash=${'ab'.repeat(32)}`]))
+      .toEqual({ mode: 'apply', expectedNamespace: 'stsoft-uat-aliyun-shanghai', expectedRewrites: 1466, expectedPlanHash: 'ab'.repeat(32) });
     expect(parseOptions(['--', '--dry-run'])).toEqual({ mode: 'dry-run' });
   });
 });

@@ -10,7 +10,7 @@ import {
 } from "@/features/billing/api/invoices-api";
 import { api } from "@/lib/api-client";
 import { useTokenPlanContext } from "@/features/subscription/token-plan-context";
-import type { ApiKey, Order, PaginatedResult } from "@ruidong/shared";
+import type { ApiKey, Order, PaginatedResult } from "@stsoft/shared";
 
 const TOKEN_PLAN_ORDER_PAGE_SIZE = 100;
 

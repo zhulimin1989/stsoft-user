@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { REALNAME_CONSENT_VERSION } from "@ruidong/shared";
+import { REALNAME_CONSENT_VERSION } from "@stsoft/shared";
 import { Copy, CopyCheck } from "lucide-react";
 import { getSafeAuthRedirect } from "@/features/auth/auth-redirect";
 import { getAuthConfig } from "@/features/auth/auth-config";

@@ -37,7 +37,7 @@ const manualEvidence = (verificationId: string, overrides: Record<string, unknow
 
 describe('production enterprise subject preparation policy', () => {
   it('requires exact runtime and target guards even for the read-only plan', () => {
-    expect(() => validateProductionInput(baseInput, { ...env, POD_NAMESPACE: 'raytone-nprod' })).toThrow(/runtime namespace/);
+    expect(() => validateProductionInput(baseInput, { ...env, POD_NAMESPACE: 'stsoft-nprod' })).toThrow(/runtime namespace/);
     expect(() => validateProductionInput({ ...baseInput, confirmDatabase: 'other' }, env)).toThrow(/database confirmation/);
     expect(() => validateProductionInput(baseInput, { ...env, NODE_ENV: 'test' })).toThrow(/runtime marker/);
     expect(() => validateProductionInput({ ...baseInput, usccHmacKey: 'c'.repeat(64) }, env)).toThrow(/runtime environment/);

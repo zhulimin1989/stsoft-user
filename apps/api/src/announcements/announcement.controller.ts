@@ -10,7 +10,7 @@ import {
 } from '@nestjs/common';
 import type { FastifyReply } from 'fastify';
 import { ApiTags } from '@nestjs/swagger';
-import { ApiResponse } from '@ruidong/shared';
+import { ApiResponse } from '@stsoft/shared';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { AnnouncementService } from './announcement.service';
 import { AnnouncementEvents } from './announcement-events.service';

@@ -1,7 +1,7 @@
 export const API_WORKBENCH_RETURN_TO = "/activity";
 export const API_CREDITS_RETURN_TO = "/credits";
-export const TOKEN_PLAN_QUOTA_RETURN_TO = "/subscription/raytone/quota";
-export const TOKEN_PLAN_BENEFITS_RETURN_TO = "/subscription/raytone/benefits";
+export const TOKEN_PLAN_QUOTA_RETURN_TO = "/subscription/stsoft/quota";
+export const TOKEN_PLAN_BENEFITS_RETURN_TO = "/subscription/stsoft/benefits";
 export const TOKEN_PLAN_VENDOR_PURCHASED_RETURN_TO = "/subscription/vendor/purchased";
 export const TOKEN_PLAN_VENDOR_MARKET_RETURN_TO = "/subscription/vendor/market";
 

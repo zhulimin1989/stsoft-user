@@ -7,7 +7,7 @@ import {
 
 describe("payment return helpers", () => {
   it("keeps only same-origin route paths", () => {
-    expect(safePaymentReturnTo("/subscription/raytone/quota", "/activity")).toBe("/subscription/raytone/quota");
+    expect(safePaymentReturnTo("/subscription/stsoft/quota", "/activity")).toBe("/subscription/stsoft/quota");
     expect(safePaymentReturnTo("https://example.com", "/activity")).toBe("/activity");
     expect(safePaymentReturnTo("//example.com/path", "/activity")).toBe("/activity");
     expect(safePaymentReturnTo(null, "/activity")).toBe("/activity");
@@ -20,7 +20,7 @@ describe("payment return helpers", () => {
   });
 
   it("uses a TokenPlan label for subscription returns", () => {
-    expect(paymentReturnButtonLabel("/subscription/raytone/quota", "返回工作台")).toBe("返回 TokenPlan");
+    expect(paymentReturnButtonLabel("/subscription/stsoft/quota", "返回工作台")).toBe("返回 TokenPlan");
     expect(paymentReturnButtonLabel("/activity", "返回工作台")).toBe("返回工作台");
   });
 });

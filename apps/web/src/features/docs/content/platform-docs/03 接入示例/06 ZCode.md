@@ -1,6 +1,6 @@
 # ZCode
 
-[ZCode](https://zcode.z.ai) 是 Z.ai 推出的桌面 AI 编程客户端（Agent 型代码编辑器）。除内置 GLM 外，支持添加兼容 OpenAI / Anthropic 协议的自定义模型供应商，因此可将睿动配置为自定义供应商使用。
+[ZCode](https://zcode.z.ai) 是 Z.ai 推出的桌面 AI 编程客户端（Agent 型代码编辑器）。除内置 GLM 外，支持添加兼容 OpenAI / Anthropic 协议的自定义模型供应商，因此可将石棠配置为自定义供应商使用。
 
 ## 配置步骤
 
@@ -14,8 +14,8 @@
 
 | 字段       | 填写                                        |
 | -------- | ----------------------------------------- |
-| 名称       | 自定义，例如「睿动」                                |
-| Base URL | `https://api.iruidong.com/v1`             |
+| 名称       | 自定义，例如「石棠」                                |
+| Base URL | `https://api.istsoft.com/v1`             |
 | API Key  | `rk-你的APIKey`                             |
 | API 格式   | 选择 `Chat Completions (/chat/completions)` |
 
@@ -23,7 +23,7 @@
 
 ### 3. 选择模型并测试
 
-回到聊天界面，在模型选择器中选中刚添加的睿动供应商及模型，发送一条测试消息：
+回到聊天界面，在模型选择器中选中刚添加的石棠供应商及模型，发送一条测试消息：
 
 ```text
 请用一句话回复：连接正常。
@@ -33,6 +33,6 @@
 
 ## 使用注意
 
-- Base URL 需包含 `/v1`，「API 格式」选 Chat Completions（睿动为 OpenAI Chat Completions 兼容）。
-- 模型名必须与睿动控制台展示一致，不要添加额外前缀。
+- Base URL 需包含 `/v1`，「API 格式」选 Chat Completions（石棠为 OpenAI Chat Completions 兼容）。
+- 模型名必须与石棠控制台展示一致，不要添加额外前缀。
 - 建议为 ZCode 单独创建 API Key，并设置模型白名单和消费限额。

@@ -1,4 +1,4 @@
-import type { InvoiceApplication } from "@ruidong/shared";
+import type { InvoiceApplication } from "@stsoft/shared";
 
 export function isInvoicePdfDownloadable(
   application: Pick<InvoiceApplication, "pdfUrl" | "items"> | Pick<InvoiceApplication, "pdfUrl">,

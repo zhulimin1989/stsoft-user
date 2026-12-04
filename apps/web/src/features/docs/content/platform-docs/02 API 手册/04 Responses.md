@@ -11,7 +11,7 @@ POST /v1/responses
 Base URL：
 
 ```text
-https://api.iruidong.com/v1
+https://api.istsoft.com/v1
 ```
 
 请求头：
@@ -37,8 +37,8 @@ Content-Type: application/json
 ## 请求示例
 
 ```bash
-curl https://api.iruidong.com/v1/responses \
-  -H "Authorization: Bearer $RAYTONE_API_KEY" \
+curl https://api.istsoft.com/v1/responses \
+  -H "Authorization: Bearer $STSOFT_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "模型名称",

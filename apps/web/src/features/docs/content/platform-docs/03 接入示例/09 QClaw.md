@@ -1,6 +1,6 @@
 # QClaw
 
-[QClaw](https://qclawsg.qq.com/) 是基于 OpenClaw 引擎的桌面 AI Agent 应用，支持通过「自定义大模型」添加兼容 OpenAI Chat Completions 的模型服务，因此可将睿动配置为自定义模型使用。
+[QClaw](https://qclawsg.qq.com/) 是基于 OpenClaw 引擎的桌面 AI Agent 应用，支持通过「自定义大模型」添加兼容 OpenAI Chat Completions 的模型服务，因此可将石棠配置为自定义模型使用。
 
 ## 配置步骤
 
@@ -14,17 +14,17 @@
 
 | 字段 | 填写 |
 | --- | --- |
-| 接口地址 | `https://api.iruidong.com/v1` |
+| 接口地址 | `https://api.istsoft.com/v1` |
 | API 协议类型 | 选择 OpenAI Chat Completions 兼容项 |
 | API Key | `rk-你的APIKey` |
-| 模型名称 | 自定义显示名，例如「睿动 GLM-5.2」 |
+| 模型名称 | 自定义显示名，例如「石棠 GLM-5.2」 |
 | 模型 ID | 控制台展示的模型名，如 `模型名称` |
 
 根据模型能力按需勾选「图片输入」「推理模式」，确认后点「确定」保存。
 
 ### 3. 选择模型并测试
 
-回到对话界面，在模型选择器中选中新添加的睿动模型，发送一条测试消息：
+回到对话界面，在模型选择器中选中新添加的石棠模型，发送一条测试消息：
 
 ```text
 请用一句话回复：连接正常。
@@ -34,7 +34,7 @@
 
 ## 使用注意
 
-- 接口地址填写 `https://api.iruidong.com/v1`，API 协议类型选择 OpenAI Chat Completions。
-- 模型 ID 必须与睿动控制台展示一致，不要添加额外前缀或空格。
+- 接口地址填写 `https://api.istsoft.com/v1`，API 协议类型选择 OpenAI Chat Completions。
+- 模型 ID 必须与石棠控制台展示一致，不要添加额外前缀或空格。
 - 若使用套餐（Coding Plan），对话框顶部还有「模型 Plan」标签，可在该标签下配置。
 - 建议为 QClaw 单独创建 API Key，并设置模型白名单和消费限额。

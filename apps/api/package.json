@@ -1,5 +1,5 @@
 {
-  "name": "@ruidong/api",
+  "name": "@stsoft/api",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -46,7 +46,7 @@
     "@nestjs/platform-fastify": "^11.0.0",
     "@nestjs/swagger": "^11.2.6",
     "@prisma/client": "^6.0.0",
-    "@ruidong/shared": "workspace:*",
+    "@stsoft/shared": "workspace:*",
     "@sentry/nestjs": "^10.49.0",
     "@sentry/profiling-node": "^10.49.0",
     "ali-oss": "^6.23.0",
@@ -131,7 +131,7 @@
     },
     "testEnvironment": "node",
     "moduleNameMapper": {
-      "^@ruidong/shared$": "<rootDir>/../../../packages/shared/src/index.ts"
+      "^@stsoft/shared$": "<rootDir>/../../../packages/shared/src/index.ts"
     }
   },
   "devDependencies": {

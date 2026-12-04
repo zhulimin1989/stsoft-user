@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { EnterpriseAdminError as E, EnterpriseAdminRecoveryScanInput } from '@ruidong/shared';
+import { EnterpriseAdminError as E, EnterpriseAdminRecoveryScanInput } from '@stsoft/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { EnterpriseAdminCompletionService } from '../enterprise-admin/enterprise-admin-completion.service';
 import { EnterpriseAdminRecoveryPolicyService, RecoveryAssessment } from '../enterprise-admin/enterprise-admin-recovery-policy.service';

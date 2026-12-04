@@ -44,7 +44,7 @@ describe('ObjectStoreFactory', () => {
   it('provider=aliyun_oss requires credentials and keeps internal endpoint', () => {
     const factory = build({
       ENTERPRISE_VERIFY_STORAGE_PROVIDER: 'aliyun_oss',
-      ENTERPRISE_VERIFY_STORAGE_BUCKET: 'raytone-uat-sh-myfiles',
+      ENTERPRISE_VERIFY_STORAGE_BUCKET: 'stsoft-uat-sh-myfiles',
       ENTERPRISE_VERIFY_STORAGE_REGION: 'cn-shanghai',
       ENTERPRISE_VERIFY_STORAGE_ENDPOINT: 'https://oss-cn-shanghai-internal.aliyuncs.com',
       ENTERPRISE_VERIFY_STORAGE_PREFIX: 'Enterprise_Certification',
@@ -54,7 +54,7 @@ describe('ObjectStoreFactory', () => {
 
     expect(factory.resolveConfig()).toMatchObject({
       provider: 'aliyun_oss',
-      bucket: 'raytone-uat-sh-myfiles',
+      bucket: 'stsoft-uat-sh-myfiles',
       region: 'cn-shanghai',
       endpoint: 'https://oss-cn-shanghai-internal.aliyuncs.com',
       keyPrefix: 'Enterprise_Certification',
@@ -65,7 +65,7 @@ describe('ObjectStoreFactory', () => {
   it('provider=aliyun_oss fails fast when credentials are missing', () => {
     const factory = build({
       ENTERPRISE_VERIFY_STORAGE_PROVIDER: 'aliyun_oss',
-      ENTERPRISE_VERIFY_STORAGE_BUCKET: 'raytone-uat-sh-myfiles',
+      ENTERPRISE_VERIFY_STORAGE_BUCKET: 'stsoft-uat-sh-myfiles',
       ENTERPRISE_VERIFY_STORAGE_REGION: 'cn-shanghai',
     });
 

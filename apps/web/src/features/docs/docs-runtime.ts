@@ -4,8 +4,8 @@ import {
   normalizeCurrencyCode,
 } from "@/lib/format";
 
-export const DOC_CURRENCY_CODE_PLACEHOLDER = "__RAYTONE_PLATFORM_CURRENCY_CODE__";
-export const DOC_CURRENCY_SYMBOL_PLACEHOLDER = "__RAYTONE_PLATFORM_CURRENCY_SYMBOL__";
+export const DOC_CURRENCY_CODE_PLACEHOLDER = "__STSOFT_PLATFORM_CURRENCY_CODE__";
+export const DOC_CURRENCY_SYMBOL_PLACEHOLDER = "__STSOFT_PLATFORM_CURRENCY_SYMBOL__";
 
 /**
  * Guide sources are static HTML, but pricing is denominated in the currency of

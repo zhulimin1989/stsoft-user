@@ -12,7 +12,7 @@ Runtime boundary:
 - User frontend talks only to user API.
 - User API proxies billing/payment calls to `BILLING_PORTAL_SERVICE_URL`.
 - User API must not use `BILLING_DATABASE_URL`.
-- User API owns only `DATABASE_URL` / `ruidong_console`.
+- User API owns only `DATABASE_URL` / `stsoft_console`.
 - Production user-api keeps `USER_LEGACY_PUBLISHER_SYNC_ENABLED=false`; billing/ops services own gateway publisher writes.
 - API Key creation is a provisioning state machine: user-api writes the local key as `PROVISIONING` plus `api_key_provisioning_outbox`; the worker calls billing provisioning, and only billing activates publisher keymeta/key_balance.
 - Production env contract: `.env.production.example`.

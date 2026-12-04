@@ -51,8 +51,8 @@ pnpm logto:import -- --from-file deploy/logto/.import-source.json --apply --copy
 
 本轮只部署北京 nprod（43.196.147.233）。Logto 使用本环境 RDS 的独立 `logto` 库，应用用户为 `logto_user`，具备 CREATEROLE；不使用本地 Docker 数据库。
 
-- Helm：`aws-eks-raytone-k8s/nprod-aws-beijing/middleware/logto/`。
-- App of Apps：`aws-eks-workload-apps/nprod-aws-beijing/apps/values/raytone.yaml` 的 `logto` 条目。
+- Helm：`aws-eks-stsoft-k8s/nprod-aws-beijing/middleware/logto/`。
+- App of Apps：`aws-eks-workload-apps/nprod-aws-beijing/apps/values/stsoft.yaml` 的 `logto` 条目。
 - 认证入口：`http://43.196.147.233:8094`；用户门户回调 `/auth-callback/logto`。
 - 先启用网易企业邮 SMTP。短信连接器后续接阿里云，当前 `LOGTO_SMS_ENABLED=false`。
 - 国内认证直接依赖 Logto，没有 Authing SDK、AUTH_IDP 回退或 Authing HTTP 路由。

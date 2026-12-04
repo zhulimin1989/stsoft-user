@@ -9,7 +9,7 @@ import {
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { Building2, Check, ChevronDown, Loader2, Plus, UserRound } from "lucide-react";
-import type { Tenant } from "@ruidong/shared";
+import type { Tenant } from "@stsoft/shared";
 import { useTenantContext } from "@/features/tenant/tenant-context";
 import {
   belongsToCurrentAccountSubject,

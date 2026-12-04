@@ -13,7 +13,7 @@ import { RedisService } from '../redis/redis.service';
 import { OnboardingProvisioningOutboxService } from './onboarding-provisioning-outbox.service';
 import { TenantService } from '../tenant/tenant.service';
 import { PhoneLookupService } from '../common/security/phone-lookup.service';
-import { normalizeMainlandPhone } from '@ruidong/shared';
+import { normalizeMainlandPhone } from '@stsoft/shared';
 
 jest.setTimeout(15000);
 

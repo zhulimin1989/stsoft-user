@@ -8,7 +8,7 @@ import { BillingProvisioningClient } from '../billing/billing-provisioning.clien
 import { RedisService } from '../redis/redis.service';
 import { TenantService } from '../tenant/tenant.service';
 import { VerificationService } from '../verification/verification.service';
-import { RATE_LIMIT_PER_KEY } from '@ruidong/shared';
+import { RATE_LIMIT_PER_KEY } from '@stsoft/shared';
 import { ApiKeyProvisioningOutboxService } from './apikey-provisioning-outbox.service';
 import { encrypt } from '../common/utils/crypto';
 

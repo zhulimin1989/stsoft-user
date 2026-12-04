@@ -42,7 +42,7 @@ CreationRecord = {requestId,applicationId,verificationId,source:'ADMIN_ASSISTED'
 2. EnterpriseAdminUploadSession：id、uploaderAdminId、createdAt、expiresAt；默认24小时 TTL（ENTERPRISE_ADMIN_UPLOAD_TTL_SECONDS，范围5分钟至7天）。
 3. EnterpriseAdminLicenseUpload：id、sessionId、objectKey(唯一)、sha256、contentType、size、originalFilename、status、uploadedAt、consumedAt、cleanupAttempts、cleanupError、updatedAt。status=UPLOADING/READY/CONSUMED/CLEANUP_PENDING/DELETED。先持久化预留行，再写对象，成功后 READY；进程中断可扫到预留对象。清理只从未消费态 CAS 到 CLEANUP_PENDING，提交只从 READY CAS 到 CONSUMED，禁止清理已消费。
 4. EnterpriseAdminCreationEvent：可空 requestId（拒绝时尚无受理记录）、operatorType、operatorId、correlationId、idempotencyKey、action、errorCode、detail、createdAt。detail 仅脱敏关联标识；成功/失败/重试事件与业务状态同事务。请求拒绝另作审计，不在业务事务回滚时丢掉。
-5. EnterpriseSubjectClaim：usccKey 为稳定 HMAC 主键、verificationId、userId、claimedAt、releasedAt、releaseReason。当前占用唯一，释放后保留事件历史且受控更新占用行，不删除历史认证。HMAC 使用独立 ENTERPRISE_USCC_HMAC_KEY 与域 ruidong:enterprise-uscc:v1\0；不得复用 phone 盲索引或可逆加密密钥，缺配置关闭新受理。历史扫描通过现有解密读路径规范化后比对；不得用密文 uscc 的明文 where 查询。
+5. EnterpriseSubjectClaim：usccKey 为稳定 HMAC 主键、verificationId、userId、claimedAt、releasedAt、releaseReason。当前占用唯一，释放后保留事件历史且受控更新占用行，不删除历史认证。HMAC 使用独立 ENTERPRISE_USCC_HMAC_KEY 与域 stsoft:enterprise-uscc:v1\0；不得复用 phone 盲索引或可逆加密密钥，缺配置关闭新受理。历史扫描通过现有解密读路径规范化后比对；不得用密文 uscc 的明文 where 查询。
 6. application 添加可空 creationSource/paymentMode；历史 null 解释为 LEGACY_UNKNOWN，不虚构来源。新自助 writer 明确 SELF_SERVICE/CUSTOMER_TRANSFER；后台明确 ADMIN_ASSISTED/ADMIN_WAIVED。verifyOutcome='admin_offline'，APPROVED 并保存可信运营与时间。paymentAmount、paymentProofFileId、paymentSubmittedAt 保持 null，不能伪造客户已付款。
 
 User新迁移添加型，BEGIN + SET LOCAL lock_timeout='5s' + COMMIT；字段默认兼容旧 writer。模型约束用 Prisma 表达；额外 CHECK 在迁移和真库测试验证，不靠前端代替。Billing只读表达式索引使用单语句CREATE INDEX CONCURRENTLY，不能包事务。未授权执行生产迁移/回填。

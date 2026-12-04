@@ -40,7 +40,7 @@ import {
   type BillingPeriod,
   type CurrentSubscription,
 } from "@/features/subscription/subscription-utils";
-import type { CreateOrderResponse, Plan } from "@ruidong/shared";
+import type { CreateOrderResponse, Plan } from "@stsoft/shared";
 
 const PERIOD_ORDER: BillingPeriod[] = ["monthly", "quarterly", "yearly"];
 
@@ -58,7 +58,7 @@ type PlanPromotionHit = {
 };
 type PlanPromotions = Record<string, Partial<Record<BillingPeriod, PlanPromotionHit>>>;
 
-export default function RaytoneBenefitsPage() {
+export default function STSoftBenefitsPage() {
   const { t } = useTranslation();
   const { loading: contextLoading, error: contextError } = useTokenPlanContext();
   const tokenPlanApi = useTokenPlanApi();

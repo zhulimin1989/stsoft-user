@@ -1,6 +1,6 @@
 ## 模型条款
 
-您可在下方查看各 Provider 的服务条款。您不得违反为 Raytone 提供模型的第三方 Provider 的服务条款或政策。
+您可在下方查看各 Provider 的服务条款。您不得违反为 STSoft 提供模型的第三方 Provider 的服务条款或政策。
 
 - `AI21`：[https://www.ai21.com/terms-of-service/](https://www.ai21.com/terms-of-service/)
 - `AionLabs`：[https://www.aionlabs.ai/terms/](https://www.aionlabs.ai/terms/)

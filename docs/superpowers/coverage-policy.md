@@ -70,7 +70,7 @@ Phase 3 Step 2 已完成：所有金额相邻/auth/admin facade/平台运营/rdc
 2. **test**
    - 拉起 postgres 16 + redis 7 service container
    - prisma migrate deploy
-   - `pnpm --filter @ruidong/api exec jest --coverage` → **threshold 不达标 CI 挂**
+   - `pnpm --filter @stsoft/api exec jest --coverage` → **threshold 不达标 CI 挂**
    - 上传 coverage 为 PR artifact
 
 3. **build**
@@ -81,13 +81,13 @@ Phase 3 Step 2 已完成：所有金额相邻/auth/admin facade/平台运营/rdc
 
 ```bash
 # 跑所有测试 + 覆盖率门槛
-pnpm --filter @ruidong/api exec jest --coverage
+pnpm --filter @stsoft/api exec jest --coverage
 
 # 只看某个服务的覆盖率
-pnpm --filter @ruidong/api exec jest --coverage --collectCoverageFrom="src/payment/**/*.ts" --testPathPattern=payment
+pnpm --filter @stsoft/api exec jest --coverage --collectCoverageFrom="src/payment/**/*.ts" --testPathPattern=payment
 
 # 单文件 detailed 覆盖
-pnpm --filter @ruidong/api exec jest --coverage --testPathPattern=wechat-pay
+pnpm --filter @stsoft/api exec jest --coverage --testPathPattern=wechat-pay
 ```
 
 ## 对 PR 作者的建议

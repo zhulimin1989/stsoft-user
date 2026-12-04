@@ -22,7 +22,7 @@ import {
   InviteMemberResult,
   transferEnterpriseOwnerSchema,
   WorkspaceMember,
-} from '@ruidong/shared';
+} from '@stsoft/shared';
 
 @ApiTags('Members')
 @Controller('members')

@@ -279,7 +279,7 @@ td code{font-size:12px}
   </div>
 
   <h2>直接调用 API</h2>
-  <p>最直接的方式。向模型调用网关的 <code>/v1/chat/completions</code> 端点发送标准 HTTP 请求，兼容任何语言或框架。下方示例使用本指南发布时可用的 <code>glm-5.1</code>；如模型目录发生变化，请改用控制台中当前展示的 <code>modelName</code>。调用网关的 Base URL 以控制台 API Keys 页面展示或团队提供的地址为准；下方示例使用 <code>https://api.raytone.ai/v1</code>。</p>
+  <p>最直接的方式。向模型调用网关的 <code>/v1/chat/completions</code> 端点发送标准 HTTP 请求，兼容任何语言或框架。下方示例使用本指南发布时可用的 <code>glm-5.1</code>；如模型目录发生变化，请改用控制台中当前展示的 <code>modelName</code>。调用网关的 Base URL 以控制台 API Keys 页面展示或团队提供的地址为准；下方示例使用 <code>https://api.stsoft.ai/v1</code>。</p>
 
   <div class="callout tip"><span class="callout-icon">☆</span><div class="callout-body">将 <code>rk-YOUR_API_KEY</code> 替换为你在控制台创建的真实 API Key。成功请求通常会返回 <code>choices</code> 与 <code>usage</code> 字段；若返回 401，请先检查 Key 是否完整、启用且使用了正确的 Base URL。</div></div>
 
@@ -292,7 +292,7 @@ td code{font-size:12px}
     <div class="tab-pane active" data-lang="curl">
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">复制</button>
-        <pre><code class="language-bash">curl https://api.raytone.ai/v1/chat/completions \
+        <pre><code class="language-bash">curl https://api.stsoft.ai/v1/chat/completions \
   -H "Authorization: Bearer rk-YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -311,8 +311,8 @@ td code{font-size:12px}
 from openai import OpenAI
 
 client = OpenAI(
-    api_key=os.environ["RAYTONE_API_KEY"],
-    base_url="https://api.raytone.ai/v1"
+    api_key=os.environ["STSOFT_API_KEY"],
+    base_url="https://api.stsoft.ai/v1"
 )
 
 response = client.chat.completions.create(
@@ -333,8 +333,8 @@ print(f"消耗 Token: {response.usage.total_tokens}")</code></pre>
         <pre><code class="language-javascript">import OpenAI from 'openai';
 
 const client = new OpenAI({
-  apiKey: process.env.RAYTONE_API_KEY,
-  baseURL: 'https://api.raytone.ai/v1',
+  apiKey: process.env.STSOFT_API_KEY,
+  baseURL: 'https://api.stsoft.ai/v1',
 });
 
 const response = await client.chat.completions.create({
@@ -367,7 +367,7 @@ console.log('消耗 Token:', response.usage.total_tokens);</code></pre>
 # 仅需修改这两处
 client = OpenAI(
     api_key="rk-YOUR_API_KEY",          # 替换为 Token Platform API Key
-    base_url="https://api.raytone.ai/v1" # 替换为 Token Platform 地址
+    base_url="https://api.stsoft.ai/v1" # 替换为 Token Platform 地址
 )
 
 # 业务调用代码通常保持不变
@@ -386,7 +386,7 @@ print(response.choices[0].message.content)</code></pre>
 // 仅需修改这两处
 const client = new OpenAI({
   apiKey: 'rk-YOUR_API_KEY',             // 替换为 Token Platform API Key
-  baseURL: 'https://api.raytone.ai/v1',  // 替换为 Token Platform 地址
+  baseURL: 'https://api.stsoft.ai/v1',  // 替换为 Token Platform 地址
 });
 
 // 业务调用代码通常保持不变
@@ -529,7 +529,7 @@ GET https://&lt;your-console-domain&gt;/api/v1/models/catalog?tag=vision</code><
       <tr><td><code>contextLength</code></td><td>integer | null</td><td>模型支持的最大上下文窗口，单位为 Token。输入与历史消息总量不应超过此值。</td></tr>
       <tr><td><code>maxOutputTokens</code></td><td>integer | null</td><td>单次请求最多可生成的输出 Token 数上限。实际输出长度还会受请求体中 <code>max_tokens</code> 限制。</td></tr>
       <tr><td><code>tags</code> / <code>supportedFeatures</code></td><td>string[]</td><td>模型标签和能力，例如 <code>vision</code>、<code>streaming</code>、<code>function_calling</code>。选型时可据此过滤不支持工具调用或视觉输入的模型。</td></tr>
-      <tr><td><code>inputPricePerMToken</code> / <code>outputPricePerMToken</code></td><td>number</td><td>每百万 Token 的输入 / 输出价格，单位为 __RAYTONE_PLATFORM_CURRENCY_CODE__。缓存读写价格和批处理折扣以返回字段为准。</td></tr>
+      <tr><td><code>inputPricePerMToken</code> / <code>outputPricePerMToken</code></td><td>number</td><td>每百万 Token 的输入 / 输出价格，单位为 __STSOFT_PLATFORM_CURRENCY_CODE__。缓存读写价格和批处理折扣以返回字段为准。</td></tr>
     </tbody>
   </table>
 
@@ -545,7 +545,7 @@ GET https://&lt;your-console-domain&gt;/api/v1/models/catalog?tag=vision</code><
 
   <p>API Key 是访问模型调用网关的身份凭证，每次模型请求都需要在 <code>Authorization</code> 请求头中以 Bearer 方式携带有效 Key。平台依据 Key 完成鉴权、模型权限校验、限流、预算控制，并将本次调用的 Token 消耗与费用关联到对应 Key。</p>
 
-  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body"><strong>安全提示：</strong>完整 Key 仅在创建时显示一次，平台不存储明文。请勿将 Key 硬编码到代码中或提交到代码仓库，推荐通过环境变量注入（如 <code>RAYTONE_API_KEY</code>）。Key 泄露后请立即在控制台删除并重新创建。</div></div>
+  <div class="callout warn"><span class="callout-icon">⚠</span><div class="callout-body"><strong>安全提示：</strong>完整 Key 仅在创建时显示一次，平台不存储明文。请勿将 Key 硬编码到代码中或提交到代码仓库，推荐通过环境变量注入（如 <code>STSOFT_API_KEY</code>）。Key 泄露后请立即在控制台删除并重新创建。</div></div>
 
   <h2>创建 API Key</h2>
   <div class="steps">
@@ -595,7 +595,7 @@ GET https://&lt;your-console-domain&gt;/api/v1/models/catalog?tag=vision</code><
   <h2>额度购买流程</h2>
   <div class="steps">
     <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">进入额度页面</div><div class="step-desc">登录控制台，在左侧菜单点击「额度」，页面展示当前可用额度及历史额度订单。</div></div></div>
-    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">选择金额</div><div class="step-desc">从预设档位中选择，或手动输入金额（最低 __RAYTONE_PLATFORM_CURRENCY_SYMBOL__5.00，最高 __RAYTONE_PLATFORM_CURRENCY_SYMBOL__25,000）。部分档位附带赠送额度，赠送部分在支付成功后同步入账。</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">选择金额</div><div class="step-desc">从预设档位中选择，或手动输入金额（最低 __STSOFT_PLATFORM_CURRENCY_SYMBOL__5.00，最高 __STSOFT_PLATFORM_CURRENCY_SYMBOL__25,000）。部分档位附带赠送额度，赠送部分在支付成功后同步入账。</div></div></div>
     <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">选择支付方式并完成支付</div><div class="step-desc">选择支付宝（扫描二维码）或 Card（跳转支付页填写信用卡 / 借记卡信息），确认后完成付款。</div></div></div>
     <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">额度到账</div><div class="step-desc">支付成功后平台实时收到回调通知，额度自动到账，页面额度即时刷新，可立即用于 API 调用。</div></div></div>
   </div>
@@ -613,7 +613,7 @@ GET https://&lt;your-console-domain&gt;/api/v1/models/catalog?tag=vision</code><
     <li><strong>Card（信用卡 / 借记卡）</strong>：适合国际用户，跳转至支付页面填写卡片信息完成付款，到账实时。</li>
   </ul>
 
-  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">额度购买金额以 __RAYTONE_PLATFORM_CURRENCY_CODE__ 计价，历史订单可在额度页面底部查看，包含金额、支付方式、状态和到账时间。</div></div>
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">额度购买金额以 __STSOFT_PLATFORM_CURRENCY_CODE__ 计价，历史订单可在额度页面底部查看，包含金额、支付方式、状态和到账时间。</div></div>
 </section>
 
 <!-- ========== 流式输出 ========== -->
@@ -644,7 +644,7 @@ GET https://&lt;your-console-domain&gt;/api/v1/models/catalog?tag=vision</code><
 
 client = OpenAI(
     api_key="rk-YOUR_API_KEY",
-    base_url="https://api.raytone.ai/v1"
+    base_url="https://api.stsoft.ai/v1"
 )
 
 with client.chat.completions.stream(
@@ -666,7 +666,7 @@ with client.chat.completions.stream(
 
 const client = new OpenAI({
   apiKey: 'rk-YOUR_API_KEY',
-  baseURL: 'https://api.raytone.ai/v1',
+  baseURL: 'https://api.stsoft.ai/v1',
   timeout: 60000,
 });
 
@@ -685,7 +685,7 @@ console.log();</code></pre>
     <div class="tab-pane" data-lang="curl">
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">复制</button>
-        <pre><code class="language-bash">curl https://api.raytone.ai/v1/chat/completions \
+        <pre><code class="language-bash">curl https://api.stsoft.ai/v1/chat/completions \
   -H "Authorization: Bearer rk-YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Accept: text/event-stream" \
@@ -804,7 +804,7 @@ from openai import OpenAI, APIStatusError
 
 client = OpenAI(
     api_key="rk-YOUR_API_KEY",
-    base_url="https://api.raytone.ai/v1",
+    base_url="https://api.stsoft.ai/v1",
     timeout=65.0,
 )
 
@@ -830,7 +830,7 @@ print(result)</code></pre>
 
 const client = new OpenAI({
   apiKey: 'rk-YOUR_API_KEY',
-  baseURL: 'https://api.raytone.ai/v1',
+  baseURL: 'https://api.stsoft.ai/v1',
   timeout: 65_000,
 });
 
@@ -876,7 +876,7 @@ console.log(result);</code></pre>
   <h2>核心指标</h2>
   <ul>
     <li><strong>Token 用量</strong>：时间范围内消耗的 Token 总量及调用次数，反映整体使用规模。</li>
-    <li><strong>花费</strong>：总成本（__RAYTONE_PLATFORM_CURRENCY_CODE__）及每百万 Token 的均价，便于横向比较不同模型的性价比。</li>
+    <li><strong>花费</strong>：总成本（__STSOFT_PLATFORM_CURRENCY_CODE__）及每百万 Token 的均价，便于横向比较不同模型的性价比。</li>
     <li><strong>平均 Token</strong>：每次调用的平均 Token 消耗，辅助评估 Prompt 设计效率。</li>
     <li><strong>活跃 Key</strong>：本期有过调用的 Key 数量与账户启用 Key 总数之比，快速识别闲置密钥。</li>
     <li><strong>模型数</strong>：本期被调用过的不同模型数量，帮助了解模型使用的多样性。</li>
@@ -884,7 +884,7 @@ console.log(result);</code></pre>
 
   <h2>图表说明</h2>
   <ul>
-    <li><strong>用量趋势图</strong>：按天聚合的面积图，可切换显示 Token 用量、调用次数或花费（__RAYTONE_PLATFORM_CURRENCY_CODE__），直观呈现使用量随时间的变化走势。</li>
+    <li><strong>用量趋势图</strong>：按天聚合的面积图，可切换显示 Token 用量、调用次数或花费（__STSOFT_PLATFORM_CURRENCY_CODE__），直观呈现使用量随时间的变化走势。</li>
     <li><strong>Token 构成饼图</strong>：将消耗拆分为 Input / Cache Read / Cache Write / Output 四部分，展示各类型的占比与绝对数值，辅助优化缓存命中策略。</li>
     <li><strong>小时活跃分布</strong>：基于本地时区的 24 小时柱状图，帮助识别调用高峰时段，为限流策略和容量规划提供参考。</li>
   </ul>
@@ -896,7 +896,7 @@ console.log(result);</code></pre>
 <section id="tool-claude-code">
   <div class="page-breadcrumb">接入示例</div>
   <h1 class="page-title">Claude Code</h1>
-  <p>Claude Code 是 Anthropic 推出的 AI 编程助手 CLI。本接入通过 Raytone 的 Anthropic 兼容端点，将 Claude Code 请求映射到 Raytone 当前目录中的模型。使用前请确认端点兼容性并复制实时模型名；工具配置本身不代表模型一定可用或具备冗余。</p>
+  <p>Claude Code 是 Anthropic 推出的 AI 编程助手 CLI。本接入通过 STSoft 的 Anthropic 兼容端点，将 Claude Code 请求映射到 STSoft 当前目录中的模型。使用前请确认端点兼容性并复制实时模型名；工具配置本身不代表模型一定可用或具备冗余。</p>
 
   <h2>安装</h2>
   <h4>前置条件</h4>
@@ -916,7 +916,7 @@ claude --version   # 验证安装</code></pre>
     <button class="copy-btn" onclick="copyCode(this)">复制</button>
     <pre><code class="language-javascript">{
   "env": {
-    "ANTHROPIC_BASE_URL": "https://api.raytone.ai",
+    "ANTHROPIC_BASE_URL": "https://api.stsoft.ai",
     "ANTHROPIC_AUTH_TOKEN": "rk-YOUR_API_KEY",
     "ANTHROPIC_MODEL": "glm-5.1",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-5.1",
@@ -951,14 +951,14 @@ claude --version   # 验证安装</code></pre>
     <div class="tab-pane active" data-lang="mac">
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">复制</button>
-        <pre><code class="language-bash">export ANTHROPIC_BASE_URL="https://api.raytone.ai"
+        <pre><code class="language-bash">export ANTHROPIC_BASE_URL="https://api.stsoft.ai"
 export ANTHROPIC_AUTH_TOKEN="rk-YOUR_API_KEY"</code></pre>
       </div>
     </div>
     <div class="tab-pane" data-lang="win">
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">复制</button>
-        <pre><code class="language-bash">$env:ANTHROPIC_BASE_URL="https://api.raytone.ai"
+        <pre><code class="language-bash">$env:ANTHROPIC_BASE_URL="https://api.stsoft.ai"
 $env:ANTHROPIC_AUTH_TOKEN="rk-YOUR_API_KEY"</code></pre>
       </div>
     </div>
@@ -977,7 +977,7 @@ claude</code></pre>
 <section id="tool-codex">
   <div class="page-breadcrumb">接入示例</div>
   <h1 class="page-title">Codex</h1>
-  <p>OpenAI Codex CLI 是专注于代码任务的 AI 编程工具。通过 Token Platform，Codex 可使用 Raytone 实时目录中兼容的模型，例如目录可用时的 <code>kimi-k2.7-code</code>，同时在平台查看用量。复制示例前请重新检查实时目录。</p>
+  <p>OpenAI Codex CLI 是专注于代码任务的 AI 编程工具。通过 Token Platform，Codex 可使用 STSoft 实时目录中兼容的模型，例如目录可用时的 <code>kimi-k2.7-code</code>，同时在平台查看用量。复制示例前请重新检查实时目录。</p>
 
   <h2>安装</h2>
   <div class="standalone-code">
@@ -997,7 +997,7 @@ model_reasoning_effort = "low"
 
 [model_providers.tokenplatform]
 name = "tokenplatform"
-base_url = "https://api.raytone.ai/v1"
+base_url = "https://api.stsoft.ai/v1"
 wire_api = "responses"</code></pre>
   </div>
 
@@ -1044,7 +1044,7 @@ openclaw --version   # 验证安装</code></pre>
     "providers": {
       "tokenplatform": {
         "name": "Token Platform",
-        "baseUrl": "https://api.raytone.ai/v1",
+        "baseUrl": "https://api.stsoft.ai/v1",
         "apiKey": "rk-YOUR_API_KEY",
         "api": "openai-completions",
         "models": [
@@ -1070,7 +1070,7 @@ openclaw --version   # 验证安装</code></pre>
 <section id="tool-gemini">
   <div class="page-breadcrumb">接入示例</div>
   <h1 class="page-title">Gemini CLI</h1>
-  <p>Gemini CLI 要求 Gemini 兼容协议与模型。只有实时 Raytone 目录明确列出兼容 Gemini 模型，且 Raytone Support 确认端点可用时才使用本接入；否则请选择 OpenAI 兼容客户端。</p>
+  <p>Gemini CLI 要求 Gemini 兼容协议与模型。只有实时 STSoft 目录明确列出兼容 Gemini 模型，且 STSoft Support 确认端点可用时才使用本接入；否则请选择 OpenAI 兼容客户端。</p>
 
   <h2>安装</h2>
   <div class="standalone-code">
@@ -1093,13 +1093,13 @@ openclaw --version   # 验证安装</code></pre>
   <div class="standalone-code">
     <button class="copy-btn" onclick="copyCode(this)">复制</button>
     <pre><code class="language-bash">GEMINI_API_KEY=rk-YOUR_API_KEY
-GOOGLE_GEMINI_BASE_URL=https://api.raytone.ai</code></pre>
+GOOGLE_GEMINI_BASE_URL=https://api.stsoft.ai</code></pre>
   </div>
 
   <table>
     <thead><tr><th>参数</th><th>说明</th></tr></thead>
     <tbody>
-      <tr><td><code>model.name</code></td><td>实时 Raytone 目录中的兼容 Gemini 模型 ID；不要猜测此值</td></tr>
+      <tr><td><code>model.name</code></td><td>实时 STSoft 目录中的兼容 Gemini 模型 ID；不要猜测此值</td></tr>
       <tr><td><code>GEMINI_API_KEY</code></td><td>Token Platform API Key</td></tr>
       <tr><td><code>GOOGLE_GEMINI_BASE_URL</code></td><td>Token Platform 接入地址（不含 /v1）</td></tr>
     </tbody>
@@ -1123,7 +1123,7 @@ GOOGLE_GEMINI_BASE_URL=https://api.raytone.ai</code></pre>
     <thead><tr><th>配置项</th><th>值</th></tr></thead>
     <tbody>
       <tr><td>OpenAI API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
-      <tr><td>Override OpenAI Base URL</td><td><code>https://api.raytone.ai/v1</code></td></tr>
+      <tr><td>Override OpenAI Base URL</td><td><code>https://api.stsoft.ai/v1</code></td></tr>
     </tbody>
   </table>
 
@@ -1151,12 +1151,12 @@ GOOGLE_GEMINI_BASE_URL=https://api.raytone.ai</code></pre>
   <p>Cline 是功能强大的 VSCode AI 编程扩展，支持自主执行代码编写、终端命令、文件操作和浏览器交互等复杂任务，是目前能力最强的 IDE AI Agent 之一。Token Platform 兼容 Cline 的 OpenAI 接入协议，配置完成后即可通过平台统一调度模型，无需在 Cline 中为每家供应商单独维护密钥。</p>
 
   <h2>协议特定模式</h2>
-  <p>只有 Raytone Support 确认所需端点及兼容实时模型已经启用时，才使用非 OpenAI 协议模式：</p>
+  <p>只有 STSoft Support 确认所需端点及兼容实时模型已经启用时，才使用非 OpenAI 协议模式：</p>
   <table>
     <thead><tr><th>配置项</th><th>值</th></tr></thead>
     <tbody>
       <tr><td>API Provider</td><td>OpenRouter</td></tr>
-      <tr><td>Base URL</td><td><code>https://api.raytone.ai</code></td></tr>
+      <tr><td>Base URL</td><td><code>https://api.stsoft.ai</code></td></tr>
       <tr><td>API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
       <tr><td>Model</td><td>实时目录中的精确兼容 <code>modelName</code></td></tr>
     </tbody>
@@ -1168,12 +1168,12 @@ GOOGLE_GEMINI_BASE_URL=https://api.raytone.ai</code></pre>
     <thead><tr><th>配置项</th><th>值</th></tr></thead>
     <tbody>
       <tr><td>API Provider</td><td>OpenAI Compatible</td></tr>
-      <tr><td>Base URL</td><td><code>https://api.raytone.ai/v1</code></td></tr>
+      <tr><td>Base URL</td><td><code>https://api.stsoft.ai/v1</code></td></tr>
       <tr><td>API Key</td><td><code>rk-YOUR_API_KEY</code></td></tr>
       <tr><td>Model</td><td><code>glm-5.1</code>、<code>kimi-k2.7-code</code> 或其他当前目录模型</td></tr>
     </tbody>
   </table>
-  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">协议特定模式可能使用不同 Base URL。除非 Raytone Support 确认其他配置，否则优先使用带 <code>/v1</code> 的 OpenAI Compatible 模式。</div></div>
+  <div class="callout info"><span class="callout-icon">📌</span><div class="callout-body">协议特定模式可能使用不同 Base URL。除非 STSoft Support 确认其他配置，否则优先使用带 <code>/v1</code> 的 OpenAI Compatible 模式。</div></div>
 </section>
 
 <!-- ========== CherryStudio ========== -->
@@ -1192,7 +1192,7 @@ GOOGLE_GEMINI_BASE_URL=https://api.raytone.ai</code></pre>
     <thead><tr><th>配置项</th><th>值</th></tr></thead>
     <tbody>
       <tr><td>API 密钥</td><td><code>rk-YOUR_API_KEY</code></td></tr>
-      <tr><td>API 地址</td><td><code>https://api.raytone.ai</code></td></tr>
+      <tr><td>API 地址</td><td><code>https://api.stsoft.ai</code></td></tr>
     </tbody>
   </table>
 
@@ -1218,7 +1218,7 @@ GOOGLE_GEMINI_BASE_URL=https://api.raytone.ai</code></pre>
     <thead><tr><th>参数</th><th>值</th></tr></thead>
     <tbody>
       <tr><td>模型名称</td><td><code>glm-5.1</code>（或其他当前目录 <code>modelName</code>）</td></tr>
-      <tr><td>API 端点</td><td><code>https://api.raytone.ai/v1</code></td></tr>
+      <tr><td>API 端点</td><td><code>https://api.stsoft.ai/v1</code></td></tr>
       <tr><td>API 密钥</td><td><code>rk-YOUR_API_KEY</code></td></tr>
     </tbody>
   </table>

@@ -6,7 +6,7 @@ import type {
   InvoiceApplicationStatus,
   InvoiceProfile,
   InvoiceablePeriod,
-} from "@ruidong/shared";
+} from "@stsoft/shared";
 import DomesticInvoicesPage from "../invoices-domestic";
 import { invoicesApi } from "@/features/billing/api/invoices-api";
 
@@ -35,7 +35,7 @@ function application(
     tenantId: null,
     profileId: null,
     profileSnapshot: {
-      title: "睿动智能",
+      title: "石棠智能",
       invoiceType: "VAT_NORMAL",
     },
     currency: "CNY",
@@ -64,7 +64,7 @@ function application(
         applicationId: id,
         orderId: `order-${id}`,
         principalCents: 37,
-        description: "RAYTONE_API",
+        description: "STSOFT_API",
         productName: null,
         serviceStart: null,
         serviceEnd: null,
@@ -82,7 +82,7 @@ const profile: InvoiceProfile = {
   tenantId: null,
   kind: "PERSONAL",
   invoiceType: "VAT_NORMAL",
-  title: "睿动智能",
+  title: "石棠智能",
   taxNo: null,
   bankName: null,
   bankAccount: null,
@@ -103,9 +103,9 @@ const enterpriseProfile: InvoiceProfile = {
   id: "profile-2",
   kind: "ENTERPRISE",
   invoiceType: "VAT_SPECIAL",
-  title: "睿动研发测试中心",
+  title: "石棠研发测试中心",
   taxNo: "91310000TEST2026002",
-  bankName: "睿动测试银行",
+  bankName: "石棠测试银行",
   bankAccount: "6222020202600909",
   registeredAddress: "上海市浦东新区测试路 88 号",
   registeredPhone: "021-60000000",
@@ -143,7 +143,7 @@ describe("DomesticInvoicesPage", () => {
       </MemoryRouter>,
     );
 
-    await waitFor(() => expect(invoicesApi.listAllApplications).toHaveBeenCalledWith({ description: "RAYTONE_API" }));
+    await waitFor(() => expect(invoicesApi.listAllApplications).toHaveBeenCalledWith({ description: "STSOFT_API" }));
 
     expect(screen.getByRole("button", { name: "管理发票信息" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "开具发票" })).toBeInTheDocument();
@@ -206,7 +206,7 @@ describe("DomesticInvoicesPage", () => {
 
     expect(screen.getByRole("heading", { name: "确认发票信息" })).toBeInTheDocument();
     expect(screen.getByLabelText("选择发票信息")).toHaveValue("profile-1");
-    expect(screen.getByText("睿动智能")).toBeInTheDocument();
+    expect(screen.getByText("石棠智能")).toBeInTheDocument();
     expect(screen.getByText("domestic@example.com")).toBeInTheDocument();
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
@@ -218,7 +218,7 @@ describe("DomesticInvoicesPage", () => {
       expect(invoicesApi.updateProfile).toHaveBeenCalledWith(
         "profile-1",
         expect.objectContaining({
-          title: "睿动智能",
+          title: "石棠智能",
           isDefault: true,
         }),
       );
@@ -226,7 +226,7 @@ describe("DomesticInvoicesPage", () => {
         profileId: "profile-1",
         period: "2026-06",
         idempotencyKey: "inv-test",
-        description: "RAYTONE_API",
+        description: "STSOFT_API",
       });
     });
   });
@@ -251,7 +251,7 @@ describe("DomesticInvoicesPage", () => {
     fireEvent.change(profileSelect, { target: { value: "profile-2" } });
 
     expect(screen.getByText("企业 · 增值税专用发票")).toBeInTheDocument();
-    expect(screen.getByText("睿动研发测试中心")).toBeInTheDocument();
+    expect(screen.getByText("石棠研发测试中心")).toBeInTheDocument();
     expect(screen.getByText("91310000TEST2026002")).toBeInTheDocument();
     expect(screen.getByText("finance@example.com")).toBeInTheDocument();
 
@@ -262,7 +262,7 @@ describe("DomesticInvoicesPage", () => {
       expect(invoicesApi.updateProfile).toHaveBeenCalledWith(
         "profile-2",
         expect.objectContaining({
-          title: "睿动研发测试中心",
+          title: "石棠研发测试中心",
           isDefault: false,
         }),
       );
@@ -270,7 +270,7 @@ describe("DomesticInvoicesPage", () => {
         profileId: "profile-2",
         period: "2026-06",
         idempotencyKey: "inv-test",
-        description: "RAYTONE_API",
+        description: "STSOFT_API",
       });
     });
   });
@@ -290,7 +290,7 @@ describe("DomesticInvoicesPage", () => {
     fireEvent.change(screen.getByLabelText("选择发票信息"), { target: { value: "profile-2" } });
 
     expect(screen.getByText("企业 · 增值税专用发票")).toBeInTheDocument();
-    expect(screen.getByText("睿动测试银行")).toBeInTheDocument();
+    expect(screen.getByText("石棠测试银行")).toBeInTheDocument();
     expect(screen.getByText("6222020202600909")).toBeInTheDocument();
     expect(screen.getByText("上海市浦东新区测试路 88 号")).toBeInTheDocument();
     expect(screen.getByText("021-60000000")).toBeInTheDocument();
@@ -311,7 +311,7 @@ describe("DomesticInvoicesPage", () => {
     fireEvent.change(screen.getByLabelText("选择发票信息"), { target: { value: "profile-1" } });
 
     expect(screen.getByText("domestic@example.com")).toBeInTheDocument();
-    expect(screen.queryByText("睿动测试银行")).not.toBeInTheDocument();
+    expect(screen.queryByText("石棠测试银行")).not.toBeInTheDocument();
   });
 
   it("shows missing static invoice profile fields as muted unfilled values", async () => {
@@ -399,7 +399,7 @@ describe("DomesticInvoicesPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "下一步" }));
 
     expect(screen.getAllByText("个人")).toHaveLength(2);
-    expect(screen.getByText("睿动智能")).toBeInTheDocument();
+    expect(screen.getByText("石棠智能")).toBeInTheDocument();
     expect(screen.getByText("domestic@example.com")).toBeInTheDocument();
     expect(screen.queryByText("发票类型")).not.toBeInTheDocument();
     expect(screen.queryByText("纳税人识别号")).not.toBeInTheDocument();
@@ -415,7 +415,7 @@ describe("DomesticInvoicesPage", () => {
         expect.objectContaining({
           kind: "PERSONAL",
           invoiceType: "VAT_NORMAL",
-          title: "睿动智能",
+          title: "石棠智能",
           taxNo: null,
           recipientEmail: "domestic@example.com",
           isDefault: true,
@@ -425,7 +425,7 @@ describe("DomesticInvoicesPage", () => {
         profileId: "profile-1",
         period: "2026-06",
         idempotencyKey: "inv-test",
-        description: "RAYTONE_API",
+        description: "STSOFT_API",
       });
     });
   });

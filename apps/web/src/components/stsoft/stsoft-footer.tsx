@@ -1,14 +1,14 @@
-import { platformBrandName, platformLogoUrl } from "@/features/auth/auth-config";
+import { platformBrandName } from "@/features/auth/auth-config";
 
 const NAVY_DEEP = "#061626";
 const CREAM_FAINT = "rgba(247, 245, 241, 0.42)";
 const CREAM_LINE = "rgba(247, 245, 241, 0.10)";
 
-export function RaytoneFooter() {
+export function STSoftFooter() {
   const brandName = platformBrandName();
   return (
     <footer
-      className="raytone-footer"
+      className="stsoft-footer"
       style={{
         width: "100%",
         backgroundColor: NAVY_DEEP,
@@ -31,14 +31,13 @@ export function RaytoneFooter() {
         }}
       >
         <img
-          src={platformLogoUrl()}
+          src="/stsoft-logo-full-light.svg"
           alt={brandName}
           style={{
-            height: "18px",
+            height: "28px",
             width: "auto",
             display: "block",
-            filter: "brightness(0) invert(1)",
-            opacity: 0.9,
+            opacity: 0.95,
           }}
         />
         <span>© 2026. All rights reserved.</span>

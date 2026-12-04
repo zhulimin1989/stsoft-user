@@ -4,7 +4,7 @@ import type {
   AvailablePaymentMethod,
   PaymentMethodChannel,
   PaymentMethodsResponse,
-} from "@ruidong/shared";
+} from "@stsoft/shared";
 
 export type CheckoutChannel = PaymentMethodChannel;
 export type CheckoutPaymentMethod = AvailablePaymentMethod;

@@ -2,7 +2,7 @@ import { HttpException, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Prisma } from '@prisma/client';
 import { randomUUID } from 'crypto';
-import { EnterpriseAdminError as E } from '@ruidong/shared';
+import { EnterpriseAdminError as E } from '@stsoft/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { ObjectStoreFactory } from '../enterprise-verify/object-store/object-store.factory';
 import { enterpriseFileMaxBytes, enterpriseUploadTtl, validateEnterpriseFile } from '../enterprise-verify/enterprise-file-policy';

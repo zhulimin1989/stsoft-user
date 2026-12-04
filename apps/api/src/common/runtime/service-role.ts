@@ -1,4 +1,4 @@
 export function isBillingRuntime(): boolean {
-  const role = process.env.RUIDONG_SERVICE;
+  const role = process.env.STSOFT_SERVICE;
   return !role || role === 'billing';
 }

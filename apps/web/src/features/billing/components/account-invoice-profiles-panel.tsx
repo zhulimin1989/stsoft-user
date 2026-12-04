@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import type { InvoiceProfile } from "@ruidong/shared";
+import type { InvoiceProfile } from "@stsoft/shared";
 import { SectionPanel } from "@/components/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import { isDomesticDeployment } from "@/features/auth/auth-config";

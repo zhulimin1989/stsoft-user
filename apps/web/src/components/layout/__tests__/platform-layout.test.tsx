@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { Tenant } from "@ruidong/shared";
+import type { Tenant } from "@stsoft/shared";
 
 import { PlatformLayout } from "../platform-layout";
 
@@ -40,10 +40,10 @@ vi.mock("@/features/tenant/tenant-context", () => ({
   }),
 }));
 
-vi.mock("@/components/raytone/raytone-navigation", () => ({
-  RaytoneNavigation: ({ rightContent }: { rightContent: React.ReactNode }) => <>{rightContent}</>,
+vi.mock("@/components/stsoft/stsoft-navigation", () => ({
+  STSoftNavigation: ({ rightContent }: { rightContent: React.ReactNode }) => <>{rightContent}</>,
 }));
-vi.mock("@/components/raytone/raytone-footer", () => ({ RaytoneFooter: () => null }));
+vi.mock("@/components/stsoft/stsoft-footer", () => ({ STSoftFooter: () => null }));
 vi.mock("@/components/layout/realname-banner", () => ({ RealnameBanner: () => null }));
 vi.mock("@/components/layout/console-sidebar", () => ({ ConsoleSidebar: () => null }));
 vi.mock("@/components/layout/token-plan-sidebar", () => ({ TokenPlanSidebar: () => null }));

@@ -13,7 +13,7 @@ import { useTokenPlanApi, type TokenPlanApi } from "@/features/subscription/toke
 import { useTokenPlanContext } from "@/features/subscription/token-plan-context";
 import { formatCurrencyCents } from "@/lib/format";
 import { formatDateTime } from "@/features/subscription/subscription-utils";
-import type { InvoiceApplication } from "@ruidong/shared";
+import type { InvoiceApplication } from "@stsoft/shared";
 
 // TokenPlan 发票归属独立 personal scope；页面不读取 API 控制台的当前 workspace。
 export default function TokenPlanInvoicesPage() {

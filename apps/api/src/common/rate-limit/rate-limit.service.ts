@@ -1,5 +1,5 @@
 import { HttpException, Injectable } from '@nestjs/common';
-import { ErrorCode } from '@ruidong/shared';
+import { ErrorCode } from '@stsoft/shared';
 import { RedisService } from '../../redis/redis.service';
 
 // Redis Lua：原子递增 + 首次设置过期。固定窗口计数限流。

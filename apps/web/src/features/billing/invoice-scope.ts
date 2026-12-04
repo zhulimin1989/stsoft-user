@@ -4,9 +4,9 @@ import type {
   InvoiceLineDescription,
   InvoiceApplicationStatus,
   InvoiceablePurchase,
-} from "@ruidong/shared";
+} from "@stsoft/shared";
 
-export const API_INVOICE_DESCRIPTION: InvoiceLineDescription = "RAYTONE_API";
+export const API_INVOICE_DESCRIPTION: InvoiceLineDescription = "STSOFT_API";
 export const TOKEN_PLAN_INVOICE_DESCRIPTION: InvoiceLineDescription = "TOKEN_PLAN";
 
 export function invoiceApplicationMatchesDescription(

@@ -1,6 +1,6 @@
 import { BadRequestException, Controller, Get } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { ApiResponse } from '@ruidong/shared';
+import { ApiResponse } from '@stsoft/shared';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { TenantService } from '../tenant/tenant.service';
 

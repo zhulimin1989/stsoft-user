@@ -9,7 +9,7 @@ import {
   SlidersHorizontal,
   Trash2,
 } from "lucide-react";
-import type { Tenant, TenantRole } from "@ruidong/shared";
+import type { Tenant, TenantRole } from "@stsoft/shared";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

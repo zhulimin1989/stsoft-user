@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { UpdateProfileInput, User } from '@ruidong/shared';
+import type { UpdateProfileInput, User } from '@stsoft/shared';
 import * as authLib from '@/lib/auth';
 import type { CheckAuthOptions } from '@/lib/auth';
 import { api } from '@/lib/api-client';

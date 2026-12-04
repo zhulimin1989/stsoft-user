@@ -12,7 +12,7 @@
 - `apps/api`：user API runtime，生产入口为 `dist/main.js`。
 - `packages/shared`：前后端共享类型、Zod schema 和错误码。
 - `apps/e2e`：用户 API 级 e2e 测试。
-- `apps/api/prisma`：`ruidong_console` 的 Prisma schema、迁移、seed 和生产 bootstrap。
+- `apps/api/prisma`：`stsoft_console` 的 Prisma schema、迁移、seed 和生产 bootstrap。
 
 本仓库不拥有：
 
@@ -35,7 +35,7 @@
 user API 的入口是 `apps/api/src/main.ts`：
 
 - 启动前执行 `instrument.ts` 初始化 Sentry/OpenTelemetry。
-- 默认设置 `RUIDONG_SERVICE=user-api`。
+- 默认设置 `STSOFT_SERVICE=user-api`。
 - 生产环境使用 Node cluster，最多 4 个 worker，支持 SIGTERM/SIGINT 优雅关闭。
 - 使用 Fastify，开启 4MB body limit、300 秒请求超时和 72 秒 keep-alive，适配流式/长上下文请求。
 - 注册 cookie、Helmet/rate-limit 等安全插件。
@@ -79,13 +79,13 @@ user API 的入口是 `apps/api/src/main.ts`：
 - 实名认证：个人/企业实名提交和状态展示。
 - 工作区：创建、切换、删除工作区，成员邀请和管理。
 - API 平台：API Key、Activity/用量、Credits/充值、充值明细、Billing。
-- Token Plan / CodingPlan：Raytone 自营配额、权益、三方市场、已购套餐、账单、发票。
+- Token Plan / CodingPlan：STSoft 自营配额、权益、三方市场、已购套餐、账单、发票。
 - 模型与文档：公开模型目录、模型详情、用户指南、API reference、法律协议。
 - 支付结果：Stripe success/cancel。
 
 ### 2.4 数据所有权
 
-user API 拥有 `DATABASE_URL` 对应的 `ruidong_console`。主要模型包括：
+user API 拥有 `DATABASE_URL` 对应的 `stsoft_console`。主要模型包括：
 
 - 用户身份：`User`、`UserIdentity`。
 - 实名认证与协议：`UserVerification`、`UserAgreementConsent`。
@@ -218,7 +218,7 @@ user 安全模型包括：
 
 ### 3.6 Token Plan / CodingPlan
 
-用户需要在门户中查看 Raytone 自营配额、权益、三方市场、已购三方套餐、账单和发票。
+用户需要在门户中查看 STSoft 自营配额、权益、三方市场、已购三方套餐、账单和发票。
 
 核心需求：
 

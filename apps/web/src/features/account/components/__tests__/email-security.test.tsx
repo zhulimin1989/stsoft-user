@@ -10,7 +10,7 @@ const hooks = vi.hoisted(() => ({ refresh: vi.fn(), logout: vi.fn() }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock('@/features/auth/auth-config', () => ({
   getAuthConfig: () => ({ smsEnabled: false }), isDomesticDeployment: () => true,
-  platformBrandName: () => 'Raytone', platformHomeUrl: () => '/', platformLogoUrl: () => '/logo.svg',
+  platformBrandName: () => 'STSoft', platformHomeUrl: () => '/', platformLogoUrl: () => '/logo.svg',
   platformThemeColor: () => '#0E2A47',
 }));
 vi.mock('@/hooks/use-auth', () => ({ useAuth: () => hooks }));

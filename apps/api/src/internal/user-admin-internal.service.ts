@@ -2,7 +2,7 @@ import { BadRequestException, ForbiddenException, Injectable, Logger } from '@ne
 import { Prisma, User, UserRole } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto';
-import { BCRYPT_SALT_ROUNDS } from '@ruidong/shared';
+import { BCRYPT_SALT_ROUNDS } from '@stsoft/shared';
 import { ApiKeyProvisioningOutboxService } from '../apikey/apikey-provisioning-outbox.service';
 import { ApiKeyRepository } from '../apikey/apikey.repository';
 import { PrismaService } from '../prisma/prisma.service';

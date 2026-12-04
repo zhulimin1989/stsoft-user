@@ -1,6 +1,6 @@
 # Codesphere 用户门户
 
-Codesphere（睿动）的公开用户门户与 User API 门面。本上下文负责身份、工作区成员、本地 ApiKey、工单与实名相关体验；资金账本与推理 Gateway 不在本上下文内。
+Codesphere（石棠）的公开用户门户与 User API 门面。本上下文负责身份、工作区成员、本地 ApiKey、工单与实名相关体验；资金账本与推理 Gateway 不在本上下文内。
 
 ## Language
 
@@ -38,11 +38,11 @@ _Avoid_: 把 Workspace 当作表名/API 名；用遗留 `TeamMember` / `team_mem
 _Avoid_: 把数据库实体叫 Workspace；把错误文案里的「团队」当成第三种持久化模型
 
 **Tenant Type**：
-`personal` | `team` | `enterprise`（`@ruidong/shared`；Prisma 无枚举）。personal 由系统 `ensurePersonalTenantForUser` 创建（slug `personal-{userId}`），不可删除。team 由用户在**个人主体**下 `POST /tenants` 创建。enterprise：**开通主区**仅 `EnterpriseProvisioningService.ensureEnterpriseTenant`（slug `enterprise-{verificationId}`，ACTIVE provisioning.tenantId）；**仅当当前工作区=该开通主区且角色为 owner** 时可再建**部门工作区**（产品名；落库仍 `type=enterprise`，服务端强制 slug `enterprise-ws-*`），写入同一 `tenants.billing_account_id`，先 mirror 再 `attachEnterpriseTenant`。开通主区不可自助删除（转让/运营作废）；部门区可删（Key/余额校验 + 尽量 detach）。不得落成 `team`。裸请求 `type: enterprise` 在非企业主体下仍被拒绝。
+`personal` | `team` | `enterprise`（`@stsoft/shared`；Prisma 无枚举）。personal 由系统 `ensurePersonalTenantForUser` 创建（slug `personal-{userId}`），不可删除。team 由用户在**个人主体**下 `POST /tenants` 创建。enterprise：**开通主区**仅 `EnterpriseProvisioningService.ensureEnterpriseTenant`（slug `enterprise-{verificationId}`，ACTIVE provisioning.tenantId）；**仅当当前工作区=该开通主区且角色为 owner** 时可再建**部门工作区**（产品名；落库仍 `type=enterprise`，服务端强制 slug `enterprise-ws-*`），写入同一 `tenants.billing_account_id`，先 mirror 再 `attachEnterpriseTenant`。开通主区不可自助删除（转让/运营作废）；部门区可删（Key/余额校验 + 尽量 detach）。不得落成 `team`。裸请求 `type: enterprise` 在非企业主体下仍被拒绝。
 _Avoid_: 把 schema 里允许的 `enterprise` 当成个人主体下可自助创建；把企业下新建工作区落成 `team`；用 `parent_id`/`department` 类型表达部门区；在部门区上下文创建部门区；删开通主区
 
 **Current Workspace**：
-本次 HTTP 请求的操作 Tenant：`X-Tenant-Id` 优先于 `User.currentTenantId`；须存在 active Tenant Member 且 Tenant `status=active`、未软删。带头但无权限 → 403。头覆盖只影响本请求；写入 DB 发生在 `POST .../switch` 或 `GET /tenants/context` 对账。Web 用 localStorage `raytone.currentTenantId` 带头，不是服务端真相。
+本次 HTTP 请求的操作 Tenant：`X-Tenant-Id` 优先于 `User.currentTenantId`；须存在 active Tenant Member 且 Tenant `status=active`、未软删。带头但无权限 → 403。头覆盖只影响本请求；写入 DB 发生在 `POST .../switch` 或 `GET /tenants/context` 对账。Web 用 localStorage `stsoft.currentTenantId` 带头，不是服务端真相。
 _Avoid_: 把 User Identity State 或「已开通企业」当成当前工作区
 
 **Account Subject**：
@@ -143,7 +143,7 @@ _Avoid_: Receipt（支付回执）；假定申请一提交就有税号 PDF
 _Avoid_: 把 Profile 当成已开具的发票
 
 **Invoice Line Description**：
-同一套 billing 发票 API 上的产品线标签：`RAYTONE_API`（控制台按量）与 `TOKEN_PLAN`。门户按此过滤与提交，不是两套计费服务。
+同一套 billing 发票 API 上的产品线标签：`STSOFT_API`（控制台按量）与 `TOKEN_PLAN`。门户按此过滤与提交，不是两套计费服务。
 _Avoid_: 用不加标签的「发票列表」混两线数据
 
 ### Keys & models

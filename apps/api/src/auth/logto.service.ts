@@ -19,11 +19,11 @@ export class LogtoAccountNotFoundError extends BadRequestException {
 }
 import { ConfigService } from '@nestjs/config';
 import { createHash, randomUUID } from 'node:crypto';
-import { ErrorCode, normalizeMainlandPhone } from '@ruidong/shared';
+import { ErrorCode, normalizeMainlandPhone } from '@stsoft/shared';
 import { RedisService } from '../redis/redis.service';
 import { RuntimeConfigService } from '../runtime-config/runtime-config.service';
 
-export { normalizeMainlandPhone } from '@ruidong/shared';
+export { normalizeMainlandPhone } from '@stsoft/shared';
 
 export interface LogtoIdentity {
   sub: string;

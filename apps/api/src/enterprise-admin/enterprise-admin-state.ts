@@ -1,7 +1,7 @@
 import { Prisma, EnterpriseAdminCreationRequest } from '@prisma/client';
 import type { EnterpriseSubjectKeyService } from '../verification/enterprise-subject-key.service';
 import { createHash } from 'crypto';
-import { normalizeMainlandPhone } from '@ruidong/shared';
+import { normalizeMainlandPhone } from '@stsoft/shared';
 export const ADMIN_PROVISION_STEP = 'enterprise_account_provision';
 export async function readAdminView(tx: Prisma.TransactionClient, request: EnterpriseAdminCreationRequest, keys: EnterpriseSubjectKeyService) {
   const [ver, app, prov, job] = await Promise.all([

@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 /**
- * Playwright config for ruidong-console E2E.
+ * Playwright config for stsoft-console E2E.
  *
  * Target: user API (http://localhost:3000). In CI the pipeline boots the
  * API before Playwright runs; locally run `pnpm dev:api` in another shell.

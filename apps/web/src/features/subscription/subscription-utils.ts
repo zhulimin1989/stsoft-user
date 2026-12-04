@@ -1,4 +1,4 @@
-import type { Plan, PlanQuotaRuleView } from "@ruidong/shared";
+import type { Plan, PlanQuotaRuleView } from "@stsoft/shared";
 import { formatCurrencyCents } from "@/lib/format";
 
 export type SubscriptionStatus = "active" | "expired" | "none" | string;

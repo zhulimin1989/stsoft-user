@@ -38,7 +38,7 @@ import {
   getApiUsageVoucherDeductionAmount,
   type ApiUsageSummaryItem,
 } from "@/features/workspace/api-usage";
-import type { ApiKey, CreditsSummary } from "@ruidong/shared";
+import type { ApiKey, CreditsSummary } from "@stsoft/shared";
 
 type BillingTab = "monthly" | "daily" | "requests";
 

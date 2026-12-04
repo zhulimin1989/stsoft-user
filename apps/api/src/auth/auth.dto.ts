@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { forgotPasswordResetSchema } from '@ruidong/shared';
+import { forgotPasswordResetSchema } from '@stsoft/shared';
 
-export { RegisterInput, LoginInput } from '@ruidong/shared';
-export { registerSchema, loginSchema } from '@ruidong/shared';
+export { RegisterInput, LoginInput } from '@stsoft/shared';
+export { registerSchema, loginSchema } from '@stsoft/shared';
 
 export const auth0RegisterSchema = z.object({
   email: z.string().email('邮箱格式不正确'),

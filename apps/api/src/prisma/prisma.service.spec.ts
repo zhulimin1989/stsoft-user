@@ -9,7 +9,7 @@ function makeConfig(values: Record<string, string | undefined>) {
 describe('resolvePrismaDatasourceUrl', () => {
   it('uses DATABASE_URL for the api runtime', () => {
     const url = resolvePrismaDatasourceUrl({
-      RUIDONG_SERVICE: 'api',
+      STSOFT_SERVICE: 'api',
       DATABASE_URL: 'postgresql://admin-db',
     } as NodeJS.ProcessEnv);
 
@@ -19,7 +19,7 @@ describe('resolvePrismaDatasourceUrl', () => {
   it('lets ConfigService values override process env', () => {
     const url = resolvePrismaDatasourceUrl(
       {
-        RUIDONG_SERVICE: 'api',
+        STSOFT_SERVICE: 'api',
         DATABASE_URL: 'postgresql://env-admin-db',
       } as NodeJS.ProcessEnv,
       makeConfig({

@@ -8,7 +8,7 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { FastifyRequest } from 'fastify';
 import * as crypto from 'crypto';
-import { normalizeMainlandPhone } from '@ruidong/shared';
+import { normalizeMainlandPhone } from '@stsoft/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { RedisService } from '../redis/redis.service';
 import { RuntimeConfigService } from '../runtime-config/runtime-config.service';

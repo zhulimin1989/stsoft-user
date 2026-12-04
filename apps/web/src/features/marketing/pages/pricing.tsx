@@ -18,7 +18,7 @@ import {
   type CheckoutChannel,
   type CheckoutPaymentMethod,
 } from "@/lib/payment-methods";
-import type { CreateOrderResponse } from "@ruidong/shared";
+import type { CreateOrderResponse } from "@stsoft/shared";
 
 type BundleOffer = {
   id: string;

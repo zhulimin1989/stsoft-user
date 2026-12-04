@@ -21,6 +21,6 @@ export class EnterpriseSubjectKeyService {
     );
     if (!/^[0-9a-fA-F]{64}$/.test(hex) || reused) throw new Error('ENTERPRISE_USCC_HMAC_KEY requires a dedicated 64-hex key');
     return createHmac('sha256', Buffer.from(hex, 'hex'))
-      .update('ruidong:enterprise-uscc:v1\0', 'utf8').update(canonical, 'utf8').digest('hex');
+      .update('stsoft:enterprise-uscc:v1\0', 'utf8').update(canonical, 'utf8').digest('hex');
   }
 }

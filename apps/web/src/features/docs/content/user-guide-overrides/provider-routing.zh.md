@@ -1,18 +1,18 @@
 # 模型调用与 Provider 路由
 
-Raytone 通过统一 API 暴露实时目录中已启用的模型。调用方指定当前模型名后，平台执行该模型已配置的路由策略；只有存在合格候选上游时，才会执行负载均衡和故障切换。
+STSoft 通过统一 API 暴露实时目录中已启用的模型。调用方指定当前模型名后，平台执行该模型已配置的路由策略；只有存在合格候选上游时，才会执行负载均衡和故障切换。
 
 ---
 
 ## Provider 路由概述
 
-Raytone 根据运营配置的健康、权重和策略进行路由。候选池因模型而异，也可能在不改变公开模型 ID 的情况下调整。
+STSoft 根据运营配置的健康、权重和策略进行路由。候选池因模型而异，也可能在不改变公开模型 ID 的情况下调整。
 
 ### 路由的核心价值
 
 - **单一接口接入当前模型** — 用同一个 API Key 和接口访问实时目录中已启用的模型
 - **条件式故障切换** — 存在合格备用路由时，可跳过或冷却异常上游
-- **统一计费** — 所有 Provider 的调用统一在 Raytone 平台上结算，无需逐家管理账单
+- **统一计费** — 所有 Provider 的调用统一在 STSoft 平台上结算，无需逐家管理账单
 - **统一接口标准** — 所有 Provider 的响应格式统一为 OpenAI 兼容格式，无需为每家做适配
 
 ### 默认路由策略
@@ -40,7 +40,7 @@ from openai import OpenAI
 
 client = OpenAI(
     api_key="rk-...",
-    base_url="https://api.raytone.ai/v1",
+    base_url="https://api.stsoft.ai/v1",
 )
 
 response = client.chat.completions.create(
@@ -57,7 +57,7 @@ import OpenAI from "openai";
 
 const client = new OpenAI({
   apiKey: "rk-...",
-  baseURL: "https://api.raytone.ai/v1",
+  baseURL: "https://api.stsoft.ai/v1",
 });
 
 const response = await client.chat.completions.create({
@@ -69,7 +69,7 @@ const response = await client.chat.completions.create({
 **curl**
 
 ```bash
-curl https://api.raytone.ai/v1/chat/completions \
+curl https://api.stsoft.ai/v1/chat/completions \
   -H "Authorization: Bearer rk-..." \
   -H "Content-Type: application/json" \
   -d '{
@@ -93,7 +93,7 @@ response = client.chat.completions.create(
 
 **完整支持的模型列表请调用 `GET /v1/models` 接口实时获取**。模型名支持 `<model>` 直接使用模型 ID。
 
-> 各模型供应商的服务条款 / 隐私政策汇总见 [Model Terms Page](https://platform.raytone.ai/docs/model-terms)。跨境数据传输合规依据见 [Raytone 隐私政策](https://platform.raytone.ai/docs/privacy-policy)。
+> 各模型供应商的服务条款 / 隐私政策汇总见 [Model Terms Page](https://platform.stsoft.ai/docs/model-terms)。跨境数据传输合规依据见 [STSoft 隐私政策](https://platform.stsoft.ai/docs/privacy-policy)。
 
 ---
 
@@ -250,7 +250,7 @@ def call_with_retry(client, **kwargs):
 ```python
 client = OpenAI(
     api_key="rk-...",
-    base_url="https://api.raytone.ai/v1",
+    base_url="https://api.stsoft.ai/v1",
     timeout=65.0,  # 非流式：略大于平台 60s
 )
 ```
@@ -284,7 +284,7 @@ client = OpenAI(
 
 **请求体（prompt）和响应内容不被网关持久化存储**。数据在内存中经网关转发后即丢弃。上游供应商是否留存内容，取决于各供应商自身的数据策略。
 
-调用元数据日志（时间戳、模型名、Token 用量等）按 Raytone 隐私政策的留存规则保存。
+调用元数据日志（时间戳、模型名、Token 用量等）按 STSoft 隐私政策的留存规则保存。
 
 ---
 
@@ -331,6 +331,6 @@ except APIStatusError as e:
 
 使用本服务即表示您已阅读并同意以下协议：
 
-- [Raytone 服务条款](https://platform.raytone.ai/docs/terms-of-service)
-- [Raytone 隐私政策](https://platform.raytone.ai/docs/privacy-policy)
-- [Model Terms Page](https://platform.raytone.ai/docs/model-terms) — 各模型供应商的条款汇总
+- [STSoft 服务条款](https://platform.stsoft.ai/docs/terms-of-service)
+- [STSoft 隐私政策](https://platform.stsoft.ai/docs/privacy-policy)
+- [Model Terms Page](https://platform.stsoft.ai/docs/model-terms) — 各模型供应商的条款汇总

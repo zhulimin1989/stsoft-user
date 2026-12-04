@@ -14,7 +14,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { ApiResponse, type DeploymentConfigSnapshot } from '@ruidong/shared';
+import { ApiResponse, type DeploymentConfigSnapshot } from '@stsoft/shared';
 import { FastifyReply, FastifyRequest } from 'fastify';
 import { Public } from '../common/decorators/public.decorator';
 import { RuntimeConfigService } from '../runtime-config/runtime-config.service';

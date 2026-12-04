@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import type { InvoiceApplication, InvoiceablePurchase } from "@ruidong/shared";
+import type { InvoiceApplication, InvoiceablePurchase } from "@stsoft/shared";
 import { isInvoicePdfDownloadable } from "@/features/billing/invoice-pdf";
 
 interface Props {

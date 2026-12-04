@@ -1,6 +1,6 @@
 import { PrismaClient, UserRole } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
-import { BCRYPT_SALT_ROUNDS } from '@ruidong/shared';
+import { BCRYPT_SALT_ROUNDS } from '@stsoft/shared';
 
 const prisma = new PrismaClient();
 
@@ -41,13 +41,13 @@ async function main() {
 
   const users = [
     {
-      email: 'admin@iruidong.com',
+      email: 'admin@istsoft.com',
       nickname: '管理员',
       password: 'admin123',
       role: UserRole.ADMIN,
     },
     {
-      email: 'test@iruidong.com',
+      email: 'test@istsoft.com',
       nickname: '测试用户',
       password: 'user123456',
       role: UserRole.USER,

@@ -1,6 +1,6 @@
 # TRAE
 
-[TRAE](https://www.trae.cn/ide/download) 是一款 AI 编程桌面客户端，支持通过「自定义配置」添加兼容 OpenAI Chat Completions 的模型服务，因此可将睿动配置为自定义模型使用。
+[TRAE](https://www.trae.cn/ide/download) 是一款 AI 编程桌面客户端，支持通过「自定义配置」添加兼容 OpenAI Chat Completions 的模型服务，因此可将石棠配置为自定义模型使用。
 
 ## 配置步骤
 
@@ -17,7 +17,7 @@
 | 字段      | 填写                              |
 | ------- | ------------------------------- |
 | API 格式  | 选择 `OpenAI Chat Completions 格式` |
-| 自定义请求地址 | `https://api.iruidong.com/v1`   |
+| 自定义请求地址 | `https://api.istsoft.com/v1`   |
 | 模型 ID   | 控制台展示的模型名，如 `模型名称`              |
 | API 密钥  | `rk-你的APIKey`                   |
 
@@ -27,7 +27,7 @@
 
 ### 3. 选择模型并测试
 
-回到聊天或任务界面，在模型选择器中选中新添加的睿动模型，发送一条测试消息：
+回到聊天或任务界面，在模型选择器中选中新添加的石棠模型，发送一条测试消息：
 
 ```text
 请用一句话回复：连接正常。
@@ -37,7 +37,7 @@
 
 ## 使用注意
 
-- 自定义请求地址填写 `https://api.iruidong.com/v1`，API 格式选择 OpenAI Chat Completions。
-- 模型 ID 必须与睿动控制台展示一致，不要添加额外前缀或空格。
+- 自定义请求地址填写 `https://api.istsoft.com/v1`，API 格式选择 OpenAI Chat Completions。
+- 模型 ID 必须与石棠控制台展示一致，不要添加额外前缀或空格。
 - 如果 TRAE 提示模型不存在或鉴权失败，优先检查 API Key 是否完整、模型名是否可用、请求地址是否包含多余路径。
 - 建议为 TRAE 单独创建 API Key，并设置模型白名单和消费限额。

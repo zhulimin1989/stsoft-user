@@ -36,7 +36,7 @@ features/workspace/
     wechat-floating.tsx       # 右下角微信群悬浮
   hooks/
     use-workspace-data.ts     # Promise.allSettled 整合 5 个 API
-  types.ts                    # 局部类型（已可用 @ruidong/shared 的不重复定义）
+  types.ts                    # 局部类型（已可用 @stsoft/shared 的不重复定义）
 ```
 
 ### 测试
@@ -141,7 +141,7 @@ Expected: 0 errors
 - [ ] **Step 5: 提交**
 
 ```bash
-cd /Users/shineli/ruidong/codesphere-admin-saas
+cd /Users/shineli/stsoft/codesphere-admin-saas
 git add apps/web/src/globals.css
 git commit -m "feat(web): migrate design tokens to admin palette (beige/navy/gold)"
 ```
@@ -1260,19 +1260,19 @@ interface Props {
 }
 
 const SAMPLES = {
-  curl: `curl https://api.iruidong.com/v1/chat/completions \\
+  curl: `curl https://api.istsoft.com/v1/chat/completions \\
   -H "Authorization: Bearer $RDC_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{"model":"glm-4-flash","messages":[{"role":"user","content":"你好"}]}'`,
   python: `from openai import OpenAI
-client = OpenAI(api_key="$RDC_API_KEY", base_url="https://api.iruidong.com/v1")
+client = OpenAI(api_key="$RDC_API_KEY", base_url="https://api.istsoft.com/v1")
 resp = client.chat.completions.create(
     model="glm-4-flash",
     messages=[{"role": "user", "content": "你好"}],
 )
 print(resp.choices[0].message.content)`,
   node: `import OpenAI from "openai";
-const client = new OpenAI({ apiKey: process.env.RDC_API_KEY, baseURL: "https://api.iruidong.com/v1" });
+const client = new OpenAI({ apiKey: process.env.RDC_API_KEY, baseURL: "https://api.istsoft.com/v1" });
 const r = await client.chat.completions.create({
   model: "glm-4-flash",
   messages: [{ role: "user", content: "你好" }],
@@ -1583,7 +1583,7 @@ test.describe("/workspace 重设计", () => {
 
 - [ ] **Step 7: 跑 E2E**
 
-Run: `cd /Users/shineli/ruidong/codesphere-admin-saas && pnpm playwright test e2e/workspace-redesign.spec.ts`
+Run: `cd /Users/shineli/stsoft/codesphere-admin-saas && pnpm playwright test e2e/workspace-redesign.spec.ts`
 Expected: 全过（如登录 fixture 缺失，先跳过这个 step，留为下个迭代补）
 
 - [ ] **Step 8: typecheck + lint**
@@ -1593,7 +1593,7 @@ Expected: 0 errors
 
 - [ ] **Step 9: 全套测试**
 
-Run: `cd /Users/shineli/ruidong/codesphere-admin-saas && pnpm test`
+Run: `cd /Users/shineli/stsoft/codesphere-admin-saas && pnpm test`
 Expected: 全过
 
 - [ ] **Step 10: 提交**

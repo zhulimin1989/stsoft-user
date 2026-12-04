@@ -100,7 +100,7 @@ export function QuickstartSection() {
             发起调用
           </h3>
           <p className="mt-1.5 text-sm text-muted-foreground">
-            兼容 OpenAI 协议，把 <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[12px]">base_url</code> 指向睿动即可。
+            兼容 OpenAI 协议，把 <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[12px]">base_url</code> 指向石棠即可。
           </p>
           <CodeTabs samples={samples} />
         </li>

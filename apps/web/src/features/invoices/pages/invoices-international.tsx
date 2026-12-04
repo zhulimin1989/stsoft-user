@@ -19,7 +19,7 @@ import { InvoiceProfilesDialog } from "@/features/billing/components/invoice-pro
 import { invoicesApi } from "@/features/billing/api/invoices-api";
 import { isInvoicePdfDownloadable } from "@/features/billing/invoice-pdf";
 import { formatCurrencyCents } from "@/lib/format";
-import type { InvoiceApplication, InvoiceApplicationStatus } from "@ruidong/shared";
+import type { InvoiceApplication, InvoiceApplicationStatus } from "@stsoft/shared";
 
 const STATUS_VARIANT: Record<
   InvoiceApplicationStatus,

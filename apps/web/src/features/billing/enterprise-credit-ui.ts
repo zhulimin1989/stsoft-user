@@ -1,4 +1,4 @@
-import type { CreditsSummary, Tenant } from "@ruidong/shared";
+import type { CreditsSummary, Tenant } from "@stsoft/shared";
 
 type TenantSubject = Pick<Tenant, "type"> | null | undefined;
 type CreditsSummarySubject = Partial<Pick<

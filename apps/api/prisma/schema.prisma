@@ -380,7 +380,7 @@ model EnterpriseSubjectClaim {
 
 // 法务协议同意留痕：国内版（authing）充值前须同意《充值协议》，
 // facade 在创建 RECHARGE 订单时按当前版本强制校验并 upsert 此表（每个 userId+协议+版本一条）。
-// 仅记录用户/版本/时间/来源元数据，不含任何业务/支付数据，属用户域（ruidong_console）。
+// 仅记录用户/版本/时间/来源元数据，不含任何业务/支付数据，属用户域（stsoft_console）。
 model UserAgreementConsent {
   id        String        @id @default(uuid())
   userId    String        @map("user_id")

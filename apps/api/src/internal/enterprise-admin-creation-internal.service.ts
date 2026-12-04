@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createHash, createHmac, timingSafeEqual } from 'crypto';
-import { EnterpriseAdminCheckInput, EnterpriseAdminCreationInput, EnterpriseAdminError as E, EnterpriseAdminOwnerLookup } from '@ruidong/shared';
+import { EnterpriseAdminCheckInput, EnterpriseAdminCreationInput, EnterpriseAdminError as E, EnterpriseAdminOwnerLookup } from '@stsoft/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { PhoneLookupService } from '../common/security/phone-lookup.service';
 import { EnterpriseSubjectClaimService } from '../enterprise-subject/enterprise-subject-claim.service';
@@ -21,7 +21,7 @@ interface EnterprisePairProofPayload {
   expiresAt: number;
 }
 
-const proofDomain = 'ruidong:enterprise-admin-pair-proof:v1\0';
+const proofDomain = 'stsoft:enterprise-admin-pair-proof:v1\0';
 
 @Injectable()
 export class EnterpriseAdminCreationInternalService {

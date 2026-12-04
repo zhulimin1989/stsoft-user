@@ -9,7 +9,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { ModuleRef } from '@nestjs/core';
 import { Prisma } from '@prisma/client';
-import { EnterpriseAdminError as E } from '@ruidong/shared';
+import { EnterpriseAdminError as E } from '@stsoft/shared';
 import { EnterpriseAdminAuditService } from '../enterprise-admin/enterprise-admin-audit.service';
 import { EnterpriseAdminRecoveryPolicyService } from '../enterprise-admin/enterprise-admin-recovery-policy.service';
 import { adminJobValid } from '../enterprise-admin/enterprise-admin-state';

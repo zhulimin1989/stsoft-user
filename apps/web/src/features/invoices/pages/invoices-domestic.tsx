@@ -30,13 +30,13 @@ import type {
   InvoiceLineDescription,
   InvoiceProfile,
   InvoiceablePeriod,
-} from "@ruidong/shared";
+} from "@stsoft/shared";
 
 type ApplyStep = 1 | 2 | 3;
 type PageView = "home" | "apply" | "success";
 
 const PAGE_TITLE = "发票开具";
-const API_INVOICE_DESCRIPTION: InvoiceLineDescription = "RAYTONE_API";
+const API_INVOICE_DESCRIPTION: InvoiceLineDescription = "STSOFT_API";
 
 const STATUS_VARIANT: Record<
   InvoiceApplicationStatus,

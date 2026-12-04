@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { Tenant, TenantContext } from "@ruidong/shared";
+import type { Tenant, TenantContext } from "@stsoft/shared";
 import { api } from "@/lib/api-client";
 import { useAuth } from "@/hooks/use-auth";
 

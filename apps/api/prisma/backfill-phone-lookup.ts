@@ -1,6 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 import { Prisma, PrismaClient } from '@prisma/client';
-import { normalizeMainlandPhone } from '@ruidong/shared';
+import { normalizeMainlandPhone } from '@stsoft/shared';
 import { CryptoService } from '../src/common/security/crypto.service';
 
 const PAGE_SIZE = 500;
@@ -65,7 +65,7 @@ function isClearlyNonMainlandPlaintext(plaintext: string): boolean {
 
 function usage(): string {
   return [
-    'Usage: pnpm --filter @ruidong/api prisma:backfill-phone-lookup [--dry-run|--apply]',
+    'Usage: pnpm --filter @stsoft/api prisma:backfill-phone-lookup [--dry-run|--apply]',
     '',
     'The default mode is --dry-run. --apply re-runs the full audit while holding',
     'a users-table write lock, then conditionally writes every missing lookup key.',

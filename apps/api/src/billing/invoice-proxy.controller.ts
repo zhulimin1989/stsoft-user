@@ -18,7 +18,7 @@ import { BillingPortalClient } from './billing-portal.client';
 
 const InvoiceProfileKindSchema = z.enum(['PERSONAL', 'ENTERPRISE']);
 const InvoiceTypeSchema = z.enum(['VAT_NORMAL', 'VAT_SPECIAL', 'COMMERCIAL_HK']);
-const InvoiceLineDescriptionSchema = z.enum(['RAYTONE_API', 'TOKEN_PLAN']);
+const InvoiceLineDescriptionSchema = z.enum(['STSOFT_API', 'TOKEN_PLAN']);
 const InvoiceApplicationStatusSchema = z.enum([
   'PENDING_REVIEW',
   'APPROVED_ISSUING',
