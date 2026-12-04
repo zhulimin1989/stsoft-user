@@ -94,7 +94,7 @@ export function EmailPasswordForm({
           <button
             type="button"
             onClick={onForgot}
-            className="rounded-md px-3 py-2 text-sm font-medium text-[#7A5520] transition-colors hover:bg-[#E8B464]/12 hover:text-[#0E2A47]"
+            className="auth-quiet-link rounded-md px-3 py-2 text-sm font-medium transition-colors"
             disabled={resetting}
           >
             {resetting ? t("auth.sendingReset") : t("auth.forgotPassword")}

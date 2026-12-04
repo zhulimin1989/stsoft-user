@@ -167,7 +167,7 @@ export function InternationalLoginPanel({
 
       <div className="mt-5 flex items-center gap-3">
         <div className="h-px flex-1 bg-[#0E2A47]/10" />
-        <span className="text-xs font-medium uppercase text-[#8B94A3]">{t("auth.or")}</span>
+        <span className="text-xs font-medium text-[#8B94A3]">{t("auth.or")}</span>
         <div className="h-px flex-1 bg-[#0E2A47]/10" />
       </div>
 

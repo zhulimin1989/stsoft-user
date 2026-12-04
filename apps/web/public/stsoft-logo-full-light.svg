@@ -2,13 +2,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 247 72" role="img" aria-label="STSoft">
   <title>STSoft</title>
   <defs>
-    <path id="stsoft-kite" d="M0 0C8-44 54-52 72-12C44-20 16-4 0 0Z"/>
+    <path id="stsoft-sail" d="M0 0C10-40 58-58 80-8C50-18 16-5 0 0Z"/>
+    <path id="stsoft-fold" d="M0 0C8-44 28-40 38-8C22-14 8-4 0 0Z"/>
   </defs>
-  <g transform="translate(32 32) scale(0.40)">
-    <use href="#stsoft-kite" fill="#2EC6D6" transform="rotate(45)"/>
-    <use href="#stsoft-kite" fill="#E89B3C" transform="rotate(135)"/>
-    <use href="#stsoft-kite" fill="#2EC6D6" transform="rotate(225)"/>
-    <use href="#stsoft-kite" fill="#1B365D" transform="rotate(315)"/>
+  <g transform="translate(32 32) scale(0.32)">
+    <g transform="rotate(45) translate(7 0)">
+      <use href="#stsoft-sail" fill="#2EC6D6"/>
+      <use href="#stsoft-fold" fill="#1B365D" fill-opacity="0.16"/>
+    </g>
+    <g transform="rotate(135) translate(7 0)">
+      <use href="#stsoft-sail" fill="#E89B3C"/>
+      <use href="#stsoft-fold" fill="#1B365D" fill-opacity="0.16"/>
+    </g>
+    <g transform="rotate(225) translate(7 0)">
+      <use href="#stsoft-sail" fill="#2A9B8F"/>
+      <use href="#stsoft-fold" fill="#1B365D" fill-opacity="0.16"/>
+    </g>
+    <g transform="rotate(315) translate(7 0)">
+      <use href="#stsoft-sail" fill="#1B365D"/>
+      <use href="#stsoft-fold" fill="#F4F7F2" fill-opacity="0.18"/>
+    </g>
   </g>
   <g transform="translate(62 53.15) skewX(-6) scale(0.0542 -0.0583)" fill="#F7F5F1">
     <path transform="translate(0.00 0)" d="M346 -16Q259 -16 195.5 15Q132 46 95.5 101.5Q59 157 53 231L177 237Q183 190 204.5 157Q226 124 261.5 107Q297 90 348 90Q392 90 422.5 101Q453 112 469 133.5Q485 155 485 186Q485 215 471.5 237Q458 259 419.5 277Q381 295 306 313Q219 334 167 359.5Q115 385 91.5 423Q68 461 68 518Q68 580 98 626.5Q128 673 184.5 699.5Q241 726 320 726Q403 726 461.5 695.5Q520 665 554 612.5Q588 560 596 492L473 486Q468 525 449 555.5Q430 586 397 603Q364 620 318 620Q259 620 225.5 593Q192 566 192 522Q192 493 206 473.5Q220 454 255.5 439.5Q291 425 357 410Q451 389 506.5 358.5Q562 328 585.5 287Q609 246 609 193Q609 129 576 82Q543 35 484 9.5Q425 -16 346 -16Z"/>

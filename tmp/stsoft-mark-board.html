@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>STSoft mark proposals</title>
+  <style>
+    :root {
+      --ink: #1b365d;
+      --cyan: #2ec6d6;
+      --amber: #e89b3c;
+      --teal: #2a9b8f;
+      --celadon: #edf2e9;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--foreground);
+      font-family: var(--font-sans);
+    }
+    .board {
+      display: grid;
+      gap: 14px;
+    }
+    .lede {
+      padding: 16px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .lede p {
+      margin: 8px 0 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted-foreground);
+      max-width: 62ch;
+    }
+    .lede strong { color: var(--foreground); font-weight: 600; }
+    .now {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .now-mark {
+      width: 72px;
+      height: 72px;
+      flex: 0 0 72px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .opt {
+      padding: 16px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .opt h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+    }
+    .opt .why {
+      margin: 6px 0 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted-foreground);
+    }
+    .stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 168px;
+      border-radius: 12px;
+      background: #edf2e9;
+    }
+    .stage svg { width: 118px; height: 118px; }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid rgb(27 54 93 / 0.08);
+    }
+    .sizes { display: flex; align-items: center; gap: 12px; }
+    .lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      font-style: italic;
+      color: #1b365d;
+      font-size: 18px;
+    }
+    .lockup svg { display: block; }
+    .inverse {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #1b365d;
+      color: #f4f7f2;
+    }
+    .inverse .lockup { color: #f4f7f2; }
+    .pick {
+      grid-column: 1 / -1;
+      padding: 16px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted-foreground);
+    }
+    .pick b { color: var(--foreground); font-weight: 600; }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .lockup { margin-left: 0; }
+      .row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <path id="sail" d="M0 0C8-44 54-52 72-12C44-20 16-4 0 0Z"/>
+      <path id="sail-sharp" d="M0 0C10-40 58-58 80-8C50-18 16-5 0 0Z"/>
+      <path id="fold" d="M0 0C8-44 28-40 38-8C22-14 8-4 0 0Z"/>
+    </defs>
+  </svg>
+
+  <div class="board">
+    <section class="lede">
+      <div class="now">
+        <svg class="now-mark" viewBox="-88 -88 176 176" aria-label="现行标志">
+          <g transform="scale(1.05)">
+            <use href="#sail" fill="#2EC6D6" transform="rotate(45)"/>
+            <use href="#sail" fill="#E89B3C" transform="rotate(135)"/>
+            <use href="#sail" fill="#2EC6D6" transform="rotate(225)"/>
+            <use href="#sail" fill="#1B365D" transform="rotate(315)"/>
+          </g>
+        </svg>
+        <p>
+          现行是四瓣纸鸢，识别已经成立。问题不在图形，在<strong>两瓣同色青</strong>和<strong>花瓣在中心挤成一团</strong>，小尺寸会糊成风扇。下面四套都保留这枚风筝，只改结构与用色。选定后我再改产品文件。
+        </p>
+      </div>
+    </section>
+
+    <div class="grid">
+      <article class="opt">
+        <h2>气口</h2>
+        <p class="why">现行图形的精修。花瓣沿轴向外让出中心，露出一块青瓷底，像风从风筝骨里穿过。颜色不动。</p>
+        <div class="stage">
+          <svg viewBox="-92 -92 184 184">
+            <use href="#sail" fill="#2EC6D6" transform="rotate(45) translate(7 0)"/>
+            <use href="#sail" fill="#E89B3C" transform="rotate(135) translate(7 0)"/>
+            <use href="#sail" fill="#2EC6D6" transform="rotate(225) translate(7 0)"/>
+            <use href="#sail" fill="#1B365D" transform="rotate(315) translate(7 0)"/>
+          </svg>
+        </div>
+        <div class="row">
+          <div class="sizes">
+            <svg width="48" height="48" viewBox="-92 -92 184 184"><use href="#sail" fill="#2EC6D6" transform="rotate(45) translate(7 0)"/><use href="#sail" fill="#E89B3C" transform="rotate(135) translate(7 0)"/><use href="#sail" fill="#2EC6D6" transform="rotate(225) translate(7 0)"/><use href="#sail" fill="#1B365D" transform="rotate(315) translate(7 0)"/></svg>
+            <svg width="28" height="28" viewBox="-92 -92 184 184"><use href="#sail" fill="#2EC6D6" transform="rotate(45) translate(7 0)"/><use href="#sail" fill="#E89B3C" transform="rotate(135) translate(7 0)"/><use href="#sail" fill="#2EC6D6" transform="rotate(225) translate(7 0)"/><use href="#sail" fill="#1B365D" transform="rotate(315) translate(7 0)"/></svg>
+            <svg width="16" height="16" viewBox="-92 -92 184 184"><use href="#sail" fill="#2EC6D6" transform="rotate(45) translate(7 0)"/><use href="#sail" fill="#E89B3C" transform="rotate(135) translate(7 0)"/><use href="#sail" fill="#2EC6D6" transform="rotate(225) translate(7 0)"/><use href="#sail" fill="#1B365D" transform="rotate(315) translate(7 0)"/></svg>
+          </div>
+          <div class="lockup">
+            <svg width="28" height="28" viewBox="-92 -92 184 184"><use href="#sail" fill="#2EC6D6" transform="rotate(45) translate(7 0)"/><use href="#sail" fill="#E89B3C" transform="rotate(135) translate(7 0)"/><use href="#sail" fill="#2EC6D6" transform="rotate(225) translate(7 0)"/><use href="#sail" fill="#1B365D" transform="rotate(315) translate(7 0)"/></svg>
+            STSoft
+          </div>
+        </div>
+        <div class="inverse">
+          <svg width="36" height="36" viewBox="-92 -92 184 184"><use href="#sail" fill="#2EC6D6" transform="rotate(45) translate(7 0)"/><use href="#sail" fill="#E89B3C" transform="rotate(135) translate(7 0)"/><use href="#sail" fill="#7ECAD3" transform="rotate(225) translate(7 0)"/><use href="#sail" fill="#F4F7F2" transform="rotate(315) translate(7 0)"/></svg>
+          <span class="lockup">STSoft</span>
+        </div>
+      </article>
+
+      <article class="opt">
+        <h2>四色</h2>
+        <p class="why">同一气口结构。重复的那瓣青改成青瓷绿，四瓣各司一色：海军、风筝青、琥珀、青瓷。这是我会提交给客户的版本。</p>
+        <div class="stage">
+          <svg viewBox="-92 -92 184 184">
+            <use href="#sail" fill="#2EC6D6" transform="rotate(45) translate(7 0)"/>
+            <use href="#sail" fill="#E89B3C" transform="rotate(135) translate(7 0)"/>
+            <use href="#sail" fill="#2A9B8F" transform="rotate(225) translate(7 0)"/>
+            <use href="#sail" fill="#1B365D" transform="rotate(315) translate(7 0)"/>
+          </svg>
+        </div>
+        <div class="row">
+          <div class="sizes">
+            <svg width="48" height="48" viewBox="-92 -92 184 184"><use href="#sail" fill="#2EC6D6" transform="rotate(45) translate(7 0)"/><use href="#sail" fill="#E89B3C" transform="rotate(135) translate(7 0)"/><use href="#sail" fill="#2A9B8F" transform="rotate(225) translate(7 0)"/><use href="#sail" fill="#1B365D" transform="rotate(315) translate(7 0)"/></svg>
+            <svg width="28" height="28" viewBox="-92 -92 184 184"><use href="#sail" fill="#2EC6D6" transform="rotate(45) translate(7 0)"/><use href="#sail" fill="#E89B3C" transform="rotate(135) translate(7 0)"/><use href="#sail" fill="#2A9B8F" transform="rotate(225) translate(7 0)"/><use href="#sail" fill="#1B365D" transform="rotate(315) translate(7 0)"/></svg>
+            <svg width="16" height="16" viewBox="-92 -92 184 184"><use href="#sail" fill="#2EC6D6" transform="rotate(45) translate(7 0)"/><use href="#sail" fill="#E89B3C" transform="rotate(135) translate(7 0)"/><use href="#sail" fill="#2A9B8F" transform="rotate(225) translate(7 0)"/><use href="#sail" fill="#1B365D" transform="rotate(315) translate(7 0)"/></svg>
+          </div>
+          <div class="lockup">
+            <svg width="28" height="28" viewBox="-92 -92 184 184"><use href="#sail" fill="#2EC6D6" transform="rotate(45) translate(7 0)"/><use href="#sail" fill="#E89B3C" transform="rotate(135) translate(7 0)"/><use href="#sail" fill="#2A9B8F" transform="rotate(225) translate(7 0)"/><use href="#sail" fill="#1B365D" transform="rotate(315) translate(7 0)"/></svg>
+            STSoft
+          </div>
+        </div>
+        <div class="inverse">
+          <svg width="36" height="36" viewBox="-92 -92 184 184"><use href="#sail" fill="#2EC6D6" transform="rotate(45) translate(7 0)"/><use href="#sail" fill="#E89B3C" transform="rotate(135) translate(7 0)"/><use href="#sail" fill="#7EB8B0" transform="rotate(225) translate(7 0)"/><use href="#sail" fill="#F4F7F2" transform="rotate(315) translate(7 0)"/></svg>
+          <span class="lockup">STSoft</span>
+        </div>
+      </article>
+
+      <article class="opt">
+        <h2>家纹</h2>
+        <p class="why">花瓣收回、轻微重叠，当成一枚印章。单色海军蓝，16px 和favicon最清楚。彩色只作庆典用法。</p>
+        <div class="stage">
+          <svg viewBox="-86 -86 172 172">
+            <use href="#sail" fill="#1B365D" transform="rotate(45) translate(-1 0)"/>
+            <use href="#sail" fill="#1B365D" transform="rotate(135) translate(-1 0)"/>
+            <use href="#sail" fill="#1B365D" transform="rotate(225) translate(-1 0)"/>
+            <use href="#sail" fill="#1B365D" transform="rotate(315) translate(-1 0)"/>
+          </svg>
+        </div>
+        <div class="row">
+          <div class="sizes">
+            <svg width="48" height="48" viewBox="-86 -86 172 172"><use href="#sail" fill="#1B365D" transform="rotate(45) translate(-1 0)"/><use href="#sail" fill="#1B365D" transform="rotate(135) translate(-1 0)"/><use href="#sail" fill="#1B365D" transform="rotate(225) translate(-1 0)"/><use href="#sail" fill="#1B365D" transform="rotate(315) translate(-1 0)"/></svg>
+            <svg width="28" height="28" viewBox="-86 -86 172 172"><use href="#sail" fill="#1B365D" transform="rotate(45) translate(-1 0)"/><use href="#sail" fill="#1B365D" transform="rotate(135) translate(-1 0)"/><use href="#sail" fill="#1B365D" transform="rotate(225) translate(-1 0)"/><use href="#sail" fill="#1B365D" transform="rotate(315) translate(-1 0)"/></svg>
+            <svg width="16" height="16" viewBox="-86 -86 172 172"><use href="#sail" fill="#1B365D" transform="rotate(45) translate(-1 0)"/><use href="#sail" fill="#1B365D" transform="rotate(135) translate(-1 0)"/><use href="#sail" fill="#1B365D" transform="rotate(225) translate(-1 0)"/><use href="#sail" fill="#1B365D" transform="rotate(315) translate(-1 0)"/></svg>
+          </div>
+          <div class="lockup">
+            <svg width="28" height="28" viewBox="-86 -86 172 172"><use href="#sail" fill="#1B365D" transform="rotate(45) translate(-1 0)"/><use href="#sail" fill="#1B365D" transform="rotate(135) translate(-1 0)"/><use href="#sail" fill="#1B365D" transform="rotate(225) translate(-1 0)"/><use href="#sail" fill="#1B365D" transform="rotate(315) translate(-1 0)"/></svg>
+            STSoft
+          </div>
+        </div>
+        <div class="inverse">
+          <svg width="36" height="36" viewBox="-86 -86 172 172"><use href="#sail" fill="#F4F7F2" transform="rotate(45) translate(-1 0)"/><use href="#sail" fill="#F4F7F2" transform="rotate(135) translate(-1 0)"/><use href="#sail" fill="#F4F7F2" transform="rotate(225) translate(-1 0)"/><use href="#sail" fill="#F4F7F2" transform="rotate(315) translate(-1 0)"/></svg>
+          <span class="lockup">STSoft</span>
+        </div>
+      </article>
+
+      <article class="opt">
+        <h2>纸鸢</h2>
+        <p class="why">每瓣加一道折纸阴影，让它读成风筝而不是风扇。结构同气口，颜色同四色。更有手作感，图标里要克制。</p>
+        <div class="stage">
+          <svg viewBox="-92 -92 184 184">
+            <g transform="rotate(45) translate(7 0)">
+              <use href="#sail-sharp" fill="#2EC6D6"/>
+              <use href="#fold" fill="rgb(27 54 93 / 0.16)"/>
+            </g>
+            <g transform="rotate(135) translate(7 0)">
+              <use href="#sail-sharp" fill="#E89B3C"/>
+              <use href="#fold" fill="rgb(27 54 93 / 0.16)"/>
+            </g>
+            <g transform="rotate(225) translate(7 0)">
+              <use href="#sail-sharp" fill="#2A9B8F"/>
+              <use href="#fold" fill="rgb(27 54 93 / 0.16)"/>
+            </g>
+            <g transform="rotate(315) translate(7 0)">
+              <use href="#sail-sharp" fill="#1B365D"/>
+              <use href="#fold" fill="rgb(244 247 242 / 0.18)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="row">
+          <div class="sizes">
+            <svg width="48" height="48" viewBox="-92 -92 184 184"><g transform="rotate(45) translate(7 0)"><use href="#sail-sharp" fill="#2EC6D6"/><use href="#fold" fill="rgb(27 54 93 / 0.16)"/></g><g transform="rotate(135) translate(7 0)"><use href="#sail-sharp" fill="#E89B3C"/><use href="#fold" fill="rgb(27 54 93 / 0.16)"/></g><g transform="rotate(225) translate(7 0)"><use href="#sail-sharp" fill="#2A9B8F"/><use href="#fold" fill="rgb(27 54 93 / 0.16)"/></g><g transform="rotate(315) translate(7 0)"><use href="#sail-sharp" fill="#1B365D"/><use href="#fold" fill="rgb(244 247 242 / 0.18)"/></g></svg>
+            <svg width="28" height="28" viewBox="-92 -92 184 184"><g transform="rotate(45) translate(7 0)"><use href="#sail-sharp" fill="#2EC6D6"/><use href="#fold" fill="rgb(27 54 93 / 0.16)"/></g><g transform="rotate(135) translate(7 0)"><use href="#sail-sharp" fill="#E89B3C"/><use href="#fold" fill="rgb(27 54 93 / 0.16)"/></g><g transform="rotate(225) translate(7 0)"><use href="#sail-sharp" fill="#2A9B8F"/><use href="#fold" fill="rgb(27 54 93 / 0.16)"/></g><g transform="rotate(315) translate(7 0)"><use href="#sail-sharp" fill="#1B365D"/><use href="#fold" fill="rgb(244 247 242 / 0.18)"/></g></svg>
+            <svg width="16" height="16" viewBox="-92 -92 184 184"><use href="#sail-sharp" fill="#2EC6D6" transform="rotate(45) translate(7 0)"/><use href="#sail-sharp" fill="#E89B3C" transform="rotate(135) translate(7 0)"/><use href="#sail-sharp" fill="#2A9B8F" transform="rotate(225) translate(7 0)"/><use href="#sail-sharp" fill="#1B365D" transform="rotate(315) translate(7 0)"/></svg>
+          </div>
+          <div class="lockup">
+            <svg width="28" height="28" viewBox="-92 -92 184 184"><g transform="rotate(45) translate(7 0)"><use href="#sail-sharp" fill="#2EC6D6"/><use href="#fold" fill="rgb(27 54 93 / 0.16)"/></g><g transform="rotate(135) translate(7 0)"><use href="#sail-sharp" fill="#E89B3C"/><use href="#fold" fill="rgb(27 54 93 / 0.16)"/></g><g transform="rotate(225) translate(7 0)"><use href="#sail-sharp" fill="#2A9B8F"/><use href="#fold" fill="rgb(27 54 93 / 0.16)"/></g><g transform="rotate(315) translate(7 0)"><use href="#sail-sharp" fill="#1B365D"/><use href="#fold" fill="rgb(244 247 242 / 0.18)"/></g></svg>
+            STSoft
+          </div>
+        </div>
+        <div class="inverse">
+          <svg width="36" height="36" viewBox="-92 -92 184 184"><g transform="rotate(45) translate(7 0)"><use href="#sail-sharp" fill="#2EC6D6"/><use href="#fold" fill="rgb(14 42 71 / 0.2)"/></g><g transform="rotate(135) translate(7 0)"><use href="#sail-sharp" fill="#E89B3C"/><use href="#fold" fill="rgb(14 42 71 / 0.2)"/></g><g transform="rotate(225) translate(7 0)"><use href="#sail-sharp" fill="#7EB8B0"/><use href="#fold" fill="rgb(14 42 71 / 0.2)"/></g><g transform="rotate(315) translate(7 0)"><use href="#sail-sharp" fill="#F4F7F2"/><use href="#fold" fill="rgb(27 54 93 / 0.18)"/></g></svg>
+          <span class="lockup">STSoft</span>
+        </div>
+      </article>
+    </div>
+
+    <p class="pick">
+      建议先定 <b>四色</b>：还是那只风筝，只是四瓣终于各有身份，中心留气口，favicon 也站得住。若必须和现在一模一样的配色，选 <b>气口</b>。<b>家纹</b>适合做深色系统和单色印刷。<b>纸鸢</b>只适合大尺寸，16px 折纸会糊。回我一个名字即可，确定后我再改 logo 文件。
+    </p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>STSoft mark, second round</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--foreground);
+      font-family: var(--font-sans);
+    }
+    .board { display: grid; gap: 14px; }
+    .lede, .opt, .pick {
+      padding: 16px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .lede p, .why, .pick {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted-foreground);
+    }
+    .lede p { margin: 0; max-width: 64ch; }
+    .lede strong, .pick b { color: var(--foreground); font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .opt h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+      color: var(--foreground);
+    }
+    .why { margin: 6px 0 12px; }
+    .stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 176px;
+      border-radius: 12px;
+      background: #edf2e9;
+    }
+    .stage svg { width: 124px; height: 124px; }
+    .overprint { isolation: isolate; }
+    .overprint [data-sail] { mix-blend-mode: multiply; }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid rgb(27 54 93 / 0.08);
+    }
+    .sizes { display: flex; align-items: center; gap: 12px; }
+    .lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      font-style: italic;
+      color: #1b365d;
+      font-size: 18px;
+    }
+    .inverse {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #1b365d;
+      color: #f4f7f2;
+    }
+    .inverse .lockup { color: #f4f7f2; }
+    .pick { margin: 0; }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .lockup { margin-left: 0; }
+      .row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <path id="sail" d="M0 0C8-44 54-52 72-12C44-20 16-4 0 0Z"/>
+      <path id="edge" d="M4 0C10-42 54-52 74-12" fill="none"/>
+    </defs>
+  </svg>
+
+  <div class="board">
+    <section class="lede">
+      <p>
+        上一轮还是四瓣风扇。更高级的做法是<strong>不再旋转复制同一片帆</strong>：要么还原成一只风筝，要么把图形收到线条、叠印或印章里。颜色仍是海军蓝、风筝青、琥珀。
+      </p>
+    </section>
+
+    <div class="grid">
+      <article class="opt">
+        <h2>硬翅</h2>
+        <p class="why">中国硬翅风筝的减法：两翼一张尾。不再是玩具风车，一眼是纸鸢。青与海军对飞，琥珀是骨。</p>
+        <div class="stage">
+          <svg viewBox="-90 -90 180 180">
+            <use href="#sail" fill="#1B365D" transform="rotate(-128) translate(6 0)"/>
+            <use href="#sail" fill="#2EC6D6" transform="rotate(-52) translate(6 0)"/>
+            <use href="#sail" fill="#E89B3C" transform="rotate(90) translate(10 0) scale(0.52)"/>
+            <circle cx="0" cy="0" r="4.2" fill="#1B365D"/>
+          </svg>
+        </div>
+        <div class="row">
+          <div class="sizes">
+            <svg width="48" height="48" viewBox="-90 -90 180 180"><use href="#sail" fill="#1B365D" transform="rotate(-128) translate(6 0)"/><use href="#sail" fill="#2EC6D6" transform="rotate(-52) translate(6 0)"/><use href="#sail" fill="#E89B3C" transform="rotate(90) translate(10 0) scale(0.52)"/><circle r="4.2" fill="#1B365D"/></svg>
+            <svg width="28" height="28" viewBox="-90 -90 180 180"><use href="#sail" fill="#1B365D" transform="rotate(-128) translate(6 0)"/><use href="#sail" fill="#2EC6D6" transform="rotate(-52) translate(6 0)"/><use href="#sail" fill="#E89B3C" transform="rotate(90) translate(10 0) scale(0.52)"/><circle r="4.2" fill="#1B365D"/></svg>
+            <svg width="16" height="16" viewBox="-90 -90 180 180"><use href="#sail" fill="#1B365D" transform="rotate(-128) translate(6 0)"/><use href="#sail" fill="#2EC6D6" transform="rotate(-52) translate(6 0)"/><use href="#sail" fill="#E89B3C" transform="rotate(90) translate(10 0) scale(0.52)"/></svg>
+          </div>
+          <div class="lockup">
+            <svg width="28" height="28" viewBox="-90 -90 180 180"><use href="#sail" fill="#1B365D" transform="rotate(-128) translate(6 0)"/><use href="#sail" fill="#2EC6D6" transform="rotate(-52) translate(6 0)"/><use href="#sail" fill="#E89B3C" transform="rotate(90) translate(10 0) scale(0.52)"/><circle r="4.2" fill="#1B365D"/></svg>
+            STSoft
+          </div>
+        </div>
+        <div class="inverse">
+          <svg width="36" height="36" viewBox="-90 -90 180 180"><use href="#sail" fill="#F4F7F2" transform="rotate(-128) translate(6 0)"/><use href="#sail" fill="#2EC6D6" transform="rotate(-52) translate(6 0)"/><use href="#sail" fill="#E89B3C" transform="rotate(90) translate(10 0) scale(0.52)"/><circle r="4.2" fill="#F4F7F2"/></svg>
+          <span class="lockup">STSoft</span>
+        </div>
+      </article>
+
+      <article class="opt">
+        <h2>交叠</h2>
+        <p class="why">印刷叠印。四帆在中心相乘，青叠海军变成深青瓷。像油墨而不是四块色板。只适合浅底。</p>
+        <div class="stage">
+          <svg class="overprint" viewBox="-82 -82 164 164">
+            <use data-sail href="#sail" fill="#2EC6D6" transform="rotate(45)"/>
+            <use data-sail href="#sail" fill="#E89B3C" transform="rotate(135)"/>
+            <use data-sail href="#sail" fill="#2A9B8F" transform="rotate(225)"/>
+            <use data-sail href="#sail" fill="#1B365D" transform="rotate(315)"/>
+          </svg>
+        </div>
+        <div class="row">
+          <div class="sizes">
+            <svg class="overprint" width="48" height="48" viewBox="-82 -82 164 164"><use data-sail href="#sail" fill="#2EC6D6" transform="rotate(45)"/><use data-sail href="#sail" fill="#E89B3C" transform="rotate(135)"/><use data-sail href="#sail" fill="#2A9B8F" transform="rotate(225)"/><use data-sail href="#sail" fill="#1B365D" transform="rotate(315)"/></svg>
+            <svg class="overprint" width="28" height="28" viewBox="-82 -82 164 164"><use data-sail href="#sail" fill="#2EC6D6" transform="rotate(45)"/><use data-sail href="#sail" fill="#E89B3C" transform="rotate(135)"/><use data-sail href="#sail" fill="#2A9B8F" transform="rotate(225)"/><use data-sail href="#sail" fill="#1B365D" transform="rotate(315)"/></svg>
+            <svg class="overprint" width="16" height="16" viewBox="-82 -82 164 164"><use data-sail href="#sail" fill="#2EC6D6" transform="rotate(45)"/><use data-sail href="#sail" fill="#E89B3C" transform="rotate(135)"/><use data-sail href="#sail" fill="#2A9B8F" transform="rotate(225)"/><use data-sail href="#sail" fill="#1B365D" transform="rotate(315)"/></svg>
+          </div>
+          <div class="lockup">
+            <svg class="overprint" width="28" height="28" viewBox="-82 -82 164 164"><use data-sail href="#sail" fill="#2EC6D6" transform="rotate(45)"/><use data-sail href="#sail" fill="#E89B3C" transform="rotate(135)"/><use data-sail href="#sail" fill="#2A9B8F" transform="rotate(225)"/><use data-sail href="#sail" fill="#1B365D" transform="rotate(315)"/></svg>
+            STSoft
+          </div>
+        </div>
+        <div class="inverse">
+          <svg width="36" height="36" viewBox="-82 -82 164 164"><use href="#sail" fill="#7ECAD3" transform="rotate(45)"/><use href="#sail" fill="#E89B3C" transform="rotate(135)"/><use href="#sail" fill="#7EB8B0" transform="rotate(225)"/><use href="#sail" fill="#F4F7F2" transform="rotate(315)"/></svg>
+          <span class="lockup">STSoft</span>
+        </div>
+      </article>
+
+      <article class="opt">
+        <h2>弧刃</h2>
+        <p class="why">只留帆的外弧，圆头笔画。四个钩像风过的痕迹。这是四案里最接近时装标志的写法，16px 仍然清楚。</p>
+        <div class="stage">
+          <svg viewBox="-92 -92 184 184">
+            <g fill="none" stroke-linecap="round" stroke-width="11">
+              <use href="#edge" stroke="#2EC6D6" transform="rotate(45) translate(6 0)"/>
+              <use href="#edge" stroke="#E89B3C" transform="rotate(135) translate(6 0)"/>
+              <use href="#edge" stroke="#2A9B8F" transform="rotate(225) translate(6 0)"/>
+              <use href="#edge" stroke="#1B365D" transform="rotate(315) translate(6 0)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="row">
+          <div class="sizes">
+            <svg width="48" height="48" viewBox="-92 -92 184 184"><g fill="none" stroke-linecap="round" stroke-width="11"><use href="#edge" stroke="#2EC6D6" transform="rotate(45) translate(6 0)"/><use href="#edge" stroke="#E89B3C" transform="rotate(135) translate(6 0)"/><use href="#edge" stroke="#2A9B8F" transform="rotate(225) translate(6 0)"/><use href="#edge" stroke="#1B365D" transform="rotate(315) translate(6 0)"/></g></svg>
+            <svg width="28" height="28" viewBox="-92 -92 184 184"><g fill="none" stroke-linecap="round" stroke-width="13"><use href="#edge" stroke="#2EC6D6" transform="rotate(45) translate(6 0)"/><use href="#edge" stroke="#E89B3C" transform="rotate(135) translate(6 0)"/><use href="#edge" stroke="#2A9B8F" transform="rotate(225) translate(6 0)"/><use href="#edge" stroke="#1B365D" transform="rotate(315) translate(6 0)"/></g></svg>
+            <svg width="16" height="16" viewBox="-92 -92 184 184"><g fill="none" stroke-linecap="round" stroke-width="16"><use href="#edge" stroke="#2EC6D6" transform="rotate(45) translate(6 0)"/><use href="#edge" stroke="#E89B3C" transform="rotate(135) translate(6 0)"/><use href="#edge" stroke="#2A9B8F" transform="rotate(225) translate(6 0)"/><use href="#edge" stroke="#1B365D" transform="rotate(315) translate(6 0)"/></g></svg>
+          </div>
+          <div class="lockup">
+            <svg width="28" height="28" viewBox="-92 -92 184 184"><g fill="none" stroke-linecap="round" stroke-width="13"><use href="#edge" stroke="#2EC6D6" transform="rotate(45) translate(6 0)"/><use href="#edge" stroke="#E89B3C" transform="rotate(135) translate(6 0)"/><use href="#edge" stroke="#2A9B8F" transform="rotate(225) translate(6 0)"/><use href="#edge" stroke="#1B365D" transform="rotate(315) translate(6 0)"/></g></svg>
+            STSoft
+          </div>
+        </div>
+        <div class="inverse">
+          <svg width="36" height="36" viewBox="-92 -92 184 184"><g fill="none" stroke-linecap="round" stroke-width="11"><use href="#edge" stroke="#2EC6D6" transform="rotate(45) translate(6 0)"/><use href="#edge" stroke="#E89B3C" transform="rotate(135) translate(6 0)"/><use href="#edge" stroke="#7EB8B0" transform="rotate(225) translate(6 0)"/><use href="#edge" stroke="#F4F7F2" transform="rotate(315) translate(6 0)"/></g></svg>
+          <span class="lockup">STSoft</span>
+        </div>
+      </article>
+
+      <article class="opt">
+        <h2>印</h2>
+        <p class="why">把风筝收进一方海军印。App 图标、导航栏、暗色界面都用这一枚。帆在印里用青瓷底色镂空，不另加描边。</p>
+        <div class="stage">
+          <svg viewBox="0 0 120 120">
+            <rect x="8" y="8" width="104" height="104" rx="26" fill="#1B365D"/>
+            <g transform="translate(60 60) scale(0.62)">
+              <use href="#sail" fill="#EDF2E9" transform="rotate(45) translate(5 0)"/>
+              <use href="#sail" fill="#EDF2E9" transform="rotate(135) translate(5 0)"/>
+              <use href="#sail" fill="#EDF2E9" transform="rotate(225) translate(5 0)"/>
+              <use href="#sail" fill="#EDF2E9" transform="rotate(315) translate(5 0)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="row">
+          <div class="sizes">
+            <svg width="48" height="48" viewBox="0 0 120 120"><rect x="8" y="8" width="104" height="104" rx="26" fill="#1B365D"/><g transform="translate(60 60) scale(0.62)"><use href="#sail" fill="#EDF2E9" transform="rotate(45) translate(5 0)"/><use href="#sail" fill="#EDF2E9" transform="rotate(135) translate(5 0)"/><use href="#sail" fill="#EDF2E9" transform="rotate(225) translate(5 0)"/><use href="#sail" fill="#EDF2E9" transform="rotate(315) translate(5 0)"/></g></svg>
+            <svg width="28" height="28" viewBox="0 0 120 120"><rect x="8" y="8" width="104" height="104" rx="26" fill="#1B365D"/><g transform="translate(60 60) scale(0.62)"><use href="#sail" fill="#EDF2E9" transform="rotate(45) translate(5 0)"/><use href="#sail" fill="#EDF2E9" transform="rotate(135) translate(5 0)"/><use href="#sail" fill="#EDF2E9" transform="rotate(225) translate(5 0)"/><use href="#sail" fill="#EDF2E9" transform="rotate(315) translate(5 0)"/></g></svg>
+            <svg width="16" height="16" viewBox="0 0 120 120"><rect x="8" y="8" width="104" height="104" rx="26" fill="#1B365D"/><g transform="translate(60 60) scale(0.7)"><use href="#sail" fill="#EDF2E9" transform="rotate(45) translate(4 0)"/><use href="#sail" fill="#EDF2E9" transform="rotate(135) translate(4 0)"/><use href="#sail" fill="#EDF2E9" transform="rotate(225) translate(4 0)"/><use href="#sail" fill="#EDF2E9" transform="rotate(315) translate(4 0)"/></g></svg>
+          </div>
+          <div class="lockup">
+            <svg width="28" height="28" viewBox="0 0 120 120"><rect x="8" y="8" width="104" height="104" rx="26" fill="#1B365D"/><g transform="translate(60 60) scale(0.62)"><use href="#sail" fill="#EDF2E9" transform="rotate(45) translate(5 0)"/><use href="#sail" fill="#EDF2E9" transform="rotate(135) translate(5 0)"/><use href="#sail" fill="#EDF2E9" transform="rotate(225) translate(5 0)"/><use href="#sail" fill="#EDF2E9" transform="rotate(315) translate(5 0)"/></g></svg>
+            STSoft
+          </div>
+        </div>
+        <div class="inverse">
+          <svg width="36" height="36" viewBox="0 0 120 120"><rect x="8" y="8" width="104" height="104" rx="26" fill="#F4F7F2"/><g transform="translate(60 60) scale(0.62)"><use href="#sail" fill="#1B365D" transform="rotate(45) translate(5 0)"/><use href="#sail" fill="#1B365D" transform="rotate(135) translate(5 0)"/><use href="#sail" fill="#1B365D" transform="rotate(225) translate(5 0)"/><use href="#sail" fill="#1B365D" transform="rotate(315) translate(5 0)"/></g></svg>
+          <span class="lockup">STSoft</span>
+        </div>
+      </article>
+    </div>
+
+    <p class="pick">
+      若要标志本身更上一个台阶，选 <b>硬翅</b> 或 <b>弧刃</b>。硬翅是风筝，弧刃是品牌符号。交叠适合做海报和大背景，当 favicon 会脏。<b>印</b> 只解决图标容器，不替代主标。回名字即可，确定前仍不改产品文件。
+    </p>
+  </div>
+</body>
+</html>

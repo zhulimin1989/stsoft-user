@@ -57,7 +57,7 @@ describe('loadAuthConfig', () => {
         branding: {
         siteName: 'STSoft',
         logoUrl: '/stsoft-logo-full.svg',
-        faviconUrl: '/stsoft-kites-favicon.png?v=1',
+        faviconUrl: '/stsoft-kites-favicon.png?v=2',
         homeUrl: 'https://istsoft.com',
       },
     });

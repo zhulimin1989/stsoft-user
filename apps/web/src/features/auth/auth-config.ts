@@ -168,14 +168,14 @@ export function getPlatformBranding(): PlatformBrandingConfig {
         siteName: "STSoft",
         logoUrl: "/stsoft-logo-full.svg",
         themeColor: "#E8B464",
-        faviconUrl: "/stsoft-kites-favicon.png?v=1",
+        faviconUrl: "/stsoft-kites-favicon.png?v=2",
         homeUrl: "https://istsoft.com",
       }
     : {
         siteName: "STSoft",
         logoUrl: "/stsoft-logo-full.svg",
         themeColor: "#E8B464",
-        faviconUrl: "/stsoft-kites-favicon.png?v=1",
+        faviconUrl: "/stsoft-kites-favicon.png?v=2",
         homeUrl: "https://stsoft.ai",
       };
   const branding = { ...defaults, ...pushedBranding };
@@ -183,7 +183,7 @@ export function getPlatformBranding(): PlatformBrandingConfig {
   if (domestic) {
     branding.siteName = "STSoft";
     branding.logoUrl = "/stsoft-logo-full.svg";
-    branding.faviconUrl = "/stsoft-kites-favicon.png?v=1";
+    branding.faviconUrl = "/stsoft-kites-favicon.png?v=2";
   }
   return branding;
 }
@@ -198,7 +198,7 @@ export function platformLogoUrl(): string {
 export function platformFaviconUrl(): string {
   return resolveBrandAsset(
     getPlatformBranding().faviconUrl,
-    "/stsoft-kites-favicon.png?v=1",
+    "/stsoft-kites-favicon.png?v=2",
   );
 }
 

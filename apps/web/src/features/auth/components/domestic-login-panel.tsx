@@ -195,12 +195,13 @@ export function DomesticLoginPanel({
 
   return (
     <>
-      <div className="mt-6 grid grid-cols-2 gap-1 rounded-xl bg-[#F1ECE2] p-1">
+      <div className="auth-method-switch mt-6 grid grid-cols-2 gap-1 rounded-xl p-1">
         {(["sms", "password"] as const).map((method) => (
           <button
             key={method}
             disabled={method === "sms" && !smsEnabled}
             type="button"
+            data-active={loginMethod === method}
             onClick={() => {
               captcha.cancel();
               setForgotOpen(false);
@@ -211,7 +212,7 @@ export function DomesticLoginPanel({
             }}
             className={`h-9 rounded-lg text-sm font-medium transition-colors ${
               loginMethod === method
-                ? "bg-white text-[#0E2A47] shadow-sm"
+                ? "text-[#0E2A47]"
                 : "text-[#8B94A3] hover:text-[#0E2A47]"
             }`}
           >
@@ -244,7 +245,7 @@ export function DomesticLoginPanel({
           <button
             type="button"
             onClick={() => handleForgotOpenChange(true)}
-            className="rounded-md px-3 py-2 text-sm font-medium text-[#7A5520] transition-colors hover:bg-[#E8B464]/12 hover:text-[#0E2A47]"
+            className="auth-quiet-link rounded-md px-3 py-2 text-sm font-medium transition-colors"
           >
             {t("auth.forgotPassword")}
           </button>
@@ -315,7 +316,7 @@ export function DomesticLoginPanel({
         <>
           <div className="mt-5 flex items-center gap-3">
             <div className="h-px flex-1 bg-[#0E2A47]/10" />
-            <span className="text-xs font-medium uppercase text-[#8B94A3]">{t("auth.or")}</span>
+            <span className="text-xs font-medium text-[#8B94A3]">{t("auth.or")}</span>
             <div className="h-px flex-1 bg-[#0E2A47]/10" />
           </div>
 

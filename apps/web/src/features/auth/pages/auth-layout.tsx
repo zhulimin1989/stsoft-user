@@ -16,6 +16,9 @@ import {
 
 type AuthMode = "login" | "register";
 
+// Tab underline follows the kite's cyan, matching the mist-cyan canvas.
+const AUTH_TAB_ACCENT = "#2EC6D6";
+
 interface AuthLayoutProps {
   mode: AuthMode;
   title: string;
@@ -40,10 +43,31 @@ export function AuthLayout({
   const brandName = platformBrandName();
   return (
     <div
-      className="auth-shell relative flex min-h-screen flex-col overflow-hidden bg-[#FAF7F2] text-[#0E2A47]"
+      className="auth-shell auth-canvas relative flex h-[100dvh] flex-col overflow-hidden text-[#0E2A47]"
       style={{ "--brand-color": brandColor } as CSSProperties}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[linear-gradient(180deg,rgba(232,180,100,0.12),rgba(232,180,100,0))]" />
+      <svg className="auth-kite-field" viewBox="-92 -92 184 184" aria-hidden="true">
+        <defs>
+          <path id="auth-kite-sail" d="M0 0C10-40 58-58 80-8C50-18 16-5 0 0Z" />
+          <path id="auth-kite-fold" d="M0 0C8-44 28-40 38-8C22-14 8-4 0 0Z" />
+        </defs>
+        <g transform="rotate(45) translate(7 0)">
+          <use href="#auth-kite-sail" fill="#2EC6D6" />
+          <use href="#auth-kite-fold" fill="#1B365D" fillOpacity="0.16" />
+        </g>
+        <g transform="rotate(135) translate(7 0)">
+          <use href="#auth-kite-sail" fill="#E89B3C" />
+          <use href="#auth-kite-fold" fill="#1B365D" fillOpacity="0.16" />
+        </g>
+        <g transform="rotate(225) translate(7 0)">
+          <use href="#auth-kite-sail" fill="#2A9B8F" />
+          <use href="#auth-kite-fold" fill="#1B365D" fillOpacity="0.16" />
+        </g>
+        <g transform="rotate(315) translate(7 0)">
+          <use href="#auth-kite-sail" fill="#1B365D" />
+          <use href="#auth-kite-fold" fill="#F4F7F2" fillOpacity="0.18" />
+        </g>
+      </svg>
 
       <header className="relative z-10 flex h-20 items-center px-6 sm:px-8">
         <a href={platformHomeUrl()} aria-label={brandName} className="inline-flex items-center">
@@ -51,24 +75,24 @@ export function AuthLayout({
         </a>
       </header>
 
-      <main className="relative z-10 flex flex-1 items-center justify-center px-5 pb-12 pt-4">
-        <section className="w-full max-w-[430px] rounded-2xl border border-[#0E2A47]/10 bg-white shadow-[0_24px_70px_-40px_rgba(14,42,71,0.35)]">
-          <nav className={`grid ${isDomestic ? "grid-cols-1" : "grid-cols-2"} border-b border-[#0E2A47]/10 px-8 pt-7`}>
-            <AuthTab to="/login" active={mode === "login"} accentColor={brandColor}>
+      <main className="auth-scroll relative z-10 flex min-h-0 flex-1 items-center justify-center overflow-y-auto px-5 pb-6 pt-1">
+        <section className="auth-panel my-auto w-full max-w-[400px] rounded-[22px]">
+          <nav className={`grid ${isDomestic ? "grid-cols-1" : "grid-cols-2"} border-b border-[#1B365D]/8 px-8 pt-7`}>
+            <AuthTab to="/login" active={mode === "login"} accentColor={AUTH_TAB_ACCENT}>
               {isDomestic ? t("auth.loginOrRegister") : t("auth.login")}
             </AuthTab>
             {!isDomestic && (
-              <AuthTab to="/register" active={mode === "register"} accentColor={brandColor}>
+              <AuthTab to="/register" active={mode === "register"} accentColor={AUTH_TAB_ACCENT}>
                 {t("auth.register")}
               </AuthTab>
             )}
           </nav>
 
           <div className="px-8 pb-8 pt-7 sm:px-9">
-            <h1 className="text-[28px] font-semibold leading-tight text-[#19295B]">
+            <h1 className="text-[26px] font-semibold leading-tight text-[#1B365D]">
               {title}
             </h1>
-            <p className="mt-2 text-sm leading-6 text-[#0E2A47]/60">
+            <p className="mt-2 text-sm leading-6 text-[#0E2A47]/52">
               {description}
             </p>
 
@@ -112,12 +136,7 @@ function AuthTab({
       aria-current={active ? "page" : undefined}
     >
       {children}
-      {active ? (
-        <span
-          className="absolute bottom-[-1px] left-0 right-0 h-0.5 rounded-full"
-          style={{ backgroundColor: accentColor }}
-        />
-      ) : null}
+      {active ? <span className="auth-tab-mark" style={{ backgroundColor: accentColor }} /> : null}
     </Link>
   );
 }
@@ -129,12 +148,12 @@ interface AuthFieldProps extends InputHTMLAttributes<HTMLInputElement> {
 export function AuthField({ label, id, className = "", ...props }: AuthFieldProps) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block text-xs font-semibold uppercase text-[#8B94A3]">
+      <label htmlFor={id} className="mb-2 block text-[13px] font-medium text-[#0E2A47]/48">
         {label}
       </label>
       <input
         id={id}
-        className={`block h-12 w-full rounded-none border-0 border-b border-[#C9CDD3] bg-transparent px-0 text-[15px] text-[#0E2A47] outline-none transition-colors placeholder:text-[#8B94A3]/60 focus:border-[#E8B464] ${className}`}
+        className={`block h-12 w-full rounded-none border-0 border-b border-[#1B365D]/18 bg-transparent px-0 text-[15px] text-[#0E2A47] outline-none transition-colors placeholder:text-[#8B94A3]/60 focus:border-[#2EC6D6] ${className}`}
         {...props}
       />
     </div>
@@ -162,7 +181,7 @@ export function AuthPasswordField({
       <button
         type="button"
         onClick={onToggleVisible}
-        className="absolute bottom-3 right-0 flex h-7 w-7 items-center justify-center rounded-md text-[#8B94A3] transition-colors hover:bg-[#F1ECE2] hover:text-[#0E2A47]"
+        className="absolute bottom-3 right-0 flex h-7 w-7 items-center justify-center rounded-md text-[#8B94A3] transition-colors hover:bg-[#2EC6D6]/10 hover:text-[#0E2A47]"
         aria-label={visible ? t("auth.hidePassword") : t("auth.showPassword")}
       >
         {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -186,7 +205,7 @@ export function AuthSecondaryButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#0E2A47]/12 bg-white text-sm font-medium text-[#0E2A47] transition-all hover:border-[#0E2A47]/22 hover:bg-[#FAFAF7] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-[#0E2A47]/12 disabled:hover:bg-white"
+      className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#1B365D]/12 bg-white/70 text-sm font-medium text-[#0E2A47] transition-all hover:border-[#2EC6D6]/45 hover:bg-white disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-[#1B365D]/12 disabled:hover:bg-white/70"
     >
       {icon}
       {children}
@@ -232,7 +251,7 @@ export function AuthAgreement({
         checked={checked}
         onChange={(event) => onCheckedChange(event.target.checked)}
         aria-label={t("auth.agreementAriaLabel")}
-        className="mt-[3px] h-4 w-4 shrink-0 rounded border-[#C9CDD3] text-[#0E2A47] accent-[#0E2A47]"
+        className="mt-[3px] h-4 w-4 shrink-0 rounded border-[#C9CDD3] text-[#0E2A47] accent-[#2EC6D6]"
       />
       <p>
         <label htmlFor={agreementId} className="cursor-pointer">
